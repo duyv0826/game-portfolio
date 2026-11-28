@@ -552,6 +552,8 @@ html.js .rv.in{opacity:1;transform:none;}
 .modal-figure{margin:22px 0 0;padding-top:18px;border-top:1px dashed rgba(240,178,75,.28);}
 .modal-figure figure{margin:0;}
 .modal-figure img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:10px;background:#0e1217;}
+.modal-figure a{display:block;position:relative;}
+.modal-figure a::after{content:"点击查看原图 ↗";position:absolute;right:10px;bottom:10px;font-size:11px;letter-spacing:.06em;color:var(--text);background:rgba(11,9,7,.8);border:1px solid var(--border-strong);border-radius:6px;padding:4px 8px;opacity:.85;}
 .modal-figure figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.8;}
 .modal-figure figcaption b{color:var(--accent);font-weight:600;}
 .modal-note{
@@ -1838,7 +1840,8 @@ function openModal(i, trigger){
   if (fig){
     const cap = (LANG === 'en' && fig.captionEn) ? fig.captionEn : (fig.caption || '');
     figBox.style.display = '';
-    figBox.innerHTML = '<figure><img src="' + fig.src + '" alt="' + (fig.alt || '') + '" loading="lazy">'
+    figBox.innerHTML = '<figure><a href="' + fig.src + '" target="_blank" rel="noopener">'
+      + '<img src="' + fig.src + '" alt="' + (fig.alt || '') + '" loading="lazy"></a>'
       + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
   } else {
     figBox.style.display = 'none';
