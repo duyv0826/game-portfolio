@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI','Microsoft YaHei',sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#0B1520"/>
+
+  <!-- 网格 -->
+  <g stroke="#1F3A52" stroke-width="1" opacity="0.3">
+    <line x1="60" y1="140" x2="60" y2="500"/><line x1="120" y1="140" x2="120" y2="500"/>
+    <line x1="180" y1="140" x2="180" y2="500"/><line x1="240" y1="140" x2="240" y2="500"/>
+    <line x1="300" y1="140" x2="300" y2="500"/><line x1="360" y1="140" x2="360" y2="500"/>
+    <line x1="420" y1="140" x2="420" y2="500"/><line x1="480" y1="140" x2="480" y2="500"/>
+    <line x1="540" y1="140" x2="540" y2="500"/><line x1="600" y1="140" x2="600" y2="500"/>
+    <line x1="660" y1="140" x2="660" y2="500"/><line x1="720" y1="140" x2="720" y2="500"/>
+    <line x1="780" y1="140" x2="780" y2="500"/><line x1="840" y1="140" x2="840" y2="500"/>
+    <line x1="900" y1="140" x2="900" y2="500"/>
+    <line x1="0" y1="200" x2="960" y2="200"/><line x1="0" y1="300" x2="960" y2="300"/>
+    <line x1="0" y1="400" x2="960" y2="400"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="32" y="42" font-size="21" font-weight="700" fill="#E6EEF6">Chrono Loop Web · L1 关卡白盒</text>
+  <text x="32" y="64" font-size="12" fill="#8FA6BC">坐标取自 chrono-web.html 实测常量：画布 960×540 · GROUND_Y 500 · 出口 (810,152)</text>
+
+  <!-- 图例 -->
+  <rect x="616" y="24" width="328" height="106" fill="#101E2C" stroke="#1F3A52" rx="4"/>
+  <rect x="630" y="36" width="14" height="9" fill="#1B3145" stroke="#2A4C66"/>
+  <text x="652" y="45" font-size="11" fill="#C7D6E4">静态平台 6 块（含地面）</text>
+  <polygon points="632,68 638,57 644,68" fill="#FF9E5E"/>
+  <text x="652" y="68" font-size="11" fill="#C7D6E4">致命尖刺 5 处，触碰即死</text>
+  <line x1="630" y1="88" x2="646" y2="88" stroke="#3ECFB8" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="652" y="92" font-size="11" fill="#C7D6E4">移动平台行程 660→880，速度 120</text>
+  <rect x="632" y="104" width="12" height="12" fill="#102E2A" stroke="#3ECFB8"/>
+  <text x="652" y="114" font-size="11" fill="#C7D6E4">出口 EXIT 44×44</text>
+  <circle cx="790" cy="110" r="5" fill="#E6EEF6"/>
+  <text x="802" y="114" font-size="11" fill="#C7D6E4">出生点 (60,452)</text>
+
+  <!-- 分区带：标签与区段绑定 -->
+  <g>
+    <rect x="0" y="140" width="200" height="360" fill="#3ECFB8" opacity="0.035"/>
+    <line x1="0" y1="140" x2="200" y2="140" stroke="#3ECFB8" stroke-width="2" opacity="0.5"/>
+    <text x="12" y="160" font-size="12" fill="#9FB3C6">A 起点｜第一次试错</text>
+
+    <rect x="200" y="140" width="310" height="360" fill="#8FA6BC" opacity="0.03"/>
+    <line x1="200" y1="140" x2="510" y2="140" stroke="#8FA6BC" stroke-width="2" opacity="0.35"/>
+    <text x="212" y="160" font-size="12" fill="#9FB3C6">B 阶梯爬升｜单点回溯教学</text>
+
+    <rect x="510" y="140" width="150" height="360" fill="#FF9E5E" opacity="0.04"/>
+    <line x1="510" y1="140" x2="660" y2="140" stroke="#FF9E5E" stroke-width="2" opacity="0.45"/>
+    <text x="522" y="160" font-size="12" fill="#9FB3C6">C 下降｜板面尖刺</text>
+
+    <rect x="660" y="140" width="300" height="360" fill="#8FA6BC" opacity="0.03"/>
+    <line x1="660" y1="140" x2="960" y2="140" stroke="#8FA6BC" stroke-width="2" opacity="0.35"/>
+    <text x="672" y="160" font-size="12" fill="#9FB3C6">D 横移｜通往出口</text>
+  </g>
+
+  <!-- 地面 -->
+  <rect x="0" y="500" width="960" height="40" fill="#182B3C" stroke="#2A4C66"/>
+
+  <!-- 静态平台 -->
+  <g fill="#1B3145" stroke="#2A4C66">
+    <rect x="200" y="420" width="120" height="18"/>
+    <rect x="380" y="340" width="130" height="18"/>
+    <rect x="580" y="420" width="120" height="18"/>
+    <rect x="66" y="250" width="110" height="18"/>
+    <rect x="760" y="200" width="120" height="18"/>
+  </g>
+
+  <!-- 可选奖励平台的说明 -->
+  <text x="70" y="282" font-size="10" fill="#6E8499">可选奖励平台（无尖刺）</text>
+
+  <!-- 尖刺 -->
+  <g fill="#FF9E5E">
+    <polygon points="430,500 442,482 454,500"/>
+    <polygon points="470,500 482,482 494,500"/>
+    <polygon points="510,500 522,482 534,500"/>
+    <polygon points="640,420 652,402 664,420"/>
+    <polygon points="690,420 702,402 714,420"/>
+  </g>
+
+  <!-- 移动平台 -->
+  <line x1="660" y1="308" x2="880" y2="308" stroke="#3ECFB8" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.8"/>
+  <polygon points="656,308 666,303 666,313" fill="#3ECFB8" opacity="0.8"/>
+  <polygon points="884,308 874,303 874,313" fill="#3ECFB8" opacity="0.8"/>
+  <rect x="660" y="300" width="90" height="16" fill="#173A38" stroke="#3ECFB8"/>
+
+  <!-- 出口 -->
+  <rect x="810" y="152" width="44" height="44" fill="#102E2A" stroke="#3ECFB8" stroke-width="1.5"/>
+  <polygon points="822,164 842,174 822,184" fill="#3ECFB8"/>
+  <text x="812" y="146" font-size="10" fill="#3ECFB8">EXIT</text>
+
+  <!-- 出生点 -->
+  <circle cx="74" cy="468" r="7" fill="#E6EEF6"/>
+  <text x="88" y="472" font-size="11" fill="#E6EEF6">Spawn</text>
+
+  <!-- 推进动线（示意，非逐帧轨迹） -->
+  <g stroke="#8FA6BC" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.75" fill="none">
+    <polyline points="74,466 170,466 262,404"/>
+    <polyline points="262,404 330,398 400,330 448,324"/>
+    <polyline points="448,324 520,360 598,404"/>
+    <polyline points="598,404 640,368 700,290"/>
+    <polyline points="700,290 762,236 818,190"/>
+  </g>
+
+  <!-- 读数口径 -->
+  <text x="32" y="527" font-size="11" fill="#7C93A8">回溯窗口 5.0s · 水平速 280px/s ⇒ 理论位移上限 1400px；本关最远死亡回归需求 ≈240px（约 0.86s），冗余 5.8×。常量推算，非逐帧实测。</text>
+</svg>

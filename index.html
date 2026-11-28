@@ -549,6 +549,11 @@ html.js .rv.in{opacity:1;transform:none;}
 .modal-story h4::before{content:"";width:20px;height:1px;background:var(--accent-2);opacity:.55;flex:none;}
 .modal-story p{font-size:14px;color:var(--muted);line-height:1.9;margin:0 0 10px;}
 .modal-story p:last-child{margin-bottom:0;}
+.modal-figure{margin:22px 0 0;padding-top:18px;border-top:1px dashed rgba(240,178,75,.28);}
+.modal-figure figure{margin:0;}
+.modal-figure img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:10px;background:#0e1217;}
+.modal-figure figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.8;}
+.modal-figure figcaption b{color:var(--accent);font-weight:600;}
 .modal-note{
   margin-top:22px;font-size:13px;color:var(--accent-2);border:1px dashed rgba(255,138,92,.4);
   border-radius:8px;padding:12px 14px;background:rgba(255,138,92,.06);
@@ -710,6 +715,7 @@ html.js .rv.in{opacity:1;transform:none;}
         <button class="filter-btn active" data-filter="all"><span data-i18n="filter-all">全部</span><span class="count">20</span></button>
         <button class="filter-btn" data-filter="UX 精选"><span data-i18n="filter-ux">UX 精选</span><span class="count"></span></button>
         <button class="filter-btn" data-filter="学位作品"><span data-i18n="filter-degree">学位作品</span><span class="count"></span></button>
+        <button class="filter-btn" data-filter="关卡向"><span data-i18n="filter-level">关卡向</span><span class="count"></span></button>
         <button class="filter-btn" data-filter="游戏设计"><span data-i18n="filter-game">游戏设计</span><span class="count"></span></button>
         <button class="filter-btn" data-filter="互动媒体"><span data-i18n="filter-media">互动媒体</span><span class="count"></span></button>
         <button class="filter-btn" data-filter="视觉研究"><span data-i18n="filter-visual">视觉研究</span><span class="count"></span></button>
@@ -728,7 +734,7 @@ html.js .rv.in{opacity:1;transform:none;}
             <p class="work-type">学位作品配套 · 可直接试玩</p>
             <h3 class="work-title">《微光原野》Glimmer Field — 弱目的性原型</h3>
             <p class="work-desc">把任务清单、箭头、进度条全删掉之后，怎么证明玩家还知道该往哪走？——5 档 bot × 220 局仿真给答案：读流取道 3.91 异光/100s，2.7 倍压过硬推。</p>
-            <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas 2D</span><span class="tag">氛围探索</span><span class="tag">弱目的性</span><span class="tag">策略仿真</span></div>
+            <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas 2D</span><span class="tag">氛围探索</span><span class="tag">弱目的性</span><span class="tag">策略仿真</span><span class="tag">关卡引导</span></div>
           </div>
         </article>
         <article class="work-card rv" data-type="学位作品 · 氛围探索">
@@ -754,7 +760,7 @@ html.js .rv.in{opacity:1;transform:none;}
             <p class="work-type">游戏设计</p>
             <h3 class="work-title">《Chrono Loop》时间循环解谜</h3>
             <p class="work-desc">回溯不是附加技能，是整局解谜的地基——先在纸面上定死「回溯多长、哪些状态保留」，关卡才敢往上叠。Unity 程序 + 像素美术一人全流程。</p>
-            <div class="work-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Aseprite</span><span class="tag">时间回溯</span></div>
+            <div class="work-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Aseprite</span><span class="tag">时间回溯</span><span class="tag">关卡梯度</span><span class="tag">关卡白盒</span></div>
           </div>
         </article>
         <article class="work-card rv" data-type="游戏设计">
@@ -832,7 +838,7 @@ html.js .rv.in{opacity:1;transform:none;}
             <p class="work-type">互动媒体</p>
             <h3 class="work-title">《Chrono Loop Web》时间回溯原型</h3>
             <p class="work-desc">用 5 秒环形缓冲，而不是存档系统——因为试错窗口就那么长。死亡自动倒带 2.5 秒、R 键手动 3 秒，目标是让人 30 秒内看懂核心循环。点开即玩。</p>
-            <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas</span><span class="tag">JavaScript</span><span class="tag">时间回溯</span></div>
+            <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas</span><span class="tag">JavaScript</span><span class="tag">时间回溯</span><span class="tag">关卡白盒</span></div>
           </div>
         </article>
         <article class="work-card rv" data-type="系统工程">
@@ -975,7 +981,7 @@ html.js .rv.in{opacity:1;transform:none;}
             <p class="work-type">游戏设计</p>
             <h3 class="work-title">Mometa（UE5 卡牌游戏）· 手牌交互与难度调参</h3>
             <p class="work-desc">把「散落手牌」从常驻方案降级为检视态，不是妥协，是量化验证后的设计决策：8 张牌常驻散落只有 3–4 张可读，而横排的空间记忆是盲操作的基础。</p>
-            <div class="work-tags"><span class="tag">UE5</span><span class="tag">UMG</span><span class="tag">交互设计</span><span class="tag">高保真原型</span><span class="tag">自动化验收</span><span class="tag">逐层采样</span><span class="tag">难度曲线</span></div>
+            <div class="work-tags"><span class="tag">UE5</span><span class="tag">UMG</span><span class="tag">交互设计</span><span class="tag">高保真原型</span><span class="tag">自动化验收</span><span class="tag">逐层采样</span><span class="tag">难度曲线</span><span class="tag">原型先行</span></div>
           </div>
         </article>
       </div>
@@ -1097,6 +1103,7 @@ html.js .rv.in{opacity:1;transform:none;}
       <p class="modal-desc" id="modalDesc"></p>
       <div class="modal-story" id="modalStory"></div>
       <div class="modal-story" id="modalAi"></div>
+      <div class="modal-figure" id="modalFigure"></div>
       <div class="modal-play" id="modalPlay"></div>
       <p class="modal-note" id="modalNote"></p>
     </div>
@@ -1117,7 +1124,7 @@ const WORKS = [
     title: '《微光原野》Glimmer Field — 弱目的性原型',
     type: '学位作品配套 · 可直接试玩',
     status: '可试玩',
-    tags: ['HTML5', 'Canvas 2D', '氛围探索', '弱目的性', '策略仿真'],
+    tags: ['HTML5', 'Canvas 2D', '氛围探索', '弱目的性', '策略仿真', '关卡引导'],
     cover: 'assets/work-19.jpg',
     desc: '把任务清单、箭头、进度条全删掉之后，怎么证明玩家还知道该往哪走？——5 档 bot × 220 局仿真给答案：读流取道 3.91 异光/100s，2.7 倍压过硬推。',
     detail: 'HTML5 Canvas 写的弱目的性氛围原型，与《澳里·光景》构成同一条自变量轴（目的性／控制权）上的两个极值。配套策略仿真：5 档 bot × 220 局 × 120 秒，读流取道策略 3.91 异光/100s、2.7 倍压过狂推策略——赢的策略恰好符合设计意图，输的则否。相比依赖眼动仪等生理设备，这条验证路径不需要被试、不需要实验室排期。',
@@ -1151,11 +1158,17 @@ const WORKS = [
     title: '《Chrono Loop》时间循环解谜',
     type: '游戏设计',
     status: '已完成',
-    tags: ['Unity', 'C#', 'Aseprite', '时间回溯'],
+    tags: ['Unity', 'C#', 'Aseprite', '时间回溯', '关卡梯度', '关卡白盒'],
     cover: 'assets/work-1.jpg',
     desc: '回溯不是附加技能，是整局解谜的地基——先在纸面上定死「回溯多长、哪些状态保留」，关卡才敢往上叠。Unity 程序 + 像素美术一人全流程。',
     detail: '独立完成核心玩法设计、交互逻辑搭建与时间回溯功能开发；结合用户认知心理设计阶梯式关卡难度与即时反馈机制，优化玩家留存与游玩体验。使用 Aseprite 完成像素美术设计。',
-    story: ["独立开发的 Unity 解谜游戏，从创意构思、玩法设计到可玩版本全流程一人主导，同时承担程序实现与像素美术。", "核心机制是「时间回溯」：玩家可把角色倒回数秒前的位置重新规划路线。围绕它设计了阶梯式关卡——前期以单点回溯做教学，中后期叠加多段回溯与移动平台，难度按认知负荷渐进。", "全程用即时反馈（残影、音效、结算表现）降低试错挫败感，优化留存与游玩体验；美术用 Aseprite 绘制，保持统一的像素视觉语言。"]
+    story: ["独立开发的 Unity 解谜游戏，从创意构思、玩法设计到可玩版本全流程一人主导，同时承担程序实现与像素美术。", "核心机制是「时间回溯」：玩家可把角色倒回数秒前的位置重新规划路线。围绕它设计了阶梯式关卡——前期以单点回溯做教学，中后期叠加多段回溯与移动平台，难度按认知负荷渐进。", "全程用即时反馈（残影、音效、结算表现）降低试错挫败感，优化留存与游玩体验；美术用 Aseprite 绘制，保持统一的像素视觉语言。"],
+    figure: {
+      src: 'assets/chrono-level-whitebox.png',
+      alt: 'Chrono Loop Web L1 关卡白盒平面图',
+      caption: '<b>L1 白盒平面图</b>：A 起点（第一次试错）→ B 阶梯爬升（单点回溯教学）→ C 下降（板面尖刺）→ D 横移（通往出口）。坐标取自 chrono-web.html 的实测常量（画布 960×540、GROUND_Y 500、出口 810,152），不是示意图。',
+      captionEn: '<b>L1 whitebox</b>: A spawn and first trial → B stair climb (single-rewind tutorial) → C drop with spikes → D lateral run to the exit. Coordinates are the real constants used in chrono-web.html (960×540 canvas, GROUND_Y 500, exit at 810,152) — not a sketch.'
+    }
   },
   {
     no: '03',
@@ -1217,11 +1230,17 @@ const WORKS = [
     title: '《Chrono Loop Web》时间回溯原型',
     type: '互动媒体',
     status: '可试玩',
-    tags: ['HTML5', 'Canvas', 'JavaScript', '时间回溯'],
+    tags: ['HTML5', 'Canvas', 'JavaScript', '时间回溯', '关卡白盒'],
     cover: 'assets/work-7.jpg',
     desc: '用 5 秒环形缓冲，而不是存档系统——因为试错窗口就那么长。死亡自动倒带 2.5 秒、R 键手动 3 秒，目标是让人 30 秒内看懂核心循环。点开即玩。',
     detail: '将《Chrono Loop》的时间回溯核心机制移植为 Web 可玩原型：按帧记录角色状态（最多 5 秒），死亡后自动回溯或按 R 手动回溯 3 秒，倒带期间呈现残影拖尾与回流光点；含移动平台、尖刺陷阱与计时统计，完整展示「试错—倒带—重来」的核心玩法循环。',
     story: ["把《Chrono Loop》的时间回溯核心机制移植为浏览器可玩原型，用 Web 端验证「试错—倒带—重来」玩法循环的可行性。", "实现按帧状态记录：角色位置写入 5 秒环形缓冲，死亡后自动回溯 2.5 秒（2 倍速倒带），R 键可手动回溯 3 秒，倒带期间呈现残影拖尾与回流光点粒子；关卡含移动平台、尖刺陷阱与 EXIT 终点。", "开发中修复了历史耗尽兜底、按键残留等边界问题，并补充移动端触控虚拟按键与画布自适应，让面试官在手机上也能直接试玩。"],
+    figure: {
+      src: 'assets/chrono-level-whitebox.png',
+      alt: 'Chrono Loop Web L1 关卡白盒平面图',
+      caption: '<b>L1 白盒（就是能直接玩的那一关）</b>：6 块静态平台、5 处致命尖刺、1 段行程 660→880 的移动平台、出口在 (810,152)。底部那条换算留在这里：回溯窗口 5.0s × 水平速 280px/s ⇒ 理论位移上限 1400px，本关最远死亡回归约 240px（0.86s），冗余 5.8×。',
+      captionEn: '<b>L1 whitebox (the level you can actually play)</b>: 6 static platforms, 5 lethal spikes, one moving platform travelling 660→880, exit at (810,152). The arithmetic on the strip: 5.0 s rewind window × 280 px/s ⇒ 1400 px theoretical reach, while the furthest death return here is ~240 px (0.86 s) — 5.8× headroom.'
+    },
     link: 'chrono-web.html'
   },
   {
@@ -1355,7 +1374,7 @@ const WORKS = [
     title: 'Mometa（UE5 卡牌游戏）· 手牌交互与难度调参',
     type: '游戏设计',
     status: '开发中',
-    tags: ['UE5', 'UMG', '交互设计', '高保真原型', '自动化验收', '逐层采样', '难度曲线'],
+    tags: ['UE5', 'UMG', '交互设计', '高保真原型', '自动化验收', '逐层采样', '难度曲线', '原型先行'],
     cover: 'assets/work-20.png',
     desc: '把「散落手牌」从常驻方案降级为检视态，不是妥协，是量化验证后的设计决策：8 张牌常驻散落只有 3–4 张可读，而横排的空间记忆是盲操作的基础。',
     detail: 'UE5 卡牌游戏 Mometa 的手牌交互迭代。问题：横排手牌 8 张叠在 1180px 带里每张只露 147px，牌名数值读不全；但「位置=序号」的空间记忆支撑着玩家第三回合后的盲操作。方法：先做 HTML 高保真原型验证「网格取位+抖动」的散落布局（纯随机取位会堆成一坨），再落进 UMG——单击翻面、双击出牌、拖拽甩出，位姿数据存在牌上，选中浮层 / 取消归位 / hover 提层三处耦合统一走位姿基线。验证：6 步自动化验收把坐标直接喂进线上同一段拖拽代码（验真代码，不是影子实现），6/6 通过，抓出连点翻面吞牌、刷新打断拖拽 2 个真 bug。取舍：常驻散落被量化否定（可读性、空间记忆、单击被翻面占用、甩出=永久撕牌惩罚过重），最终改为「按住 Tab 检视、松手收回横排」，检视态甩出边界改为扔回牌库而非撕牌；同一套验收在检视态再跑一遍 6/6。撕牌不是惩罚动画，是这套牌库经济的地基：打出即撕、本战不再回来，一张牌的消耗要在构筑阶段就付过账；同时取消自由弃牌，只保留「手牌超 8 弃回牌库」一条安全阀。一场战斗对应一份牌库，战后整体复原、牌数守恒，下一场从完整牌组重新开局；另给极端构筑留了一个兜底，避免第一层就把伤害牌撕光直接卡死流程。场外还有一条：牌被甩出屏幕会被场上的东西吃掉，直接进撕牌堆、不走出牌结算——惩罚从扣血换成少一张牌，代价落在构筑而不是生命值。难度不靠手感，靠逐层采样。换图问题修好后第一局就死在最终章第 8 层——最后一章从没在真实敌池下被跑过。先把「每回合抽几张」单独拎出来：给它做一个能钉死起点的验收开关，从同一层同一血量起跑，结论是最后一章每回合只抽 1 张时四局全没过、抽到 3 张时三局全过，于是抽牌数改成 2/3/3；顺手查出两处抽牌配置并存且互相矛盾，统一成单一来源、不一致时打告警。全流程胜率并没有因此翻盘，硬点从最后一章转到第一章：Boss 四局四破，但「打赢就残」——满血进场、打完只剩十几点，换图后没有任何恢复窗口。于是把测法从「跑几局看胜负」换成逐层采样：每图每层记进层血量、回合数、战后血量，按角色上限归一化成百分比曲线，再对着曲线上真正的凹陷处动刀。改完之后最紧的那一段不再是断崖，最低进层点被抬了十几层，前两回合阵亡归零。边界：Tab 进入 InputComponent 与真人甩牌手感待手验，另绑右键兜底。',
@@ -1601,6 +1620,7 @@ const I18N_EN = {
   'works-more-note': 'Each essay: overview / process / design reasoning / retrospective',
   'filter-all': 'All', 'filter-ux': 'UX Picks', 'filter-degree': 'Degree Projects', 'filter-game': 'Game Design',
   'filter-media': 'Interactive Media', 'filter-visual': 'Visual Research', 'filter-systems': 'Systems Engineering',
+  'filter-level': 'Level Design',
   'works-empty': 'No projects in this category yet.',
   'skills-title': 'Skill <em>Set</em>',
   'skills-desc': 'From real projects and internship practice, grouped by category.',
@@ -1729,11 +1749,15 @@ let revealObs; // 滚动观察器（渲染前声明，避免 TDZ）
 const grid = $('#worksGrid');
 // 「学位作品」是跨 type 的一类：NO.00「学位作品配套 · 可直接试玩」与 NO.01「学位作品 · 氛围探索」
 const UX_PICKS = ['19', '01', '17']; // UX 精选：Mometa 手牌交互 / 澳里·光景 引导验证 / Co-Desk 在场感设计
+// 「关卡向」是给关卡策划岗看的 6 件，顺序按岗位匹配度排（不是按编号）
+const LEVEL_PICKS = ['19', '01', '02', '00', '08', '15'];
 const inCategory = (w, f) => f === 'all'
   || (f === 'UX 精选' ? UX_PICKS.includes(w.no)
+    : f === '关卡向' ? LEVEL_PICKS.includes(w.no)
     : (f === '学位作品' ? w.type.indexOf('学位作品') >= 0 : w.type === f));
 function renderWorks(filter = 'all'){
-  const list = WORKS.filter(w => inCategory(w, filter));
+  let list = WORKS.filter(w => inCategory(w, filter));
+  if (filter === '关卡向') list = LEVEL_PICKS.map(no => WORKS.find(w => w.no === no)).filter(Boolean);
   grid.innerHTML = list.map(w => { const lw = locWork(w); return `
     <article class="work-card rv" tabindex="0" role="button" aria-label="${t('card-view')} ${lw.title}"
       data-index="${WORKS.indexOf(w)}" data-type="${w.type}">
@@ -1809,6 +1833,17 @@ function openModal(i, trigger){
     aiBox.innerHTML = '';
   }
   const playBox = $('#modalPlay');
+  const figBox = $('#modalFigure');
+  const fig = WORKS[i] && WORKS[i].figure;
+  if (fig){
+    const cap = (LANG === 'en' && fig.captionEn) ? fig.captionEn : (fig.caption || '');
+    figBox.style.display = '';
+    figBox.innerHTML = '<figure><img src="' + fig.src + '" alt="' + (fig.alt || '') + '" loading="lazy">'
+      + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
+  } else {
+    figBox.style.display = 'none';
+    figBox.innerHTML = '';
+  }
   let playHtml = '';
   if (w.link){
     playHtml += '<a class="play-btn" href="' + w.link + '" target="_blank" rel="noopener">' + (w.linkLabel || t('play')) + '</a>';
