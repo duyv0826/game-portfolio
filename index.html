@@ -556,6 +556,19 @@ html.js .rv.in{opacity:1;transform:none;}
 .modal-figure a::after{content:"点击查看原图 ↗";position:absolute;right:10px;bottom:10px;font-size:11px;letter-spacing:.06em;color:var(--text);background:rgba(11,9,7,.8);border:1px solid var(--border-strong);border-radius:6px;padding:4px 8px;opacity:.85;}
 .modal-figure figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.8;}
 .modal-figure figcaption b{color:var(--accent);font-weight:600;}
+.modal-videos{margin:22px 0 0;padding-top:18px;border-top:1px dashed rgba(240,178,75,.28);}
+.modal-videos h4{
+  font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:.2em;
+  color:var(--accent-2);margin-bottom:12px;display:flex;align-items:center;gap:9px;
+}
+.modal-videos h4::before{content:"";width:20px;height:1px;background:var(--accent-2);opacity:.55;flex:none;}
+.vfig{margin:0;}
+.vfig video{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:10px;background:#05070d;}
+.vfig figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.7;}
+.videos-wide{margin-bottom:14px;}
+.videos-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.modal-videos .vnote{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.85;}
+@media(max-width:600px){.videos-row{grid-template-columns:repeat(2,1fr);}}
 .modal-note{
   margin-top:22px;font-size:13px;color:var(--accent-2);border:1px dashed rgba(255,138,92,.4);
   border-radius:8px;padding:12px 14px;background:rgba(255,138,92,.06);
@@ -1106,6 +1119,7 @@ html.js .rv.in{opacity:1;transform:none;}
       <div class="modal-story" id="modalStory"></div>
       <div class="modal-story" id="modalAi"></div>
       <div class="modal-figure" id="modalFigure"></div>
+      <div class="modal-videos" id="modalVideos"></div>
       <div class="modal-play" id="modalPlay"></div>
       <p class="modal-note" id="modalNote"></p>
     </div>
@@ -1381,6 +1395,13 @@ const WORKS = [
     status: '开发中',
     tags: ['UE5', 'UMG', '交互设计', '高保真原型', '自动化验收', '逐层采样', '难度曲线', '原型先行'],
     cover: 'assets/work-20.png',
+    videos: [
+      { src: 'assets/video/mometa-cast.mp4', cap: '三角色分镜 · 10 秒 · 640×352' },
+      { src: 'assets/video/mometa-idle-01.mp4', cap: '角色卡 2D 形变 idle · 岑烬', layout: 'col' },
+      { src: 'assets/video/mometa-idle-02.mp4', cap: '角色卡 2D 形变 idle · LU YAN', layout: 'col' },
+      { src: 'assets/video/mometa-idle-03.mp4', cap: '角色卡 2D 形变 idle · WEN SHENG', layout: 'col' }
+    ],
+    videoNote: '以上是角色卡立绘与 2D 网格形变动效（呼吸、衣料微动）；手牌散落、按住 Tab 检视、拖拽甩出这几段的实机录屏还没录，交互结论以文字与 6 步自动化验收为准。',
     desc: '先定节奏骨架，再定手牌：一场战斗＝一份牌库，打出即撕、战后整体复原，抽牌曲线靠逐层采样从每回合 1 张改成 2/3/3；8 张常驻散落只有 3–4 张可读，横排的空间记忆才是盲操作的地基，散落因此只留检视态。',
     detail: 'UE5 卡牌游戏 Mometa 的手牌交互迭代。问题：横排手牌 8 张叠在 1180px 带里每张只露 147px，牌名数值读不全；但「位置=序号」的空间记忆支撑着玩家第三回合后的盲操作。方法：先做 HTML 高保真原型验证「网格取位+抖动」的散落布局（纯随机取位会堆成一坨），再落进 UMG——单击翻面、双击出牌、拖拽甩出，位姿数据存在牌上，选中浮层 / 取消归位 / hover 提层三处耦合统一走位姿基线。验证：6 步自动化验收把坐标直接喂进线上同一段拖拽代码（验真代码，不是影子实现），6/6 通过，抓出连点翻面吞牌、刷新打断拖拽 2 个真 bug。取舍：常驻散落被量化否定（可读性、空间记忆、单击被翻面占用、甩出=永久撕牌惩罚过重），最终改为「按住 Tab 检视、松手收回横排」，检视态甩出边界改为扔回牌库而非撕牌；同一套验收在检视态再跑一遍 6/6。撕牌不是惩罚动画，是这套牌库经济的地基：打出即撕、本战不再回来，一张牌的消耗要在构筑阶段就付过账；同时取消自由弃牌，只保留「手牌超 8 弃回牌库」一条安全阀。一场战斗对应一份牌库，战后整体复原、牌数守恒，下一场从完整牌组重新开局；另给极端构筑留了一个兜底，避免第一层就把伤害牌撕光直接卡死流程。场外还有一条：牌被甩出屏幕会被场上的东西吃掉，直接进撕牌堆、不走出牌结算——惩罚从扣血换成少一张牌，代价落在构筑而不是生命值。难度不靠手感，靠逐层采样。换图问题修好后第一局就死在最终章第 8 层——最后一章从没在真实敌池下被跑过。先把「每回合抽几张」单独拎出来：给它做一个能钉死起点的验收开关，从同一层同一血量起跑，结论是最后一章每回合只抽 1 张时四局全没过、抽到 3 张时三局全过，于是抽牌数改成 2/3/3；顺手查出两处抽牌配置并存且互相矛盾，统一成单一来源、不一致时打告警。全流程胜率并没有因此翻盘，硬点从最后一章转到第一章：Boss 四局四破，但「打赢就残」——满血进场、打完只剩十几点，换图后没有任何恢复窗口。于是把测法从「跑几局看胜负」换成逐层采样：每图每层记进层血量、回合数、战后血量，按角色上限归一化成百分比曲线，再对着曲线上真正的凹陷处动刀。改完之后最紧的那一段不再是断崖，最低进层点被抬了十几层，前两回合阵亡归零。边界：Tab 进入 InputComponent 与真人甩牌手感待手验，另绑右键兜底。',
     story: ["节奏先定：一场战斗＝一份牌库、打出即撕、战后复原，这一层锁死了每局的资源密度，手牌怎么摆是它下面的问题。", "问题驱动：横排手牌读牌成本高，但散落成桌面状会不会毁掉「位置=序号」的空间记忆？先做 HTML 高保真原型验证布局算法——4×2 网格取位 + 抖动，纯随机取位会让 8 张牌堆成一坨，这是原型阶段踩出来的坑。", "动作语法与工程落地：单击翻面（ScaleX 压扁换面，不假装 3D）、双击出牌、拖拽甩出（80ms 速度采样 + 落点预测）；位姿守卫保证同一手牌刷新沿用位姿不重散，界面刷新不打断在途拖拽。", "验证：6 步自动化验收 A1–A6 坐标喂入真实代码路径，6/6 通过；抓出连点吞牌（改翻面排队）与刷新断拖（SetHand 作废在途拖拽）2 个真人会遇到的真 bug。", "杀死自己的创意：常驻散落 8 张仅 3–4 张可读、每回合重排抹掉空间记忆、甩出误触即永久撕牌——量化否定后降级为「按住 Tab 检视」态，越界惩罚由撕牌改为回牌库。好看与好用拆成两个状态，出牌永远在横排完成。", "撕牌的经济学：撕掉还能洗回来的话，稀缺性就成了装饰——所以裁定「一场战斗＝一份牌库」，战后整体复原、牌数守恒；同时留一个兜底，压力不变但不会在第 1 层断粮。惩罚按动作语义分级：检视态甩出回牌库，出牌常态甩出进撕牌堆，场外被吃掉直接进撕牌堆——看牌的动作不该被罚，误触也不该悄悄抹掉一张牌。", "难度是采样出来的：把「跑几局看胜负」换成「逐层记进层血量、回合数、战后血量」，按角色上限归一化成曲线，才知道真正紧的是哪一段——不是最后一章，是第一章的「打赢就残」。改完最紧的那一段从断崖变缓坡，最低进层点抬了十几层，前两回合阵亡归零。"],
@@ -1596,6 +1617,13 @@ const WORKS_EN = {
     status: 'In Development',
     tags: ['UE5', 'UMG', 'Interaction Design', 'Hi-Fi Prototyping', 'Automated Acceptance'],
     desc: 'Pacing first, hand second: one battle equals one deck — cards are torn on play, the deck is restored whole afterwards, and the draw curve was moved to 2/3/3 by per-floor sampling. Always-on scatter became a hold-Tab inspect state because only 3–4 of 8 cards stayed readable and row order anchors blind play.',
+    videos: [
+      { src: 'assets/video/mometa-cast.mp4', cap: 'Three-character cut · 10s · 640×352' },
+      { src: 'assets/video/mometa-idle-01.mp4', cap: 'Card art, 2D mesh idle · Cen Jin', layout: 'col' },
+      { src: 'assets/video/mometa-idle-02.mp4', cap: 'Card art, 2D mesh idle · LU YAN', layout: 'col' },
+      { src: 'assets/video/mometa-idle-03.mp4', cap: 'Card art, 2D mesh idle · WEN SHENG', layout: 'col' }
+    ],
+    videoNote: 'These are the card illustrations and their 2D mesh idle deformation (breathing, cloth micro-motion). The hand scatter, hold-Tab inspect and drag-flick interactions are not recorded yet — the interaction claims rest on the written record and the six automated acceptance steps.',
     detail: 'Hand-UI iteration for the UE5 card game Mometa. Eight cards in a 1180px row exposed only 147px each, hiding names and values, while position-as-index spatial memory supports blind play after round three. Validated a grid-plus-jitter scatter layout in an HTML hi-fi prototype, then implemented it in UMG: click flips, double-click plays, drag flicks. Six automated acceptance steps fed coordinates into the real drag code path, passing 6/6 and catching two real bugs (rapid-click card loss, refresh interrupting a drag). Always-on scatter was quantitatively rejected; the final design is hold-Tab inspect, release to restore the row, with out-of-bounds flicks returning cards to the deck instead of tearing them. Tearing is not a punishment animation but the base of the deck economy: a played card is torn and does not return mid-battle, so its cost has to be paid at deck-building time; free discarding is removed, leaving only the over-8-hands return to the deck as a safety valve. One battle, one deck: the deck is restored whole afterwards with card count conserved, so the next battle starts complete, plus a fallback for extreme builds that would otherwise tear every damage card on the first floor and stall. Off-board tearing exists as well: a card flicked off-screen is eaten by things on the field and goes straight to the torn pile without a play resolution — the penalty moves from HP to a lost card, landing on the build rather than the health bar. Difficulty here is sampled, not felt. After the map-transition bug was fixed, the first run died on floor 8 of the final chapter — that chapter had never been run against its real enemy pool. The draw-per-turn question was isolated first: a debug switch that pins starting floor and HP let runs begin from identical conditions, showing one card per turn failing every time and three cards passing every time, so the draw curve became 2/3/3; the same pass exposed two conflicting draw configs, now unified to one source with a mismatch warning. Full-run win rate did not flip, though — the hard point moved from the final chapter to the first, where the boss was broken 4/4 but left the player at a dozen HP with no recovery window before the next map. The method then changed from run-a-few-games-and-count-wins to per-floor sampling: entry HP, turn count and post-battle HP recorded on every floor, normalised against the cap of each character into percentage curves, so the cuts landed where the curve actually sagged. The tightest stretch stopped being a cliff, the lowest entry floor rose by more than a dozen floors, and deaths within the first two rounds dropped to zero. Tab input routing and real-hand flick feel await hands-on verification.',
     story: ['Pacing first: one battle equals one deck, cards are torn on play, the deck is restored afterwards — that layer fixes the resource density of every run, and how the hand is laid out sits underneath it.', 'Problem-driven: row hands are expensive to read, but would a table-like scatter destroy the “position = index” spatial memory? An HTML hi-fi prototype validated the layout first — 4×2 grid slots + jitter; pure random placement piles 8 cards into a clump, a pit found at prototype stage.', 'Action grammar and implementation: click flips (ScaleX squash-and-swap, not fake 3D), double-click plays, drag flicks (80ms velocity sampling + landing prediction); a pose guard keeps poses across hand refreshes, and UI refresh never interrupts an in-flight drag.', 'Verification: 6 automated acceptance steps A1–A6 feed coordinates into the real code path, 6/6 passing; caught two real bugs players would hit — rapid-click card loss (fixed with a flip queue) and refresh breaking a drag (SetHand now voids in-flight drags).', 'Killing my own idea: always-on scatter leaves only 3–4 of 8 cards readable, per-turn reshuffles erase spatial memory, and an accidental flick permanently tears a card — quantitatively rejected, demoted to hold-Tab inspect, with out-of-bounds flicks returning cards to the deck. Pretty and usable split into two states; playing a card always happens in the row.', 'Tearing as economy: if torn cards could be washed back, scarcity becomes decoration — hence one battle, one deck, restored whole afterwards with card count conserved, plus a fallback so an extreme build cannot stall on the first floor. The penalty scales with the meaning of the action: flicks in inspect mode return to the deck, flicks in play mode go to the torn pile, and off-screen cards are eaten — reading your hand should not be punished, and a mis-touch should not silently delete a card.', 'Difficulty is sampled, not felt: replace run-a-few-games-and-count-wins with per-floor HP and turn sampling, normalise into curves, and the tight stretch turns out to be the first chapter win-but-bleed boss, not the last chapter. After the cut, the tightest stretch became a slope and the lowest entry floor rose by more than a dozen floors.'],
     ai: {title: 'How AI Was Used', paras: [
@@ -1667,6 +1695,7 @@ const T = {
   'cover-suffix': { zh: '封面', en: 'cover' },
   'work-read': { zh: '附册全文 · 开发过程与设计思路 ↗', en: 'Full notes · dev process & design reasoning ↗' },
   'story-head': { zh: '开发过程 · 设计思路', en: 'Development · Design Reasoning' },
+  'video-head': { zh: '实机片段', en: 'Footage' },
   'play': { zh: '▶ 在浏览器中试玩', en: '▶ Play in Browser' },
   'gh': { zh: 'GitHub 源码 ↗', en: 'Source on GitHub ↗' },
   'doc': { zh: '附册全文 ↗', en: 'Full notes (EN) ↗' },
@@ -1852,6 +1881,23 @@ function openModal(i, trigger){
   } else {
     figBox.style.display = 'none';
     figBox.innerHTML = '';
+  }
+  const vidBox = $('#modalVideos');
+  if (w.videos && w.videos.length){
+    vidBox.style.display = '';
+    const wide = w.videos.filter(v => v.layout !== 'col');
+    const cols = w.videos.filter(v => v.layout === 'col');
+    vidBox.innerHTML = '<h4>' + t('video-head') + '</h4>'
+      + wide.map(v => '<figure class="vfig videos-wide"><video controls preload="metadata" playsinline src="' + v.src + '"></video>'
+          + '<figcaption>' + v.cap + '</figcaption></figure>').join('')
+      + (cols.length
+          ? '<div class="videos-row">' + cols.map(v => '<figure class="vfig"><video controls preload="metadata" playsinline src="' + v.src + '"></video>'
+              + '<figcaption>' + v.cap + '</figcaption></figure>').join('') + '</div>'
+          : '')
+      + (w.videoNote ? '<p class="vnote">' + w.videoNote + '</p>' : '');
+  } else {
+    vidBox.style.display = 'none';
+    vidBox.innerHTML = '';
   }
   let playHtml = '';
   if (w.link){
