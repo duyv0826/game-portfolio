@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>洪昺森 · 互动媒体艺术 / 游戏设计作品集</title>
-<meta name="description" content="洪昺森，澳门科技大学互动媒体艺术（游戏设计方向）研究生，个人作品集：游戏开发、互动媒体与视觉研究项目。">
+<meta name="description" content="洪昺森，澳门科技大学互动媒体艺术（游戏设计方向）研究生，求职方向：游戏策划（系统 / 关卡）。个人作品集：游戏开发、互动媒体与视觉研究项目。">
 <meta name="theme-color" content="#0B0907">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -13,7 +13,7 @@
 <!-- 社交分享卡片：og:image 使用本仓库自托管封面（2026-09-24 修复：不再依赖外部部署域名） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士。20 个作品，含学位作品《澳里·光景》氛围探索游戏：Chrono Loop 时间循环解谜、声景生成器、LLM 分支叙事等，其中 7 个可在浏览器直接打开。">
+<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：游戏策划（系统 / 关卡）。20 个作品，含学位作品《澳里·光景》氛围探索游戏：Chrono Loop 时间循环解谜、声景生成器、LLM 分支叙事等，其中 7 个可在浏览器直接打开。">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/">
 <meta property="og:site_name" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
 <meta property="og:locale" content="zh_CN">
@@ -670,7 +670,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <p class="hero-tag">GAME DESIGN · INTERACTIVE MEDIA</p>
           <h1 class="hero-name" data-i18n="hero-name">洪昺森<span class="dot">.</span></h1>
           <p class="hero-title" data-i18n="hero-title">互动媒体艺术 · 游戏设计方向 <strong>研究生</strong><br>澳门科技大学</p>
-          <p class="hero-sub" data-i18n="hero-sub">澳门科技大学互动媒体艺术（游戏设计方向）在读硕士。当前研究：氛围探索游戏的<b>弱目的性设计</b>——我放进游戏的引导，到底有没有被玩家接到。可玩原型《微光原野》用 5 档策略 bot × 220 局仿真把设计意图跑成数据；Unity 工程 79 个自研脚本、204 个自动化测试全部通过。</p>
+          <p class="hero-sub" data-i18n="hero-sub">澳门科技大学互动媒体艺术（游戏设计方向）在读硕士，找<b>游戏策划（系统 / 关卡）</b>方向的实习。当前研究：氛围探索游戏的<b>弱目的性设计</b>——我放进游戏的引导，到底有没有被玩家接到。可玩原型《微光原野》用 5 档策略 bot × 220 局仿真把设计意图跑成数据；Unity 工程 79 个自研脚本、204 个自动化测试全部通过。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#works" data-i18n="hero-view">查看作品</a>
             <a class="btn btn-ghost" href="#contact" data-i18n="hero-contact">与我联系</a>
@@ -1163,6 +1163,9 @@ const WORKS = [
     tags: ['Unity', 'C#', 'Aseprite', '时间回溯', '关卡梯度', '关卡白盒'],
     cover: 'assets/work-1.jpg',
     desc: '回溯不是附加技能，是整局解谜的地基：先画 L1 白盒，把回溯窗口 5 秒、哪些状态保留、四段教学梯度在纸上定死，关卡才敢往上叠。Unity 程序 + 像素美术一人全流程。',
+    link: 'chrono-web.html',
+    linkLabel: '▶ 试玩同机制 Web 版',
+    note: '线上试玩是同一机制的 Web 移植（NO.08）：帧级状态环形缓冲、死亡自动回溯 2.5 秒、R 手动回溯 3 秒，含移动平台、尖刺与计时统计，支持移动端触控。Unity 原版为本地工程，未提供在线演示。',
     detail: '独立完成核心玩法设计、交互逻辑搭建与时间回溯功能开发；结合用户认知心理设计阶梯式关卡难度与即时反馈机制，优化玩家留存与游玩体验。使用 Aseprite 完成像素美术设计。',
     story: ["独立开发的 Unity 解谜游戏，从创意构思、玩法设计到可玩版本全流程一人主导，同时承担程序实现与像素美术。", "核心机制是「时间回溯」：玩家可把角色倒回数秒前的位置重新规划路线。围绕它设计了阶梯式关卡——前期以单点回溯做教学，中后期叠加多段回溯与移动平台，难度按认知负荷渐进。", "全程用即时反馈（残影、音效、结算表现）降低试错挫败感，优化留存与游玩体验；美术用 Aseprite 绘制，保持统一的像素视觉语言。"],
     figure: {
@@ -1430,6 +1433,9 @@ const WORKS_EN = {
     status: 'Completed',
     tags: ['Unity', 'C#', 'Aseprite', 'Time Rewind'],
     desc: 'Rewind isn’t an add-on skill but the foundation of every puzzle: the L1 whitebox pins the 5-second rewind window, which states persist, and a four-stage teaching gradient on paper before any level stacks on top. Solo: Unity code + pixel art.',
+    link: 'chrono-web.html',
+    linkLabel: '▶ Play the web build',
+    note: 'The online build is the web port of the same mechanic (NO.08): frame-level state ring buffer, auto rewind 2.5s on death, manual 3s on R, with moving platforms, spikes and a timer, plus mobile touch. The Unity original is a local project with no online demo.',
     detail: 'Solo-developed core gameplay design, interaction logic, and the time-rewind feature in Unity with C#. Tiered level difficulty and real-time feedback informed by cognitive psychology to improve retention and play experience. Pixel art in Aseprite.',
     story: ['A solo Unity puzzle game — one person from concept and gameplay design to a playable build, covering both code and pixel art.', 'The core mechanic is time rewind: pull the character back a few seconds to re-plan the route. Levels are tiered around it — early single-point rewinds teach, later multi-stage rewinds and moving platforms raise cognitive load gradually.', 'Constant real-time feedback (afterimages, sound, result screens) softens trial-and-error frustration; Aseprite art keeps one consistent pixel language.']
   },
@@ -1606,7 +1612,7 @@ const I18N_EN = {
   'nav-works': 'Works', 'nav-skills': 'Skills', 'nav-experience': 'Experience', 'nav-about': 'About', 'nav-contact': 'Contact',
   'hero-name': 'Bingsen Hong<span class="dot">.</span>',
   'hero-title': 'Interactive Media Arts · Game Design <strong>Graduate Student</strong><br>Macau University of Science and Technology',
-  'hero-sub': 'M.A. candidate in Interactive Media Arts (game design focus) at Macau University of Science and Technology. Current research: <b>weak-purpose design</b> in atmospheric exploration games — does the guidance I place actually reach the player? The playable prototype Glimmer Field turns design intent into data via 5 strategy-bot tiers × 220 simulated runs; the Unity project carries 79 custom scripts and 204 passing automated tests.',
+  'hero-sub': 'M.A. candidate in Interactive Media Arts (game design focus) at Macau University of Science and Technology, looking for a <b>game design</b> internship (systems / levels). Current research: <b>weak-purpose design</b> in atmospheric exploration games — does the guidance I place actually reach the player? The playable prototype Glimmer Field turns design intent into data via 5 strategy-bot tiers × 220 simulated runs; the Unity project carries 79 custom scripts and 204 passing automated tests.',
   'hero-view': 'View Works', 'hero-contact': 'Get in Touch',
   'term-bar': 'whoami · Bingsen Hong',
   'term-name': '<b>Bingsen Hong</b> · 洪昺森',
