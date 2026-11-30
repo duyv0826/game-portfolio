@@ -1164,6 +1164,22 @@ const WORKS = [
       '我自己改的是设计判断。3000 局基线跑出单空间 10.6 秒，而 GDD 目标是 3–6 分钟：AI 会顺手去调碎片数量把数凑上去；我算了 18×12 场地斜穿一次 6.4 秒、凑 180 秒得走 28 趟对角线，所以这不是参数问题，是计时口径错了，只能改口径。',
       '边界：420 局全是 bot 行为，只说明引导在理想执行下的上限，不能说明玩家有没有接住。真人被试那一半还没做，页面上照实写着没答。'
     ]},
+    figure: {
+      items: [
+        {
+          src: 'assets/aoli-guidance-ablation.svg',
+          alt: '《澳里·光景》420 局引导消融：四种条件下的收齐率与用时中位',
+          caption: '<b>420 局引导消融</b>：7 条件 × 60 seeds × 120 秒。只留方位，收齐率从 10% 拉到 100%、用时中位从 95.3 s 降到 9.7 s；再补距离数字（9.59 s），或让 bot 预先规划整张图并按计划减速（12.68 s），都不再提升——方位是唯一有效变量。全部为 bot 行为，不代表玩家接住。',
+          captionEn: '<b>420-run guidance ablation</b>: 7 conditions × 60 seeds × 120 s. Direction-only lifts full collection from 10% to 100% and cuts median time from 95.3 s to 9.7 s. Adding distance figures (9.59 s) or letting the bot plan the whole map at reduced speed (12.68 s) improves nothing — direction is the only effective variable. Bot behaviour throughout, not evidence that players pick it up.'
+        },
+        {
+          src: 'assets/aoli-scale-ceiling.svg',
+          alt: '《澳里·光景》场地尺度上限：18×12 场地、实测 10.6 秒与 180 秒目标对比',
+          caption: '<b>场地尺度的数学上限</b>：18 × 12 u 场地、速度 3.4 u/s，斜穿全场只要 6.4 s；3000 局实测单空间 10.6 s、整局 31.8 s，而 3 分钟的目标需要走 612 u ＝ 28 趟对角线。这个缺口调碎片数量、提示价、拼图块数都补不回来，只能改计时口径。',
+          captionEn: '<b>The scale ceiling</b>: an 18 × 12 u field at 3.4 u/s is crossed diagonally in 6.4 s. 3,000 deterministic runs give 10.6 s per space and 31.8 s per session, while a 3-minute target would require 612 u — 28 diagonal crossings. No amount of fragment-count, hint-price or puzzle-piece tuning closes that gap; only the time budget can change.'
+        }
+      ]
+    },
     link: 'https://duyv0826.github.io/game-portfolio/thesis/',
     linkLabel: '▶ 打开学位作品说明页',
     note: '这是学位作品的说明页（系统架构 + 12 张界面截图），游戏本体仍在开发中，暂未开放试玩；封面图为原型实机画面。',

@@ -1,0 +1,56 @@
+<svg width="2000" height="1125" viewBox="0 0 2000 1125" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','Noto Sans SC','PingFang SC',sans-serif">
+  <rect width="2000" height="1125" fill="#0e1726"/>
+
+  <text x="80" y="86" fill="#ffffff" font-size="46" font-weight="700">《澳里·光景》· 420 局引导消融</text>
+  <text x="80" y="134" fill="#8b98a5" font-size="22">7 条件 × 60 seeds × 120 秒 · 不开编辑器 · 0.2 秒出全部结果 · 此处列 4 个关键条件</text>
+  <text x="80" y="198" fill="#c8d3e0" font-size="20">条形长度 = 收齐全部碎片的比例　　条外数字 = 收齐率　　右侧数字 = 用时中位（秒）</text>
+
+  <line x1="1360" y1="246" x2="1360" y2="860" stroke="#2a3b55" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="1360" y="232" fill="#4b5f7a" font-size="16" text-anchor="middle">100%</text>
+
+  <!-- 条件 1：无方位基线 -->
+  <text x="80" y="290" fill="#ffffff" font-size="20" font-weight="700">无方位信息</text>
+  <text x="80" y="318" fill="#8b98a5" font-size="15">场景全可见，只不给方位文案</text>
+  <rect x="420" y="260" width="94" height="92" fill="#55606e" rx="2"/>
+  <text x="1385" y="316" fill="#9aa8b8" font-size="34" font-weight="700">10%</text>
+  <text x="1520" y="306" fill="#9aa8b8" font-size="34" font-weight="700">95.3 s</text>
+  <text x="1520" y="334" fill="#8b98a5" font-size="15">用时中位</text>
+
+  <!-- 条件 2：仅方位 -->
+  <text x="80" y="458" fill="#ffffff" font-size="20" font-weight="700">仅方位信息</text>
+  <text x="80" y="486" fill="#8b98a5" font-size="15">左前方 / 右后方，不给数字</text>
+  <rect x="420" y="428" width="940" height="92" fill="#3fd0c9" rx="2"/>
+  <text x="1385" y="484" fill="#3fd0c9" font-size="34" font-weight="700">100%</text>
+  <text x="1520" y="474" fill="#ffffff" font-size="34" font-weight="700">9.7 s</text>
+  <text x="1520" y="502" fill="#8b98a5" font-size="15">用时中位 · 唯一有效变量</text>
+
+  <!-- 条件 3：方位 + 距离 -->
+  <text x="80" y="626" fill="#ffffff" font-size="20" font-weight="700">方位 + 距离数字</text>
+  <text x="80" y="654" fill="#8b98a5" font-size="15">在方位上再补“还有 6.2 米”</text>
+  <rect x="420" y="596" width="940" height="92" fill="#79e0d6" rx="2"/>
+  <text x="1385" y="652" fill="#79e0d6" font-size="34" font-weight="700">100%</text>
+  <text x="1520" y="642" fill="#ffffff" font-size="34" font-weight="700">9.59 s</text>
+  <text x="1520" y="670" fill="#8b98a5" font-size="15">加距离，没有再提升</text>
+
+  <!-- 条件 4：方位 + 规划 + 减速 -->
+  <text x="80" y="794" fill="#ffffff" font-size="20" font-weight="700">方位 + 预先规划 + 减速</text>
+  <text x="80" y="822" fill="#8b98a5" font-size="15">bot 已知整张图并按计划走，速度压慢</text>
+  <rect x="420" y="764" width="940" height="92" fill="#f2b544" rx="2"/>
+  <text x="1385" y="820" fill="#f2b544" font-size="34" font-weight="700">100%</text>
+  <text x="1520" y="810" fill="#ffffff" font-size="34" font-weight="700">12.68 s</text>
+  <text x="1520" y="838" fill="#8b98a5" font-size="15">信息更多，反而更慢</text>
+
+  <!-- X 轴刻度 -->
+  <line x1="420" y1="880" x2="1360" y2="880" stroke="#1e2d42" stroke-width="2"/>
+  <text x="420" y="906" fill="#4b5f7a" font-size="15" text-anchor="middle">0%</text>
+  <text x="655" y="906" fill="#4b5f7a" font-size="15" text-anchor="middle">25%</text>
+  <text x="890" y="906" fill="#4b5f7a" font-size="15" text-anchor="middle">50%</text>
+  <text x="1125" y="906" fill="#4b5f7a" font-size="15" text-anchor="middle">75%</text>
+  <text x="1360" y="906" fill="#4b5f7a" font-size="15" text-anchor="middle">100%</text>
+
+  <!-- 结论 -->
+  <text x="80" y="972" fill="#ffffff" font-size="22" font-weight="700">结论：方位是唯一有效变量。</text>
+  <text x="80" y="1008" fill="#8b98a5" font-size="19">再补距离数字、再让 bot 预先规划整张图并减速，收齐率都停在 100%，用时不降反升。</text>
+  <text x="80" y="1044" fill="#8b98a5" font-size="19">边界：420 局全是 bot 行为，只说明引导在理想执行下的上限，不代表玩家接住——真人被试那一半还没答。</text>
+
+</svg>

@@ -1,0 +1,57 @@
+<svg width="2000" height="980" viewBox="0 0 2000 980" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','Noto Sans SC','PingFang SC',sans-serif">
+  <rect width="2000" height="980" fill="#0e1726"/>
+
+  <text x="80" y="86" fill="#ffffff" font-size="46" font-weight="700">《澳里·光景》· 场地尺度设的天花板</text>
+  <text x="80" y="134" fill="#8b98a5" font-size="22">18 × 12 u 场地 · 速度 3.4 u/s · 8 碎片全场可见 · 3000 局确定性仿真（3 策略 × 1000 seeds）</text>
+
+  <!-- 左：场地俯视 -->
+  <text x="80" y="196" fill="#c8d3e0" font-size="20">单空间场地：18 × 12 u（40 px = 1 u）</text>
+  <rect x="110" y="230" width="720" height="480" fill="#152233" stroke="#3fd0c9" stroke-width="2"/>
+  <rect x="150" y="270" width="640" height="400" fill="none" stroke="#2a3b55" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="150" y="258" fill="#4b5f7a" font-size="15">碎片可行域 ±8 × ±5 u</text>
+
+  <line x1="110" y1="710" x2="830" y2="230" stroke="#f2b544" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="110" cy="710" r="5" fill="#f2b544"/>
+  <circle cx="830" cy="230" r="5" fill="#f2b544"/>
+
+  <path d="M470 470 L640 540 L730 420 L560 320" fill="none" stroke="#79e0d6" stroke-width="3"/>
+  <circle cx="470" cy="470" r="7" fill="#ffffff"/>
+  <circle cx="640" cy="540" r="5" fill="#79e0d6"/>
+  <circle cx="730" cy="420" r="5" fill="#79e0d6"/>
+  <circle cx="560" cy="320" r="5" fill="#79e0d6"/>
+  <text x="470" y="450" fill="#ffffff" font-size="15">出生 (0,0)</text>
+
+  <text x="470" y="738" fill="#8b98a5" font-size="16" text-anchor="middle">18 u</text>
+  <text x="92" y="470" fill="#8b98a5" font-size="16" text-anchor="middle" transform="rotate(-90 92 470)">12 u</text>
+
+  <!-- 左下图例 -->
+  <line x1="110" y1="772" x2="150" y2="772" stroke="#f2b544" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="164" y="778" fill="#f2b544" font-size="17">斜穿全场 21.6 u = 6.4 s</text>
+  <line x1="490" y1="772" x2="530" y2="772" stroke="#79e0d6" stroke-width="3"/>
+  <text x="544" y="778" fill="#79e0d6" font-size="17">实测贪心路线中位 32.3 u（移动约 9.5 s）</text>
+
+  <!-- 右：时间对比 -->
+  <text x="1080" y="196" fill="#c8d3e0" font-size="20">一局单空间：实测 vs 目标</text>
+
+  <text x="1120" y="292" fill="#79e0d6" font-size="16">实测中位</text>
+  <rect x="1120" y="302" width="41" height="54" fill="#3fd0c9"/>
+  <text x="1180" y="338" fill="#ffffff" font-size="21" font-weight="700">10.6 s</text>
+
+  <text x="1120" y="392" fill="#f2b544" font-size="16">目标下限</text>
+  <rect x="1120" y="402" width="700" height="54" fill="#f2b544" opacity="0.18"/>
+  <rect x="1120" y="402" width="700" height="54" fill="none" stroke="#f2b544" stroke-width="2"/>
+  <text x="1132" y="436" fill="#f2b544" font-size="18">180 s（3 分钟）</text>
+
+  <text x="1240" y="384" fill="#f2b544" font-size="19" font-weight="700">差 17–34 倍</text>
+
+  <g fill="#55606e">
+    <rect x="1120" y="508" width="16" height="24"/><rect x="1145" y="508" width="16" height="24"/><rect x="1170" y="508" width="16" height="24"/><rect x="1195" y="508" width="16" height="24"/><rect x="1220" y="508" width="16" height="24"/><rect x="1245" y="508" width="16" height="24"/><rect x="1270" y="508" width="16" height="24"/><rect x="1295" y="508" width="16" height="24"/><rect x="1320" y="508" width="16" height="24"/><rect x="1345" y="508" width="16" height="24"/><rect x="1370" y="508" width="16" height="24"/><rect x="1395" y="508" width="16" height="24"/><rect x="1420" y="508" width="16" height="24"/><rect x="1445" y="508" width="16" height="24"/><rect x="1470" y="508" width="16" height="24"/><rect x="1495" y="508" width="16" height="24"/><rect x="1520" y="508" width="16" height="24"/><rect x="1545" y="508" width="16" height="24"/><rect x="1570" y="508" width="16" height="24"/><rect x="1595" y="508" width="16" height="24"/><rect x="1620" y="508" width="16" height="24"/><rect x="1645" y="508" width="16" height="24"/><rect x="1670" y="508" width="16" height="24"/><rect x="1695" y="508" width="16" height="24"/><rect x="1720" y="508" width="16" height="24"/><rect x="1745" y="508" width="16" height="24"/><rect x="1770" y="508" width="16" height="24"/><rect x="1795" y="508" width="16" height="24"/>
+  </g>
+  <text x="1120" y="572" fill="#ffffff" font-size="19">凑够 180 s 要走 612 u = 28 趟对角线</text>
+  <text x="1120" y="612" fill="#8b98a5" font-size="17">而 8 块碎片的最优路线只有 32.3 u</text>
+  <text x="1120" y="652" fill="#8b98a5" font-size="17">整局实测 31.8 s，目标是 10–20 分钟</text>
+
+  <!-- 结论 -->
+  <text x="80" y="878" fill="#ffffff" font-size="22" font-weight="700">结论：这不是参数没调好，是尺度算出来的上限。</text>
+  <text x="80" y="914" fill="#8b98a5" font-size="19">调碎片数量、提示价、拼图块数都补不回来——只能改计时口径。10.6 s 是 3000 局中位，任何人重跑同一张表。</text>
+</svg>
