@@ -1366,6 +1366,16 @@ const WORKS = [
     story: ["纯前端分支叙事游戏，零依赖零构建、双击即玩；全部内容 config 驱动，引擎零改动即可扩展新剧情。", "4 章 18 结局 18 线索的叙事图，包含第四章源头真结局（链式双线索）、真结局尾声（回访地基）、陷阱门控（假终结·双刃剑）、出口陷阱（伪出口·绕圈）等结构设计；内置线索与结局图鉴，收集进度本地保存。", "提供「运行回归测试」按钮随时自检剧情图完整性，把叙事结构当作可测试的系统来维护，保证多结局逻辑不穿帮。"],
     link: 'https://duyv0826.github.io/room-of-choice/',
     github: 'https://github.com/duyv0826/room-of-choice',
+    figure: {
+      items: [
+        {
+          src: 'assets/room-of-choice-structure.svg',
+          alt: '《抉择的房间》叙事结构图：30 个节点、18 个结局、4 章，含 3 条跨章线索捷径与 2 条陷阱路径',
+          caption: '<b>叙事结构图</b>：30 节点、18 结局、4 章、18 条线索，由 js/config.js 直接导出，不是手画的示意草图。蓝色虚线是拿到某条线索才解锁的跨章捷径（共 3 条），红色两条是伪出口与假终结，金色虚线框标的是真结局必须同时在手的两条钥匙线索（「布置房间的人」与「追上自己」）。线索图鉴、陷阱门控和「运行回归测试」自检的对象，都是这张图本身。',
+          captionEn: '<b>Narrative graph</b>: 30 nodes, 18 endings, 4 chapters, 18 clues — exported straight from js/config.js, not drawn by hand as a diagram. Blue dashed edges are cross-chapter shortcuts unlocked only by a specific clue (3 in total); the two red ones are the false exit and the false finale; the gold dashed outline marks the two key clues the true ending needs in hand at once (the room-arranger and catching up with yourself). The clue codex, trap gating and the built-in regression test all run on this graph.'
+        }
+      ]
+    },
     hint: '每个场景选一个动作 · 走到结局不算失败 · 重新开始不会清空已记住的东西'
   },
   {
