@@ -4,6 +4,9 @@ _shots/
 _uploaded.bin
 index.backup-*.html
 
+# 视频合成临时产物（thesis/video 的中间素材，页面未引用）
+thesis/video/_build/
+
 # 历史 AI 原图备份
 assets/_ai_backup/
 _ai_backup/
