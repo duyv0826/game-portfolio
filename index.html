@@ -769,7 +769,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-cover">
             <img src="assets/work-1.jpg" alt="《Chrono Loop》时间循环解谜 封面" loading="lazy" width="1280" height="720">
             <span class="work-no">02</span>
-            <span class="work-status">已完成</span>
+            <span class="work-status playable">已完成</span>
           </div>
           <div class="work-body">
             <p class="work-type">游戏设计</p>
@@ -1405,6 +1405,34 @@ const WORKS = [
     desc: '先定节奏骨架，再定手牌：一场战斗＝一份牌库，打出即撕、战后整体复原，抽牌曲线靠逐层采样从每回合 1 张改成 2/3/3；8 张常驻散落只有 3–4 张可读，横排的空间记忆才是盲操作的地基，散落因此只留检视态。',
     detail: 'UE5 卡牌游戏 Mometa 的手牌交互迭代。问题：横排手牌 8 张叠在 1180px 带里每张只露 147px，牌名数值读不全；但「位置=序号」的空间记忆支撑着玩家第三回合后的盲操作。方法：先做 HTML 高保真原型验证「网格取位+抖动」的散落布局（纯随机取位会堆成一坨），再落进 UMG——单击翻面、双击出牌、拖拽甩出，位姿数据存在牌上，选中浮层 / 取消归位 / hover 提层三处耦合统一走位姿基线。验证：6 步自动化验收把坐标直接喂进线上同一段拖拽代码（验真代码，不是影子实现），6/6 通过，抓出连点翻面吞牌、刷新打断拖拽 2 个真 bug。取舍：常驻散落被量化否定（可读性、空间记忆、单击被翻面占用、甩出=永久撕牌惩罚过重），最终改为「按住 Tab 检视、松手收回横排」，检视态甩出边界改为扔回牌库而非撕牌；同一套验收在检视态再跑一遍 6/6。撕牌不是惩罚动画，是这套牌库经济的地基：打出即撕、本战不再回来，一张牌的消耗要在构筑阶段就付过账；同时取消自由弃牌，只保留「手牌超 8 弃回牌库」一条安全阀。一场战斗对应一份牌库，战后整体复原、牌数守恒，下一场从完整牌组重新开局；另给极端构筑留了一个兜底，避免第一层就把伤害牌撕光直接卡死流程。场外还有一条：牌被甩出屏幕会被场上的东西吃掉，直接进撕牌堆、不走出牌结算——惩罚从扣血换成少一张牌，代价落在构筑而不是生命值。难度不靠手感，靠逐层采样。换图问题修好后第一局就死在最终章第 8 层——最后一章从没在真实敌池下被跑过。先把「每回合抽几张」单独拎出来：给它做一个能钉死起点的验收开关，从同一层同一血量起跑，结论是最后一章每回合只抽 1 张时四局全没过、抽到 3 张时三局全过，于是抽牌数改成 2/3/3；顺手查出两处抽牌配置并存且互相矛盾，统一成单一来源、不一致时打告警。全流程胜率并没有因此翻盘，硬点从最后一章转到第一章：Boss 四局四破，但「打赢就残」——满血进场、打完只剩十几点，换图后没有任何恢复窗口。于是把测法从「跑几局看胜负」换成逐层采样：每图每层记进层血量、回合数、战后血量，按角色上限归一化成百分比曲线，再对着曲线上真正的凹陷处动刀。改完之后最紧的那一段不再是断崖，最低进层点被抬了十几层，前两回合阵亡归零。边界：Tab 进入 InputComponent 与真人甩牌手感待手验，另绑右键兜底。',
     story: ["节奏先定：一场战斗＝一份牌库、打出即撕、战后复原，这一层锁死了每局的资源密度，手牌怎么摆是它下面的问题。", "问题驱动：横排手牌读牌成本高，但散落成桌面状会不会毁掉「位置=序号」的空间记忆？先做 HTML 高保真原型验证布局算法——4×2 网格取位 + 抖动，纯随机取位会让 8 张牌堆成一坨，这是原型阶段踩出来的坑。", "动作语法与工程落地：单击翻面（ScaleX 压扁换面，不假装 3D）、双击出牌、拖拽甩出（80ms 速度采样 + 落点预测）；位姿守卫保证同一手牌刷新沿用位姿不重散，界面刷新不打断在途拖拽。", "验证：6 步自动化验收 A1–A6 坐标喂入真实代码路径，6/6 通过；抓出连点吞牌（改翻面排队）与刷新断拖（SetHand 作废在途拖拽）2 个真人会遇到的真 bug。", "杀死自己的创意：常驻散落 8 张仅 3–4 张可读、每回合重排抹掉空间记忆、甩出误触即永久撕牌——量化否定后降级为「按住 Tab 检视」态，越界惩罚由撕牌改为回牌库。好看与好用拆成两个状态，出牌永远在横排完成。", "撕牌的经济学：撕掉还能洗回来的话，稀缺性就成了装饰——所以裁定「一场战斗＝一份牌库」，战后整体复原、牌数守恒；同时留一个兜底，压力不变但不会在第 1 层断粮。惩罚按动作语义分级：检视态甩出回牌库，出牌常态甩出进撕牌堆，场外被吃掉直接进撕牌堆——看牌的动作不该被罚，误触也不该悄悄抹掉一张牌。", "难度是采样出来的：把「跑几局看胜负」换成「逐层记进层血量、回合数、战后血量」，按角色上限归一化成曲线，才知道真正紧的是哪一段——不是最后一章，是第一章的「打赢就残」。改完最紧的那一段从断崖变缓坡，最低进层点抬了十几层，前两回合阵亡归零。"],
+    figure: {
+      items: [
+        {
+          src: 'assets/mometa-hand-scatter.png',
+          alt: 'Mometa HTML 高保真原型 · 4×2 网格取位 + 抖动散落',
+          caption: '<b>HTML 高保真原型（原型先行）</b>：4×2 网格取位 + 抖动，先在网页里验证散落布局算法，再落进 UMG；纯随机取位会把 8 张牌堆成一坨，这是原型阶段踩出的坑。',
+          captionEn: '<b>HTML hi-fi prototype (prototype first)</b>: 4×2 grid slots + jitter, validating the scatter layout in the browser before UMG. Pure random placement piles 8 cards into a clump — a pit found at prototype stage.'
+        },
+        {
+          src: 'assets/mometa-hud-redesign.png',
+          alt: 'Mometa 竖屏战斗界面重排诊断与对照表',
+          caption: '<b>竖屏 HUD 重排方案</b>：左侧手机竖屏战斗界面，右侧是现有 HUD 诊断与「现状 / 处置 / 为什么」对照——信息取舍先在纸面和原型上定，再进引擎。',
+          captionEn: '<b>Portrait HUD redesign</b>: phone battle UI on the left; existing-HUD diagnosis and a "current → change → why" table on the right. Information trade-offs are settled on paper and prototype before going into the engine.'
+        },
+        {
+          src: 'assets/mometa-battle-flow.svg',
+          alt: 'Mometa 单场战斗回合流程状态机',
+          caption: '<b>回合流程状态机</b>：开局保底 → 玩家回合 → 敌方意图 → 结算阶段 → 回合结束；每段对应源码模块（CardSystem / BattleSystem / DiceSystem / TarotSystem 等）。',
+          captionEn: '<b>Battle turn flow</b>: opening guarantee → player turn → enemy intent → resolution → turn end. Each stage maps to a source module (CardSystem / BattleSystem / DiceSystem / TarotSystem, etc.).'
+        },
+        {
+          src: 'assets/mometa-deck-economy.svg',
+          alt: 'Mometa 牌库经济流与系统分层',
+          caption: '<b>牌库经济与系统分层</b>：构筑 → 战斗内手牌 → 撕牌堆 → 战后复原（牌数守恒）；旁注安全阀与兜底，下方是数据 / 规则 / 流程 / 表现 / 联机骨架五层。',
+          captionEn: '<b>Deck economy and system layers</b>: build → battle hand → torn pile → post-battle restoration (card count conserved); safety valves and fallback on the side, with data / rules / flow / presentation / networking layers below.'
+        }
+      ]
+    },
     ai: {title: 'AI 使用说明', paras: [
       '原型阶段先交给 AI 提速：用 AI 写 HTML 高保真原型验证「4×2 网格取位 + 抖动」的布局算法，比直接在 UE 里搭快一个量级；确认可行后才进 UMG 落地位姿、拖拽甩出与三处耦合改基线的实现。',
       'AI 的两版都是「代码合理、手感不成立」：第一版纯随机取位，读代码没问题，跑起来 8 张牌堆成一坨；第二版留边只留半个牌宽，旋转后外接框变大被桌面裁角。这类问题只有跑到眼睛能看见才暴露，所以判断标准不是读代码，是 6 条可执行断言 A1–A6。',
@@ -1873,11 +1901,15 @@ function openModal(i, trigger){
   const figBox = $('#modalFigure');
   const fig = WORKS[i] && WORKS[i].figure;
   if (fig){
-    const cap = (LANG === 'en' && fig.captionEn) ? fig.captionEn : (fig.caption || '');
+    const items = fig.items || [fig];
     figBox.style.display = '';
-    figBox.innerHTML = '<figure><a href="' + fig.src + '" target="_blank" rel="noopener">'
-      + '<img src="' + fig.src + '" alt="' + (fig.alt || '') + '" loading="lazy"></a>'
-      + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
+    figBox.innerHTML = items.map((f, idx) => {
+      const cap = (LANG === 'en' && f.captionEn) ? f.captionEn : (f.caption || '');
+      const gap = idx < items.length - 1 ? ' style="margin-bottom:22px;"' : '';
+      return '<figure' + gap + '><a href="' + f.src + '" target="_blank" rel="noopener">'
+        + '<img src="' + f.src + '" alt="' + (f.alt || '') + '" loading="lazy"></a>'
+        + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
+    }).join('');
   } else {
     figBox.style.display = 'none';
     figBox.innerHTML = '';

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1020" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="1160" height="1020" fill="#0e1217"/>
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A7C63"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="50" font-size="22" font-weight="600" fill="#F0B24B" letter-spacing="2">Mometa · 牌库经济与系统分层</text>
+  <text x="60" y="76" font-size="13" fill="#B6AB99">一场战斗 = 一份牌库；规则与模块名取自工程 README 与源码。</text>
+
+  <!-- 经济流 节点 1 构筑 -->
+  <rect x="270" y="100" width="620" height="92" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="132" font-size="16" font-weight="600" fill="#EDE6D8">① 构筑阶段</text>
+  <text x="300" y="160" font-size="13.5" fill="#B6AB99">基础牌库：攻击 10 / 防御 2 / 迈进 2 / 退守 1 / 休整 2 / 抽 2。</text>
+  <text x="300" y="182" font-size="13.5" fill="#B6AB99">账号塔罗馈赠计入起始牌库。</text>
+
+  <line x1="580" y1="192" x2="580" y2="216" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- 节点 2 战斗内手牌 -->
+  <rect x="270" y="220" width="620" height="120" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="252" font-size="16" font-weight="600" fill="#EDE6D8">② 战斗内手牌（上限 8）</text>
+  <text x="300" y="282" font-size="13.5" fill="#B6AB99">横排出牌（常态）→ 打出即撕；</text>
+  <text x="300" y="308" font-size="13.5" fill="#B6AB99">检视态（按住 Tab）甩出 → 回牌库，不撕。</text>
+
+  <line x1="580" y1="340" x2="580" y2="364" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- 节点 3 撕牌堆 -->
+  <rect x="270" y="368" width="620" height="92" rx="12" fill="rgba(255,138,92,.07)" stroke="#E0693C" stroke-width="1.2"/>
+  <text x="300" y="400" font-size="16" font-weight="600" fill="#EDE6D8">③ 撕牌堆</text>
+  <text x="300" y="428" font-size="13.5" fill="#B6AB99">常态甩出 / 场外被吃掉；本战不再回来。</text>
+
+  <line x1="580" y1="460" x2="580" y2="484" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- 节点 4 战后复原 -->
+  <rect x="270" y="488" width="620" height="92" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="520" font-size="16" font-weight="600" fill="#EDE6D8">④ 战后复原</text>
+  <text x="300" y="548" font-size="13.5" fill="#B6AB99">一场战斗结束 → 整份牌库复原、牌数守恒；下一场从完整牌组重新开局。</text>
+
+  <!-- 复原回边 -->
+  <path d="M890,534 L980,534 L980,146 L894,146" fill="none" stroke="#8A7C63" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow2)"/>
+  <text x="1000" y="345" font-size="12.5" fill="#B6AB99" transform="rotate(90 1000 345)">下一场 · 牌库复原</text>
+
+  <!-- 安全阀旁注 -->
+  <rect x="60" y="220" width="170" height="240" rx="12" fill="rgba(182,171,153,.06)" stroke="rgba(182,171,153,.35)" stroke-width="1"/>
+  <text x="84" y="252" font-size="14" font-weight="600" fill="#EDE6D8">安全阀与兜底</text>
+  <text x="84" y="286" font-size="12.5" fill="#B6AB99">手牌超 8 弃回牌库；</text>
+  <text x="84" y="312" font-size="12.5" fill="#B6AB99">已取消自由弃牌。</text>
+  <text x="84" y="348" font-size="12.5" fill="#B6AB99">极端构筑兜底，防</text>
+  <text x="84" y="370" font-size="12.5" fill="#B6AB99">第一层断粮。</text>
+  <text x="84" y="406" font-size="12.5" fill="#B6AB99">惩罚按动作分级：</text>
+  <text x="84" y="428" font-size="12.5" fill="#B6AB99">看牌不被罚，误触</text>
+  <text x="84" y="450" font-size="12.5" fill="#B6AB99">回库不撕牌。</text>
+
+  <!-- 分层标题 -->
+  <line x1="60" y1="620" x2="1100" y2="620" stroke="rgba(240,178,75,.25)" stroke-width="1"/>
+  <text x="60" y="650" font-size="18" font-weight="600" fill="#F0B24B" letter-spacing="1.5">系统分层</text>
+
+  <!-- 分层横带 -->
+  <g font-size="13">
+    <rect x="60" y="672" width="1040" height="64" rx="10" fill="rgba(240,178,75,.06)" stroke="rgba(209,143,46,.4)" stroke-width="1"/>
+    <text x="84" y="710" font-size="15" font-weight="600" fill="#EDE6D8">数据层</text>
+    <text x="250" y="710" fill="#B6AB99">69 牌 / 24 敌 / 3 角 / 3 图 / 规则，JSON → 内存结构加载</text>
+    <text x="820" y="710" fill="#F0B24B">MometaDataSubsystem</text>
+
+    <rect x="60" y="748" width="1040" height="80" rx="10" fill="rgba(240,178,75,.06)" stroke="rgba(209,143,46,.4)" stroke-width="1"/>
+    <text x="84" y="780" font-size="15" font-weight="600" fill="#EDE6D8">规则层</text>
+    <text x="250" y="780" fill="#B6AB99">牌库经济 · 战斗结算 · 骰子 · 塔罗 · 角色特性 · 联机借点</text>
+    <text x="250" y="808" fill="#F0B24B" font-size="12.5">CardSystem / BattleSystem / DiceSystem / TarotSystem / TraitSystem / DiceLending</text>
+
+    <rect x="60" y="840" width="1040" height="64" rx="10" fill="rgba(240,178,75,.06)" stroke="rgba(209,143,46,.4)" stroke-width="1"/>
+    <text x="84" y="878" font-size="15" font-weight="600" fill="#EDE6D8">流程层</text>
+    <text x="250" y="878" fill="#B6AB99">12 层推进 · 门扉三选一 · 节点分发 · 奖励三选一 · 跨局存档</text>
+    <text x="760" y="878" fill="#F0B24B">RunSystem / MometaRunController / MometaSaveGame</text>
+
+    <rect x="60" y="916" width="1040" height="52" rx="10" fill="rgba(240,178,75,.06)" stroke="rgba(209,143,46,.4)" stroke-width="1"/>
+    <text x="84" y="948" font-size="15" font-weight="600" fill="#EDE6D8">表现层</text>
+    <text x="250" y="948" fill="#B6AB99">UMG 选人 / 手牌桌 / 门扉 / 战斗 HUD，纯代码构建</text>
+    <text x="760" y="948" fill="#F0B24B">MometaWidgets</text>
+
+    <rect x="60" y="980" width="1040" height="36" rx="10" fill="rgba(240,178,75,.06)" stroke="rgba(209,143,46,.4)" stroke-width="1"/>
+    <text x="84" y="1004" font-size="15" font-weight="600" fill="#EDE6D8">联机骨架</text>
+    <text x="250" y="1004" fill="#B6AB99">回合槽 0–3 复制 · 轮次计数 · 队长字段 · 借点余量</text>
+    <text x="760" y="1004" fill="#F0B24B">MometaGameState</text>
+  </g>
+</svg>

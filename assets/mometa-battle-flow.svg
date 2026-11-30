@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 860" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="1160" height="860" fill="#0e1217"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A7C63"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="50" font-size="22" font-weight="600" fill="#F0B24B" letter-spacing="2">Mometa · 单场战斗回合流程</text>
+  <text x="60" y="76" font-size="13" fill="#B6AB99">节点与数值取自 rules.json 与工程源码；采样为 bot 行为，不含真人被试结论。</text>
+
+  <!-- 节点 1 开局保底 -->
+  <rect x="270" y="100" width="620" height="86" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="132" font-size="16" font-weight="600" fill="#EDE6D8">① 开局保底</text>
+  <text x="300" y="160" font-size="13.5" fill="#B6AB99">起手攻击 ≥1、防御 ≥1；首抽 5 张；手牌上限 8。</text>
+
+  <line x1="580" y1="186" x2="580" y2="210" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 节点 2 玩家回合 -->
+  <rect x="270" y="214" width="620" height="156" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="246" font-size="16" font-weight="600" fill="#EDE6D8">② 玩家回合</text>
+  <text x="300" y="276" font-size="13.5" fill="#B6AB99">抽牌（三图抽牌数 2 / 3 / 3）；选牌出牌，每张耗 1T 出牌额度。</text>
+  <text x="300" y="302" font-size="13.5" fill="#B6AB99">攻击牌 = 进攻资格；防御牌 = 提高我方骰点；迈进 / 退守 ±1 / ±3 / ±8。</text>
+  <text x="300" y="328" font-size="13.5" fill="#B6AB99">三角牌序：仅紧邻前一张生效；方向牌在三角成立时积攒能量。</text>
+
+  <line x1="580" y1="370" x2="580" y2="394" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 节点 3 敌方意图 -->
+  <rect x="270" y="398" width="620" height="86" rx="12" fill="rgba(255,138,92,.07)" stroke="#E0693C" stroke-width="1.2"/>
+  <text x="300" y="430" font-size="16" font-weight="600" fill="#EDE6D8">③ 敌方意图</text>
+  <text x="300" y="458" font-size="13.5" fill="#B6AB99">显示敌方本回合招式：压击 / 防御加盾 / 淹没刻度…</text>
+
+  <line x1="580" y1="484" x2="580" y2="508" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 节点 4 结算阶段 -->
+  <rect x="270" y="512" width="620" height="156" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="544" font-size="16" font-weight="600" fill="#EDE6D8">④ 结算阶段</text>
+  <text x="300" y="574" font-size="13.5" fill="#B6AB99">双方各投求和，骰面 d4 → d6 → d8 → d12；三角牌序决定升阶 / 降阶。</text>
+  <text x="300" y="600" font-size="13.5" fill="#B6AB99">回避骰窗口：敌方投骰后、结算前，未打防御牌可投 1~(面数×3)。</text>
+  <text x="300" y="626" font-size="13.5" fill="#B6AB99">塔罗点亮牌名、有方向牌且三角成立时积 1 能量；时坛 +30。</text>
+
+  <line x1="580" y1="668" x2="580" y2="692" stroke="#8A7C63" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 节点 5 回合结束 -->
+  <rect x="270" y="696" width="620" height="86" rx="12" fill="rgba(240,178,75,.07)" stroke="#D18F2E" stroke-width="1.2"/>
+  <text x="300" y="728" font-size="16" font-weight="600" fill="#EDE6D8">⑤ 胜负 / 回合结束</text>
+  <text x="300" y="756" font-size="13.5" fill="#B6AB99">HP 跨节点继承；未结束则 T 重置，回到玩家回合。</text>
+
+  <!-- 回边 -->
+  <path d="M270,739 L150,739 L150,292 L266,292" fill="none" stroke="#8A7C63" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="96" y="520" font-size="12.5" fill="#B6AB99" transform="rotate(-90 96 520)">下一回合 · T 重置</text>
+
+  <!-- 底部模块 -->
+  <line x1="60" y1="806" x2="1100" y2="806" stroke="rgba(240,178,75,.25)" stroke-width="1"/>
+  <text x="60" y="832" font-size="12.5" fill="#B6AB99">CardSystem 牌库/手牌/撕牌/保底/三角序 · BattleSystem 结算/反应窗口/姿态 · DiceSystem 骰子/命运骰/回避骰/升降阶</text>
+  <text x="60" y="854" font-size="12.5" fill="#B6AB99">TarotSystem 塔罗/能量/M 形态 · MometaWidgets UMG · MometaGameMode 接线</text>
+</svg>
