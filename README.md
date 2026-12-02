@@ -61,7 +61,7 @@ game-portfolio/
 ├── favicon-16.png      # favicon 16px
 ├── favicon-32.png      # favicon 32px
 ├── favicon-48.png      # favicon 48px
-├── og-cover.png        # 社交分享卡 1200×630（微信/邮件/招聘平台预览图）
+├── og-cover-keyart.jpg  # 社交分享卡 1200×630（2026-12-02 起用《微光原野》主视觉；旧 og-cover.png 保留未删）
 ├── resume.pdf          # 简历 PDF（2026-09-20 生成，517KB，从旧站迁入）
 ├── 404.html            # 自定义 404 页（未命中路径时的兜底导航）
 ├── 404.css             # 404 页专用样式（独立文件，不依赖主样式表）
@@ -141,7 +141,7 @@ game-portfolio/
 | Itch.io 链接 | ✅ 2026-09-21 加回联系区：`duyv0826.itch.io`（账号以 GitHub 登录，用户名为 duyv0826；本地与线上均已同步，release_id 7687809321375780114）。注：当前网络环境无法直接访问 itch.io，链接有效性以账号登录态为准 |
 | 作品详情 | 可在页面底部 `WORKS` 数组补充可玩链接、视频与更多数据 |
 | 线上同步 | ✅ 已于 2026-09-14 完成（构建 v24），线上 = 本地 v3，无需再操作 |
-| 部署后的分享图 | ✅ 已完成：`index.html` 中 `og:image` / `twitter:image` 均为线上绝对 URL（`https://duyv0826.github.io/game-portfolio/og-cover.png`，1200×630），微信/邮件/招聘平台分享卡正常 |
+| 部署后的分享图 | ✅ 已完成：`index.html` 中 `og:image` / `twitter:image` 均为线上绝对 URL（`https://duyv0826.github.io/game-portfolio/og-cover-keyart.jpg`，1200×630），微信/邮件/招聘平台分享卡正常 |
 
 ## 已实现交互
 
@@ -183,6 +183,7 @@ game-portfolio/
 - ✅ 2026-09-23 新增第 17 号作品：对话归档台 · AI 对话总结 MVP（AI 产品「历史对话自动总结」功能原型：本地 Ollama qwen3:8b 真实模型 + 规则引擎双降级，结构化要点 / 原文锚点 / 隐私开关 / 自动归档 / 智能命名，系统工程类「原型」，封面为 ?demo=summarized 演示态实机截图 work-17.jpg；模态框与附册均已补齐 17 号文案）
 - ✅ 2026-09-23 已迁移至 GitHub Pages 主部署：**https://duyv0826.github.io/game-portfolio/**（仓库 duyv0826/game-portfolio，public，Pages 源 master 根目录；已实测 17 作品与附册在线、无平台水印。原豆包工作托管 https://4m1405d04e4rc.doubaoapps.com/app/app_17dzfrpfs2x 保留不动）
 - ✅ 2026-09-23 第 17 号 story/附册文案同步 P2：归档库（全局记忆 + 摘要搜索）写入模态框第 4 段 story、附册新增 P2 段落与复盘验证；release_id 7688592816813067465，线上主页与附册均实测通过（含「多端同步需后端服务，本地版不做」边界说明）
+- ✅ 2026-12-02 视觉更新：NO.00《微光原野》卡片封面换为新的水下主视觉（`assets/work-00-keyart.jpg`，1600×900，196KB，原 `assets/work-19.jpg` 保留未动）；`og:image` / `twitter:image` 同步改为 `og-cover-keyart.jpg`（1200×630，从主视觉居中裁切）；已核对 Pages 首页与新图 URL 均 200
 - ✅ 2026-09-23 模态框新增「开发过程 · 设计思路」板块：15 个作品全部补齐（数据驱动渲染，精炼版 2–3 段）；附册《开发过程与设计思路.html》（每作品含 概述 / 开发过程 / 设计思路 / 复盘 四段）随整目录发布上线。release_id 7688512285896428500，线上 15 卡片与附册页均实测通过
 - **公开分享链接（互联网公开，无需登录）：https://4m1405d04e4rc.aiforce.cloud/app/app_17dzfrpfs2x/**
 - 《星尘捕手》独立可玩应用：https://4m1405d04e4rc.aiforce.cloud/app/app_17e3gnzk49c （应用 ID `app_17e3gnzk49c`）
