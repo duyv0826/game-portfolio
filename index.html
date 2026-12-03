@@ -13,7 +13,7 @@
 <!-- 社交分享卡片：og:image 使用本仓库自托管封面（2026-09-24 修复：不再依赖外部部署域名） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：游戏策划（系统 / 关卡）。20 个作品，含学位作品《澳里·光景》氛围探索游戏：Chrono Loop 时间循环解谜、声景生成器、LLM 分支叙事等，其中 7 个可在浏览器直接打开。">
+<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：游戏策划（系统 / 关卡）。21 个作品，含学位作品《澳里·光景》氛围探索游戏：Chrono Loop 时间循环解谜、声景生成器、LLM 分支叙事等，其中 8 个可在浏览器直接打开。">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/">
 <meta property="og:site_name" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
 <meta property="og:locale" content="zh_CN">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta name="twitter:description" content="20 个作品（含学位作品《澳里·光景》），其中 7 个可在浏览器直接打开，学位作品提供说明页。">
+<meta name="twitter:description" content="21 个作品（含学位作品《澳里·光景》），其中 8 个可在浏览器直接打开，学位作品提供说明页。">
 <meta name="twitter:image" content="https://duyv0826.github.io/game-portfolio/og-cover-keyart.jpg">
 <meta name="twitter:image:alt" content="洪昺森作品集分享卡">
 <link rel="canonical" href="https://duyv0826.github.io/game-portfolio/">
@@ -720,7 +720,7 @@ html.js .rv.in{opacity:1;transform:none;}
       <div class="section-head rv" data-bg="01">
         <span class="section-no">01 / SELECTED WORKS</span>
         <h2 class="section-title" data-i18n="works-title">精选<em>作品</em></h2>
-        <p class="section-desc" data-i18n="works-desc">20 个作品（NO.00–NO.19）：游戏开发、互动媒体、视觉研究与系统工程，其中 7 个可直接试玩，学位作品《澳里·光景》另附说明页。<code>点击卡片</code>查看详情。</p>
+        <p class="section-desc" data-i18n="works-desc">21 个作品（NO.00–NO.20）：游戏开发、互动媒体、视觉研究与系统工程，其中 8 个可直接试玩，学位作品《澳里·光景》另附说明页。<code>点击卡片</code>查看详情。</p>
       </div>
       <div class="section-more rv">
         <a href="开发过程与设计思路.html" id="worksMoreDoc" data-i18n="works-more">附册：18 篇广度作品的开发过程与设计思路</a>
@@ -1466,6 +1466,23 @@ const WORKS = [
       '验收坐标直接喂进线上同一段 StepDrag / HandlePress / HandleRelease，验真代码不验影子实现：6/6 通过，并抓出连点翻面吞牌（改 FlipQueue 排队）、刷新打断拖拽（SetHand 作废在途）两个只有真人会遇到的 bug。',
       '我自己定的是这个创意留不留：8 张常驻散落只有 3–4 张可读、每回合重排抹掉空间记忆、甩出误触即永久撕牌——量化否定后降级为按住 Tab 检视、松手收回横排，越界惩罚由撕牌改为回牌库，同一套验收重跑 6/6。'
     ]}
+  },
+  {
+    no: '20',
+    title: '《喊出来 VOICE BRAWL》语音格斗宣传页',
+    type: '游戏设计',
+    status: '可试玩',
+    tags: ['语音输入', '同屏双人', '可玩原型', 'Web Audio', '单文件'],
+    cover: 'assets/work-21.jpg',
+    desc: '只用声音的同屏格斗：蓄力时角色被冻结在原地，喊多长就罚多久。60fps 音量判定，满蓄 1.5 秒 / 210 点，够到对手需 119 点——红线把贪婪量成看得见的距离。',
+    detail: '这一条是网页端的宣传页 + 可玩原型，不是引擎内的实机对战：蓄力、判定、扣血、冻结全部由浏览器端 JS 按策划案数值复算，只验证「数值能不能被读出来」，不替代引擎里的手感验收。口径边界：60fps 指 rAF 判定循环的名义刷新率，不是输入延迟实测；语音模式用 Web Audio 的 AnalyserNode 取 RMS，经噪声门限与感知曲线映射成蓄力速度，安静处不推条，闭嘴 0.3 秒即结算，对应「收尾词才判定」。三条硬数值：满蓄 210 点 / 1.5 秒；够到对手的最小蓄力 119 点（距离随强度从 18% 线性推到 62% 场宽）；伤害两段式 45+165s² 与 50+130s²（s=强度/210，满蓄 180 点，约五拳清空 1000 HP）。制作路径：先用秒悟（Meoo）生成初版落地页（实测消耗 400 积分、耗时 3 分 23 秒），再本地复刻为单文件 HTML，去掉云服务 7 天到期与不可导源码的风险。真人双人抢麦的对局没测，麦克风链路只在浏览器端验证到「授权 → 取到电平 → 推条」这一段。',
+    story: [
+      '一款只用声音作战的同屏双人格斗游戏，全场一支麦克风：蓄力时角色被冻结在原地，「说多长，就有多久不能动」。攻击越强，破绽越大。',
+      '语音输入没有按键手感，能拿到的物理量只有音量与持续时长，所以把风险直接绑在蓄力时长上：想打重，就得把自己钉在原地更久。距离阈值做成一条红线，让「够不够得着」变成眼睛能看见的事。',
+      '凭什么成立：数值可复算，页面可自证——输入强度就输出距离与伤害。实测按住到 134 点松手判定 HIT，对手 1000→820，命中率 1/1，随后按蓄力时长 ×2 进入冻结倒计时；不改一行数就能复核。'
+    ],
+    link: 'voice-brawl.html',
+    hint: '按住鼠标 / 空格蓄力 · 开麦可真喊 · 越过红线再松手 · 闭嘴 0.3 秒自动结算'
   }
 ];
 
@@ -1687,6 +1704,16 @@ const WORKS_EN = {
       'Assertion coordinates were fed into the same live StepDrag / HandlePress / HandleRelease paths — real code, not a shadow implementation: 6/6 passed, and two bugs only a human would hit surfaced (double-click flip swallowing a card, fixed with a FlipQueue; a refresh interrupting an in-flight drag, fixed by voiding it in SetHand).',
       'What I decided myself was whether the idea survived at all: 8 resting cards left only 3–4 readable, each turn re-scattered erased spatial memory, and an accidental flick permanently tore a card. After that quantitative rejection it became hold-Tab inspect, release to restore the row, with out-of-bounds throws returning to the deck instead of tearing — and the same six-step suite re-ran 6/6.'
     ]}
+  },
+  '20': {
+    title: 'VOICE BRAWL — Voice-Fighting Promo + Playable Prototype',
+    type: 'Game Design',
+    status: 'Playable',
+    tags: ['Voice Input', 'Local 2P', 'Playable Prototype', 'Web Audio', 'Single File'],
+    desc: 'A voice-only local fighting game: charging roots you in place, so the longer you shout the longer you are stuck. 60fps volume checks, 210 points at full charge in 1.5s, 119 points to reach — the red line turns greed into visible distance.',
+    detail: 'A browser promo page with a playable prototype, not an in-engine match: charge, hit test, damage and freeze are recomputed in page JS from the design numbers, validating only whether the numbers can be read — it does not replace feel-testing in the engine. Scope: 60fps is the nominal rAF loop rate, not a measured input latency; the mic path reads RMS via Web Audio AnalyserNode and maps it through a noise gate and perceptual curve, so room tone never pushes the bar, and 0.3s of silence settles the swing (the “final word decides” rule). Three hard numbers: 210 points / 1.5s full charge; 119 points minimum to reach the opponent (range runs linearly from 18% to 62% of stage width); two-segment damage 45+165s² and 50+130s² (s = strength/210, 180 at full charge, roughly five hits off 1000 HP). Build path: a Meoo-generated first version (400 credits, 3m23s measured), then rebuilt locally as a single-file HTML to drop the 7-day cloud service and the no-export restriction. Real two-player mic duels are untested; the mic path is verified only from permission to level to bar.',
+    story: ['A local two-player fighter where the only input is voice and there is one microphone: charging roots your character in place — say longer, stay frozen longer. Stronger attack, bigger opening.', 'Voice has no button feel; the only usable physical quantities are loudness and duration. So the risk is bound directly to charge time: to hit harder you have to nail yourself down longer. The reach threshold is drawn as a red line so “can I reach” becomes visible.', 'Why it holds: the numbers can be recomputed and the page proves itself — feed in strength, get distance and damage out. Measured: held to 134 points, released, HIT registered, opponent 1000→820, accuracy 1/1, then a freeze countdown at 2× charge time.'],
+    hint: 'Hold mouse / Space to charge · enable the mic to really shout · cross the red line before releasing · 0.3s of silence settles the swing'
   }
 };
 
@@ -1706,7 +1733,7 @@ const I18N_EN = {
   'term-status': 'Graduate student · Zhuhai ↔ Macau',
   'hero-loc': 'M.U.S.T. · GRADUATE STUDENT · ZHUHAI ↔ MACAU',
   'works-title': 'Selected <em>Works</em>',
-  'works-desc': '20 projects (NO.00–NO.19) across game development, interactive media, visual research and systems engineering — 7 are playable in the browser, and the degree project has its own documentation page. <code>Click a card</code> for details.',
+  'works-desc': '21 projects (NO.00–NO.20) across game development, interactive media, visual research and systems engineering — 8 are playable in the browser, and the degree project has its own documentation page. <code>Click a card</code> for details.',
   'works-more': 'Appendix: dev process & design notes for 18 projects',
   'works-more-note': 'Each essay: overview / process / design reasoning / retrospective',
   'filter-all': 'All', 'filter-ux': 'UX Picks', 'filter-degree': 'Degree Projects', 'filter-game': 'Game Design',
