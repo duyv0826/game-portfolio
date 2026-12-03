@@ -19,7 +19,7 @@
 
 | 入口 | 链接 |
 | --- | --- |
-| 作品集（20 个作品，多个可在线试玩） | https://duyv0826.github.io/game-portfolio/ |
+| 作品集（21 个作品，多个可在线试玩） | https://duyv0826.github.io/game-portfolio/ |
 | 学位作品页《澳里·光景》+《微光原野》试玩 | https://duyv0826.github.io/game-portfolio/thesis/ |
 | 附册《开发过程与设计思路》（18 篇） | https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html |
 | 简历（PDF，2026-09-20 生成） | https://duyv0826.github.io/game-portfolio/resume.pdf |
@@ -166,6 +166,8 @@ game-portfolio/
 <summary>部署与发布历史（开发备忘，2026-09-24 归档）</summary>
 
 ## 部署状态（2026-09-23 更新）
+
+- ✅ 2026-12-03 新增 NO.20《喊出来 VOICE BRAWL》语音格斗宣传页（`voice-brawl.html`，可试玩）：同屏双人语音格斗的单页宣传站 + 可玩蓄力原型，数值取自课程策划案（60fps 判定、满蓄 210 点 / 1.5 秒、够到对手需 119 点、两段伤害 45+165s² 与 50+130s²、1000 HP / 99 秒、三局两胜）。封面 `assets/work-21.jpg`（Edge 无头 1280×720 真实首屏截图，59KB，无平台水印）。改前备份 `_backup/index-v29-20261203.html`；node 校验 21 条、编号无重复、新条目字段齐全且有 `link`；首屏文案三处同步为「21 个作品 / NO.00–NO.20 / 8 个可试玩」；`sitemap.xml` 加该页。附册与 `DOC_ANCHORS` 暂未为该条目补章节（见下条待办）
 
 - ✅ 2026-11-26 新增「关于」页 `about.html`：五个部分 —— 现在在做（学位作品 /《微光原野》/ 广度作品）、工作方式三条（先让原型能跑 / 用采样代替手感 / 敢杀自己的方案）、AI 协作说明（明写编程为 AI 辅助、我负责判断与验收，附「AI 承担 / 我承担」两栏）、履历速览、联系区（邮箱按需拼接揭示，与主页同一套 `2260030089@student.must.edu.mo` 防爬写法）。与主页共用设计系统（暖黑 #0B0907 / 琥珀 #F0B24B、Chakra Petch + Noto Sans SC），`data-i18n` + `localStorage.pf-lang` + `?lang=en` 与主页同机制，中英同页切换；英文模式下姓名大小互换（BINGSEN HONG 为主、洪昺森为副）。`index.html` 导航在「经历」后插入「关于」并补 `nav-about` 字典；`sitemap.xml` 由脚本重建含该页。1280 / 390（iframe 锁视口）两档截图核验，无溢出、无错行
 
