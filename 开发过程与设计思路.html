@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>开发过程 · 设计思路 — 洪昺森作品集附册</title>
-<meta name="description" content="洪昺森作品集附册：18 篇广度作品的开发过程与设计思路，每篇含概述、开发过程、设计思路与复盘，记下做过什么、为什么那样做。">
+<meta name="description" content="洪昺森作品集附册：19 篇广度作品的开发过程与设计思路，每篇含概述、开发过程、设计思路与复盘，记下做过什么、为什么那样做。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="开发过程 · 设计思路 — 洪昺森作品集附册">
-<meta property="og:description" content="18 篇作品的开发过程与设计思路：概述 / 开发过程 / 设计思路 / 复盘。">
+<meta property="og:description" content="19 篇作品的开发过程与设计思路：概述 / 开发过程 / 设计思路 / 复盘。">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html">
 <meta property="og:image" content="https://duyv0826.github.io/game-portfolio/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -139,9 +139,9 @@ footer a{color:var(--accent);}
   <div class="wrap">
     <p class="kicker">PORTFOLIO APPENDIX · DEV PROCESS &amp; DESIGN THINKING</p>
     <h1>开发过程 · 设计思路<span class="dot">.</span></h1>
-    <p class="sub">作品集 18 篇广度作品的完整开发说明：每篇拆成「概述 · 开发过程 · 设计思路 · 复盘」四段，记录我是怎么做的、为什么这么做，以及做完之后的反思。</p>
-    <p class="meta">18 PROJECTS · 游戏设计 7 / 互动媒体 6 / 视觉研究 2 / 系统工程 3 · <span>2026.11</span></p>
-    <p class="meta" style="margin-top:10px;letter-spacing:.04em;color:var(--muted);">编号对应：本页 01–18 依次对应作品集中的 NO.02–NO.19；NO.00《微光原野》、NO.01《澳里·光景》两件学位作品另有独立页面，不在本册。</p>
+    <p class="sub">作品集 19 篇广度作品的完整开发说明：每篇拆成「概述 · 开发过程 · 设计思路 · 复盘」四段，记录我是怎么做的、为什么这么做，以及做完之后的反思。</p>
+    <p class="meta">19 PROJECTS · 游戏设计 8 / 互动媒体 6 / 视觉研究 2 / 系统工程 3 · <span>2026.12</span></p>
+    <p class="meta" style="margin-top:10px;letter-spacing:.04em;color:var(--muted);">编号对应：本页 01–19 依次对应作品集中的 NO.02–NO.20；NO.00《微光原野》、NO.01《澳里·光景》两件学位作品另有独立页面，不在本册。</p>
   </div>
 </section>
 
@@ -167,6 +167,7 @@ footer a{color:var(--accent);}
     <a href="#w16"><span class="no">16</span>Co-Desk 联机共创自习桌</a>
     <a href="#w17"><span class="no">17</span>对话归档台 · AI 对话总结 MVP</a>
     <a href="#w18"><span class="no">18</span>Mometa · 手牌交互与难度调参</a>
+    <a href="#w19"><span class="no">19</span>《喊出来 VOICE BRAWL》语音格斗</a>
   </div>
 </nav>
 
@@ -644,6 +645,33 @@ footer a{color:var(--accent);}
     <p><b>节奏先于界面：</b>「一场战斗＝一份牌库、打出即撕、战后复原」先锁死每局的资源密度，手牌怎么摆是它下面的问题——手牌布局的取舍因此不会反过来动摇战斗节奏。</p>
     <p><b>难度靠逐层采样，不靠手感：</b>每图每层记进层血量、回合数、战后血量，按角色上限归一化成百分比曲线，才发现最紧的是第一章「打赢就残」而不是最终章；抽牌曲线因此从每回合 1 张改成 2/3/3。样本全是机器人，这些数字是理想执行下的天花板，不是真人胜率。</p>
     <p><b>验收可以当关卡检查用：</b>6 步自动化验收把坐标喂进线上同一段 StepDrag / HandlePress / HandleRelease，验真代码不验影子实现，6/6 通过并抓出两个真人会遇到的 bug。同一套断言可以直接扩到关卡触发点，不必每次靠人肉点。</p>
+  </div>
+</article>
+
+<article class="work" id="w19">
+  <div class="head">
+    <span class="no">NO.19</span><h2>《喊出来 VOICE BRAWL》语音格斗宣传页</h2>
+  </div>
+  <div class="badges">
+    <span class="badge type">游戏设计</span><span class="badge status">可试玩</span>
+    <span class="badge">语音输入</span><span class="badge">同屏双人</span><span class="badge">可玩原型</span><span class="badge">Web Audio</span><span class="badge">单文件</span>
+  </div>
+  <div class="sec overview"><h3>概述</h3>
+    <p>一款只用声音作战的同屏双人格斗游戏的宣传页与可玩原型：全场一支麦克风，蓄力时角色被冻结在原地，「说多长，就有多久不能动」。记这一篇不是为了记一个落地页，而是记一件更小的事——一套写在策划案里的数值，怎样在浏览器里被做成「输入强度、立刻看到距离与伤害」的可复核物，以及一次 AI 平台生成的完整成本。</p>
+  </div>
+  <div class="sec"><h3>开发过程</h3>
+    <p><b>约束先行：</b>语音输入没有按键手感，能拿到的物理量只有音量与持续时长。策划案给的是一组数：60 帧判定刷新、1000 生命值、单局 99 秒、满蓄 210 点；要做的是让这组数在被读到时立刻成立，而不是等引擎里打完一局才知道。</p>
+    <p><b>先出整页，再落数值：</b>用秒悟（Meoo）一句话生成初版落地页，实测 3 分 23 秒、25 个任务、13 个文件、约 1300 行代码，消耗 400 积分——全部来自两张 AI 主视觉（各 200 点），文字与代码生成几乎不扣积分。这个成本结构和直觉相反：贵的是图，不是逻辑。随后加一版真实麦克风，1 分 56 秒、约 180 点。</p>
+    <p><b>本地复刻：</b>平台免费版只有一个云服务、注册起 7 天体验、不能导出源码、页面还带平台水印——这几条决定了「能不能长期留着」比「做得漂不漂亮」更紧要。于是把同一套文案、同一组数值复刻成单文件 HTML（30KB、原生 JS、零依赖）：蓄力速度、距离映射、两段伤害、冻结计时全部落在页面 JS 里，改一行数就能复核。</p>
+    <p><b>判定与缩放：</b>rAF 名义 60 帧循环；蓄力按 210 点 / 1.5 秒推进；距离取 18% 到 62% 场宽的线性映射，「够到对手」的最小蓄力由这条线自己解出来——119 点，不是手调的参数。伤害两段式 45+165s² 与 50+130s²（s=强度/210），满蓄 180 点，约五拳清空 1000 血。冻结按蓄力时长 ×2 计时，封顶 3 秒。</p>
+    <p><b>语音档：</b>AnalyserNode 取时域 RMS，过噪声门限（低于 0.1 不推条）后接一条感知曲线，映射成蓄力速度；闭嘴 0.3 秒自动结算，对应「收尾词才判定」。file:// 下浏览器不给麦克风，所以另写一个 localhost 预览脚本（双击即起服务、自动开浏览器）。</p>
+    <p><b>实测记录：</b>按住蓄力到 134 点松手，判定 HIT，对手 1000→820，命中率 1/1，随后进冻结倒计时；页面重试可反复打。「够不够得着」与「罚多久」这两件事，因此在同一屏上同时可读。</p>
+  </div>
+  <div class="sec"><h3>设计思路</h3>
+    <p>语音游戏最容易滑向「对着麦克风喊就好玩」——那是新奇，不是机制。所以把风险直接绑在蓄力时长上：想打重，就得把自己钉在原地更久。冻结 ≈ 蓄力 ×2 不是随手取的系数，它让「多喊 0.1 秒」立刻翻译成「多挨 0.2 秒打」，贪婪的代价和收益在同一量纲上，玩家不用背数字也能感觉到。距离阈值做成一条红线，则是因为语音没有准星——把「够不够得着」画出来，判断就回到眼睛上，而不是猜。</p>
+  </div>
+  <div class="sec"><h3>复盘</h3>
+    <p>边界如实记：这是网页端的宣传页与原型，不是引擎内实机对战，蓄力、判定、扣血、冻结全部由页面 JS 按策划案数值复算，只证明「数值能被读出来」，不替代引擎里的手感验收；真人双人抢麦一局没测；麦克风链路只验到「授权 → 取到电平 → 推条」这一段。平台侧留下两条观察：一是免费额度看着很多（签到约 2 万/月），真正的卡点是 1 个云服务 + 7 天窗口 + 不能导源码，所以一开始就该按「能不能带走」规划；二是平台的预览 iframe 里，程序化合成鼠标事件压不住蓄力条，数值一直停在 0——同样的代码在真机与本地服务上正常，说明预览态与真机之间有一层不可忽略的差，验收必须在真机上做。</p>
   </div>
 </article>
 </div>
