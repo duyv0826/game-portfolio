@@ -766,7 +766,7 @@ html.js .rv.in{opacity:1;transform:none;}
           </div>
           <div class="work-body">
             <p class="work-type">学位作品配套 · 可直接试玩</p>
-            <h3 class="work-title"><a href="https://duyv0826.github.io/game-portfolio/thesis/glimmer-field.html" target="_blank" rel="noopener">《微光原野》Glimmer Field — 弱目的性原型</a></h3>
+            <h3 class="work-title"><a href="glimmer-field-art.html">《微光原野》Glimmer Field — 弱目的性原型</a></h3>
             <p class="work-desc">没有任务清单、箭头、进度条，引导就只能做进关卡：洋流力场决定读流取道，异光摆位决定注意力落点，岔路分流决定走哪条。5 档 bot × 220 局仿真验这件事——读流取道 3.91 异光/100s，2.7 倍压过硬推。</p>
             <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas 2D</span><span class="tag">氛围探索</span><span class="tag">弱目的性</span><span class="tag">策略仿真</span><span class="tag">关卡引导</span></div>
           </div>
@@ -1201,8 +1201,31 @@ const WORKS = [
     desc: '没有任务清单、箭头、进度条，引导就只能做进关卡：洋流力场决定读流取道，异光摆位决定注意力落点，岔路分流决定走哪条。5 档 bot × 220 局仿真验这件事——读流取道 3.91 异光/100s，2.7 倍压过硬推。',
     detail: 'HTML5 Canvas 写的弱目的性氛围原型，与《澳里·光景》构成同一条自变量轴（目的性／控制权）上的两个极值。配套策略仿真：5 档 bot × 220 局 × 120 秒，读流取道策略 3.91 异光/100s、2.7 倍压过狂推策略——赢的策略恰好符合设计意图，输的则否。相比依赖眼动仪等生理设备，这条验证路径不需要被试、不需要实验室排期。',
     story: ["弱目的性氛围原型：没有目标、没有失败、没有计时，光尘在洋流里漂，玩家骑着急流点亮异光。", "身份是设计对照案例（design contrast case）：与《澳里·光景》同作者、同一条自变量轴上的两个极值，而非简单对照组。", "用 5 档策略 bot × 220 局仿真把「这样设计成不成立」变成可以跑出来看的数；赢的策略恰好验证设计意图。"],
-    link: 'https://duyv0826.github.io/game-portfolio/thesis/glimmer-field.html',
-    hint: '鼠标拖拽推进 · 带着速度穿过异光 · H 唤出数值面板'
+    figure: {
+      items: [
+        {
+          src: 'assets/glimmer/hero.jpg',
+          alt: '《微光原野》主视觉：黄昏草坡、狐耳旅人剪影与远处残塔',
+          caption: '<b>主视觉</b>：16:9 定稿，天空留出约七成给标题，人物只做地平线上的剪影。这批美术是 Midjourney niji 6 生成（AI 辅助），作为原型的视觉提案，尚未实装进 Canvas 构建。',
+          captionEn: '<b>Key art</b>: 16:9 final with roughly seventy percent sky for the title and the character reduced to a horizon-line silhouette. Generated with Midjourney niji 6 (AI-assisted) as a visual proposal for the prototype; not yet implemented in the Canvas build.'
+        },
+        {
+          src: 'assets/glimmer/char.jpg',
+          alt: '狐耳游侠三分之四全身定妆：狐耳兜帽、深绿斗篷、米色束衣、腰侧短剑',
+          caption: '<b>角色定妆</b>：识别度压在外轮廓上——狐耳从兜帽两侧穿出、斗篷下垂的三角是第二识别点；胸部与肩宽刻意压低，方便后续做立牌与卡面时不必二次修形。一致性靠双图 --cref 加 --cw 70，只锁脸与服装、不锁姿态。',
+          captionEn: '<b>Character sheet</b>: recognisability sits in the silhouette — ears breaking out of the hood, the triangular hood tail as a second read. Chest and shoulders are deliberately flattened so standees and cards need no re-shaping. Consistency comes from two-image --cref with --cw 70: face and costume locked, pose left free.'
+        },
+        {
+          src: 'assets/glimmer/styleboard.jpg',
+          alt: '一级风格板：两张瞭望塔场景并排作色彩参照',
+          caption: '<b>一级风格板</b>：两张瞭望塔场景并排，作为新资产的比色基准——奶白底、淡紫天空、薄荷草、灰玫瑰点缀，阴影用同色相压深而不是黑。',
+          captionEn: '<b>Primary style board</b>: two watchtower scenes side by side as the colour reference for new assets — cream base, pale lavender sky, mint grass, dusty-rose accents, shadows deepened within the same hue rather than black.'
+        }
+      ]
+    },
+    link: 'glimmer-field-art.html',
+    linkLabel: '▶ 打开视觉设定集（内含原型入口）',
+    hint: '鼠标拖拽推进 · 带着速度穿过异光 · H 唤出数值面板；美术页可点图放大'
   },
   {
     no: '01',
@@ -1555,7 +1578,31 @@ const WORKS_EN = {
     desc: 'With task lists, arrows and progress bars gone, guidance has to live inside the level: current force-fields shape route-reading, light placement steers attention, forks split the flow. A 5-tier bot × 220-run simulation tests it — flow-reading scores 3.91 anomalous lights/100s, 2.7× hard-push.',
     detail: 'An atmospheric, weak-purpose prototype built in HTML5 Canvas, paired with Aoli as the two extremes of a single axis — purposefulness and control. A companion strategy simulation runs 5 bot tiers across 220 matches of 120 seconds each. The flow-reading strategy wins with 3.91 anomalous lights per 100 seconds, 2.7× the hard-push strategy — the winning strategy matches the design intent; the losing ones don’t. Unlike eye-tracking studies, this validation path needs no participants and no lab scheduling.',
     story: ['A weak-purpose atmospheric prototype: no goals, no failure, no timer. Light dust drifts in the currents; the player rides the rapids to light up anomalous lights.', 'Its role is a design contrast case: same author as Aoli, the two extremes of one independent-variable axis (purposefulness / control) — not a simple control group.', '5 strategy-bot tiers × 220 simulated runs turn “does this design hold up” into numbers you can actually run; the winning strategy happens to validate the design intent.'],
-    hint: 'Drag to propel · carry speed through anomalous lights · H for the stats panel'
+    figure: {
+      items: [
+        {
+          src: 'assets/glimmer/hero.jpg',
+          alt: 'Glimmer Field key art: dusk grassland, a fox-eared figure and a distant ruined tower',
+          caption: '<b>Key art</b>: 16:9 final with roughly seventy percent sky left for the title and the character reduced to a horizon-line silhouette. Generated with Midjourney niji 6 (AI-assisted) as a visual proposal for the prototype; not yet implemented in the Canvas build.',
+          captionEn: '<b>Key art</b>: 16:9 final with roughly seventy percent sky left for the title and the character reduced to a horizon-line silhouette. Generated with Midjourney niji 6 (AI-assisted) as a visual proposal for the prototype; not yet implemented in the Canvas build.'
+        },
+        {
+          src: 'assets/glimmer/char.jpg',
+          alt: 'Fox-eared ranger sheet: hooded cloak, cream tunic, short sword at the waist',
+          caption: '<b>Character sheet</b>: recognisability sits in the silhouette — ears breaking out of the hood, the triangular hood tail as a second read. Chest and shoulders are deliberately flattened so standees and cards need no re-shaping. Consistency comes from two-image --cref with --cw 70: face and costume locked, pose left free.',
+          captionEn: '<b>Character sheet</b>: recognisability sits in the silhouette — ears breaking out of the hood, the triangular hood tail as a second read. Chest and shoulders are deliberately flattened so standees and cards need no re-shaping. Consistency comes from two-image --cref with --cw 70: face and costume locked, pose left free.'
+        },
+        {
+          src: 'assets/glimmer/styleboard.jpg',
+          alt: 'Primary style board: two watchtower scenes side by side',
+          caption: '<b>Primary style board</b>: two watchtower scenes side by side as the colour reference for new assets — cream base, pale lavender sky, mint grass, dusty-rose accents, shadows deepened within the same hue rather than black.',
+          captionEn: '<b>Primary style board</b>: two watchtower scenes side by side as the colour reference for new assets — cream base, pale lavender sky, mint grass, dusty-rose accents, shadows deepened within the same hue rather than black.'
+        }
+      ]
+    },
+    link: 'glimmer-field-art.html',
+    linkLabel: '▶ Open the visual art book (prototype inside)',
+    hint: 'Drag to propel · carry speed through anomalous lights · H for the stats panel; click any image in the art book to zoom'
   },
   '01': {
     title: 'Aoli — Degree Project',

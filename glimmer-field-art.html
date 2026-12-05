@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微光原野 GlimmerField · 视觉设定集</title>
+
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --paper-2:#ece6db;
+    --ink:#1c1b19;
+    --ink-2:#4a4741;
+    --line:#d6cfc2;
+    --lav:#cfc0d2;
+    --mint:#a8c3b4;
+    --rose:#d2a9a2;
+    --cream:#e9e3da;
+    --indigo:#3a3e52;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-weight:400;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,figcaption,.serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* ===== 顶部导航 ===== */
+  header.topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,241,234,.86);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1180px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:baseline;gap:12px}
+  .brand b{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;letter-spacing:.04em}
+  .brand span{font-size:11px;color:var(--ink-2);letter-spacing:.18em;text-transform:uppercase}
+  nav.links{display:flex;gap:26px}
+  nav.links a{
+    font-size:13px;color:var(--ink-2);padding-bottom:3px;
+    border-bottom:1px solid transparent;transition:.25s;
+  }
+  nav.links a:hover, nav.links a.on{color:var(--ink);border-bottom-color:var(--ink)}
+  .topbar .tag{font-size:11px;color:var(--ink-2);letter-spacing:.1em}
+
+  /* ===== 首屏 ===== */
+  .hero{position:relative;overflow:hidden;background:var(--paper-2)}
+  .hero img{width:100%;height:min(78vh,760px);object-fit:cover;filter:saturate(.97)}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to right,rgba(244,241,234,.94) 0%,rgba(244,241,234,.62) 34%,rgba(244,241,234,0) 62%);
+  }
+  .hero-copy{
+    position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:min(760px,58vw);padding:0 0 0 clamp(24px,6vw,96px);
+  }
+  .hero-copy .kicker{font-size:11px;letter-spacing:.32em;color:var(--ink-2);margin-bottom:18px}
+  .hero-copy h1{font-size:clamp(38px,6vw,74px);line-height:1.12;font-weight:900;letter-spacing:.02em}
+  .hero-copy h1 em{display:block;font-style:normal;font-size:clamp(12px,1.3vw,15px);letter-spacing:.3em;color:var(--ink-2);margin-top:14px;font-family:"Noto Sans SC",sans-serif;font-weight:400}
+  .hero-copy p{margin-top:22px;font-size:15px;color:var(--ink-2);max-width:420px}
+  .hero-foot{
+    position:absolute;right:clamp(20px,4vw,56px);bottom:26px;
+    font-size:11px;letter-spacing:.16em;color:var(--ink-2);text-align:right
+  }
+  .hero-meta{
+    display:flex;gap:34px;flex-wrap:wrap;
+    padding:22px clamp(24px,6vw,96px);
+    border-bottom:1px solid var(--line);background:var(--paper);
+  }
+  .hero-meta div b{display:block;font-family:"Noto Serif SC",serif;font-size:22px;font-weight:600}
+  .hero-meta div span{font-size:11px;letter-spacing:.14em;color:var(--ink-2)}
+
+  /* ===== 章节通用 ===== */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  section{padding:88px 0 0}
+  .sec-head{display:flex;align-items:flex-end;gap:22px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:44px}
+  .sec-head .no{font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.2em;color:var(--ink-2);padding-bottom:4px}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:.02em}
+  .sec-head .side{margin-left:auto;font-size:12px;color:var(--ink-2);max-width:360px;text-align:right;line-height:1.6}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== 角色 ===== */
+  .char{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .char figure{background:var(--paper-2);padding:14px;border:1px solid var(--line)}
+  .char figure img{width:100%;cursor:zoom-in}
+  .char figure figcaption{font-size:12px;color:var(--ink-2);padding:12px 4px 2px;display:flex;justify-content:space-between}
+  .notes h3{font-size:19px;font-weight:600;margin-bottom:8px}
+  .notes > p{color:var(--ink-2);font-size:14.5px;margin-bottom:26px}
+  .note-list{list-style:none;border-top:1px solid var(--line)}
+  .note-list li{
+    display:grid;grid-template-columns:74px 1fr;gap:18px;
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .note-list .k{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--ink);letter-spacing:.06em}
+  .note-list .v{font-size:13.5px;color:var(--ink-2)}
+  .quote{
+    margin-top:30px;padding:20px 22px;background:var(--cream);border-left:3px solid var(--mint);
+    font-size:13.5px;color:var(--ink-2)
+  }
+  .quote b{color:var(--ink);font-weight:500}
+
+  /* ===== 场景 ===== */
+  .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:#fff;border:1px solid var(--line);transition:transform .35s ease,box-shadow .35s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(28,27,25,.35)}
+  .card .thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--cream)}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .6s ease}
+  .card:hover .thumb img{transform:scale(1.03)}
+  .card .body{padding:16px 18px 18px}
+  .card .body h3{font-size:16px;font-weight:600;margin-bottom:6px;display:flex;align-items:baseline;gap:10px}
+  .card .body h3 i{font-style:normal;font-size:10px;letter-spacing:.16em;color:var(--ink-2);font-family:"Noto Sans SC",sans-serif}
+  .card .body p{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+
+  /* ===== 视觉语言 ===== */
+  .lang{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+  .sw{height:88px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:10.5px;letter-spacing:.08em;color:var(--ink);border:1px solid rgba(28,27,25,.08)}
+  .sw i{font-style:normal;font-family:"Noto Sans SC",sans-serif;opacity:.75;font-size:10px}
+  .lock{list-style:none;counter-reset:l}
+  .lock li{counter-increment:l;display:grid;grid-template-columns:30px 1fr;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px;color:var(--ink-2)}
+  .lock li::before{content:counter(l,decimal-leading-zero);font-family:"Noto Serif SC",serif;font-size:11px;color:var(--ink-2);padding-top:3px}
+  .lock li b{color:var(--ink);font-weight:500}
+  .board{background:var(--paper-2);border:1px solid var(--line);padding:12px}
+  .board img{width:100%;cursor:zoom-in}
+  .board figcaption{font-size:11.5px;color:var(--ink-2);padding:10px 4px 0}
+
+  /* ===== 制作记录 ===== */
+  table.params{width:100%;border-collapse:collapse;font-size:13px}
+  table.params th, table.params td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.params th{font-family:"Noto Serif SC",serif;font-weight:600;font-size:12.5px;letter-spacing:.06em;color:var(--ink)}
+  table.params td{color:var(--ink-2)}
+  table.params td code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--cream);padding:2px 6px;border-radius:3px;color:var(--ink)}
+  .dead{margin-top:26px;padding:18px 20px;border:1px solid var(--rose);background:#fbf3f1;font-size:13px;color:var(--ink-2)}
+  .dead b{color:var(--ink)}
+
+  footer{margin-top:96px;padding:34px 0 44px;border-top:1px solid var(--line);background:var(--paper-2)}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);letter-spacing:.06em}
+
+  /* ===== 灯箱 ===== */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(20,19,17,.9);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:94vw;max-height:92vh;object-fit:contain;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+  .lb span{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#cfc9c0;font-size:11px;letter-spacing:.2em}
+
+  @media (max-width:900px){
+    .char,.lang{grid-template-columns:1fr;gap:32px}
+    .scenes{grid-template-columns:1fr 1fr}
+    .sec-head{flex-wrap:wrap;gap:12px}
+    .sec-head .side{margin-left:0;text-align:left;max-width:none}
+    .hero-copy{width:78vw}
+    .hero-copy h1{font-size:clamp(30px,8vw,44px)}
+    .hero-meta{gap:22px}
+    nav.links{display:none}
+  }
+  @media (max-width:560px){
+    .scenes{grid-template-columns:1fr}
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:0 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><b>微光原野</b><span>GlimmerField</span></div>
+    <nav class="links">
+      <a href="https://duyv0826.github.io/game-portfolio/thesis/glimmer-field.html" target="_blank">▶ 试玩原型</a><a href="#char">角色</a>
+      <a href="#scenes">场景</a>
+      <a href="#lang">视觉语言</a>
+      <a href="#log">制作记录</a>
+    </nav>
+    <div class="tag">2026.12 · 视觉设定集</div>
+  </div>
+</header>
+
+<!-- ===== 视图：首屏 ===== -->
+<div class="hero">
+  <img src="assets/glimmer/hero.jpg" alt="微光原野 主视觉：黄昏草原与远处瞭望塔">
+  <div class="hero-copy">
+    <div class="kicker">KEY VISUAL / 01</div>
+    <h1>微光原野<em>GLIMMER FIELD</em></h1>
+    <p>黄昏之后，原野上还有人在走。这是一份能直接落地的关卡美术方案：一套角色、六个场景、一条统一的色彩与线条规则。</p>
+  </div>
+  <div class="hero-foot">16 : 9 · 2880 × 1620</div>
+</div>
+
+<div class="hero-meta">
+  <div><b>07</b><span>场景资产</span></div>
+  <div><b>01</b><span>角色定妆</span></div>
+  <div><b>06</b><span>主视觉版本</span></div>
+  <div><b>06</b><span>风格锁条</span></div>
+  <div><b>niji 6</b><span>出图引擎</span></div>
+</div>
+
+<!-- ===== 视图：角色 ===== -->
+<section id="char">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>狐耳游侠</h2>
+      <div class="side">远距离靠耳尖和三段折线认得出来；近距离靠米色与深绿的分界保住体积。</div>
+    </div>
+
+    <div class="char">
+      <figure class="reveal">
+        <img src="assets/glimmer/char.jpg" alt="狐耳游侠 三分之四全身定妆">
+        <figcaption><span>三分之四全身 · 定妆</span><span>2 : 3</span></figcaption>
+      </figure>
+
+      <div class="notes">
+        <h3>设计锚点</h3>
+        <p>角色的识别度全部压在大轮廓上，细节留给特写。做成 Q 版、立牌、UI 头像都不需要重画。</p>
+        <ul class="note-list">
+          <li><span class="k">头肩</span><span class="v">狐耳从兜帽两侧穿出，剪影在 64px 缩略时仍可辨；兜帽下垂的三角是第二识别点。</span></li>
+          <li><span class="k">配比</span><span class="v">深绿斗篷占外轮廓、米色束衣占体积，棕色带具负责腰线以下的可读性，不额外堆叠挂件。</span></li>
+          <li><span class="k">身形</span><span class="v">刻意压平胸部与肩宽、收窄腰线，避免美术在 2D 立绘与卡面上做二次修形。</span></li>
+          <li><span class="k">道具</span><span class="v">短剑挂在腰侧偏后，行进动画里不会与斗篷穿模。</span></li>
+        </ul>
+        <div class="quote">
+          <b>一致性做法：</b>双图 <code>--cref</code> 加 <code>--cw 70</code>，只锁脸与服装，不锁姿态。单图 cref 会把人锁死成同一姿势，转身、背面、表情差分都必须双图起步。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：场景 ===== -->
+<section id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>六个场景</h2>
+      <div class="side">全部 16:9、同一条色带。按关卡顺序排，能直接铺成关卡流程图。</div>
+    </div>
+
+    <div class="scenes">
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/glimmer/scene-ridge.jpg" alt="晨雾山脊"></div>
+        <div class="body">
+          <h3>晨雾山脊<i>DAWN RIDGE</i></h3>
+          <p>标题画面与关卡选择的底图。山脊线干净，左侧留白够放章节名。</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/glimmer/scene-tower.jpg" alt="废弃瞭望塔"></div>
+        <div class="body">
+          <h3>废弃瞭望塔<i>THE TOWER</i></h3>
+          <p>关卡一的目标建筑。塔在画面右侧三分线，适合做导航终点。</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/glimmer/scene-bridge.jpg" alt="石桥渡口"></div>
+        <div class="body">
+          <h3>石桥渡口<i>STONE CROSSING</i></h3>
+          <p>关卡二的过桥转场。桥拱形成天然的画中画，适合做进出镜。</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/glimmer/scene-village.jpg" alt="村落集市"></div>
+        <div class="body">
+          <h3>村落集市<i>NIGHT MARKET</i></h3>
+          <p>安全区与商店。低矮棚布与灯笼制造密集的横向色块，和原野形成节奏反差。</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/glimmer/scene-shrine.jpg" alt="旧神殿"></div>
+        <div class="body">
+          <h3>旧神殿<i>RUINED SHRINE</i></h3>
+          <p>Boss 前厅。石灯笼仍在燃，用一小块暖光打破全局冷调。</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb"><img src="assets/glimmer/scene-forest.jpg" alt="林间空地"></div>
+        <div class="body">
+          <h3>林间空地<i>FIREFLY CLEARING</i></h3>
+          <p>夜间探索段。萤火是唯一光源，画面允许大面积压暗而不失层次。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：视觉语言 ===== -->
+<section id="lang">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>视觉语言</h2>
+      <div class="side">六条锁定规则加一套色。任何新资产按这两样对齐，就不会串味。</div>
+    </div>
+
+    <div class="lang">
+      <div class="reveal">
+        <div class="swatches">
+          <div class="sw" style="background:#e9e3da">奶白 · 底色<i>#E9E3DA</i></div>
+          <div class="sw" style="background:#cfc0d2">淡紫 · 天空<i>#CFC0D2</i></div>
+          <div class="sw" style="background:#a8c3b4">薄荷 · 草<i>#A8C3B4</i></div>
+          <div class="sw" style="background:#d2a9a2">灰玫瑰 · 点缀<i>#D2A9A2</i></div>
+          <div class="sw" style="background:#3a3e52;color:#e9e3da">深靛 · 阴影<i>#3A3E52</i></div>
+          <div class="sw" style="background:#1c1b19;color:#e9e3da">墨 · 线<i>#1C1B19</i></div>
+        </div>
+        <ol class="lock">
+          <li><span><b>粗且不匀的外轮廓</b>，内线细一档，远近靠线宽分开。</span></li>
+          <li><span><b>高饱和主体撞低饱和环境</b>，环境永远比主角灰一档。</span></li>
+          <li><span><b>阴影用同色相压深，不用黑</b>。深靛只在最暗处出现。</span></li>
+          <li><span><b>两步平涂</b>：亮部一块、暗部一块，色块边缘硬，不磨过渡。</span></li>
+          <li><span><b>留白优先</b>：全景构图，主体不超过画面三分之一。</span></li>
+          <li><span><b>日式动画游戏美术</b>，不做写实材质与体积雾。</span></li>
+        </ol>
+      </div>
+
+      <figure class="board reveal">
+        <img src="assets/glimmer/styleboard.jpg" alt="一级风格板：两张瞭望塔场景并排">
+        <figcaption>一级风格板 · 两张场景并排做参照，新资产先比这一条色带</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：制作记录 ===== -->
+<section id="log">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="no">04</span>
+      <h2>制作记录</h2>
+      <div class="side">这一批图的参数、踩过的坑，以及哪一类不该再交给模型。</div>
+    </div>
+
+    <table class="params">
+      <thead>
+        <tr><th style="width:120px">用途</th><th style="width:38%">参数</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>场景</td>
+          <td><code>--niji 6 --raw --ar 16:9 --stylize 250</code></td>
+          <td>不用 <code>--sref</code>。一旦挂上参照图，天空的淡紫会被整体拉向青绿，压 <code>--sw</code> 也救不回来；色相只能靠提示词里的色名写死。</td>
+        </tr>
+        <tr>
+          <td>角色</td>
+          <td><code>--cref 双图 --cw 70 --ar 2:3</code></td>
+          <td>双图锁脸与服装，<code>--cw 70</code> 放松姿态。单图 cref 会锁死动作，做不出转身与背面。</td>
+        </tr>
+        <tr>
+          <td>主视觉</td>
+          <td><code>纯场景 + 七成天空留白</code></td>
+          <td>带人物跑 KV 时模型不认“占比很小”，会把人放大到半个画面。正解是纯场景出图，人物后期叠上去。</td>
+        </tr>
+        <tr>
+          <td>道具图标</td>
+          <td>—</td>
+          <td>不适用于本套规则，转人工重绘。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="dead">
+      <b>判死的一类：平涂道具图标。</b> 罗盘与火把试过三组参数，包括显式禁投影、禁高光、禁地面，出来仍是带地面投影的 3D 渲染。这一档需求交给模型只是烧额度，直接走人工或矢量重绘更快。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>微光原野 GlimmerField · 视觉设定集</div>
+    <div>澳门科技大学 · 互动媒体艺术（游戏设计）· 2026</div>
+  </div>
+</footer>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lb" id="lb">
+  <img src="" alt="">
+  <span>点击任意处关闭 · ESC</span>
+</div>
+
+<script>
+  /* 滚动显现 */
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* 导航高亮 */
+  const secs = [...document.querySelectorAll('section[id]')];
+  const links = [...document.querySelectorAll('nav.links a')];
+  const spy = new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.toggle('on', a.getAttribute('href') === '#'+e.target.id));
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+
+  /* 灯箱 */
+  const lb = document.getElementById('lb');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('img[src]').forEach(img=>{
+    if(img.closest('.lb')) return;
+    img.addEventListener('click',()=>{
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('on'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>
+
