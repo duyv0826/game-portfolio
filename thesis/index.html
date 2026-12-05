@@ -132,14 +132,15 @@
     <span class="tag">无头仿真</span>
   </div>
 
-  <section id="demo" hidden>
+  <section id="demo" aria-label="实机演示视频">
     <div class="play">
       <div class="playbar">
-        <span>40 秒实机演示</span>
-        <a href="video/aoli-demo-40s-1080p.mp4" target="_blank" rel="noopener">原片 ↗</a>
+        <span>早期实机演示 · 64 秒 · 2026-09-28 录制</span>
+        <a href="video/aoli-demo-64s-720p.mp4" target="_blank" rel="noopener">原片 ↗</a>
       </div>
-      <video id="demoVideo" controls preload="metadata" playsinline>
-        <source src="video/aoli-demo-40s-1080p.mp4" type="video/mp4">
+      <video id="demoVideo" controls preload="metadata" playsinline poster="video/poster.jpg">
+        <source src="video/aoli-demo-64s-720p.mp4" type="video/mp4">
+        您的浏览器不支持 HTML5 视频，可打开上方原片观看。
       </video>
     </div>
   </section>
@@ -269,15 +270,6 @@
   a.addEventListener('click',function(e){
     if(!shown){ e.preventDefault(); a.textContent=addr; a.href='mailto:'+addr; shown=true; }
   });
-})();
-(function(){
-  /* 40 秒演示视频：video 目录里文件就位后自动显示；文件未到则整块保持隐藏，不出现破图 */
-  var s=document.getElementById('demo'), v=document.getElementById('demoVideo');
-  if(!s||!v) return;
-  var show=function(){ s.hidden=false; };
-  v.addEventListener('loadedmetadata', show);
-  v.addEventListener('error', function(){ s.hidden=true; }, true);
-  if(v.readyState>0) show();
 })();
 </script>
 </body>
