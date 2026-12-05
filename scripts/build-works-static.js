@@ -47,6 +47,11 @@ const esc = s => String(s == null ? '' : s)
 
 function card(w) {
   const tags = (w.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  const destination = w.link || w.github || '';
+  const title = esc(w.title);
+  const titleHtml = destination
+    ? `<a href="${esc(destination)}"${/^https?:/.test(destination) ? ' target="_blank" rel="noopener"' : ''}>${title}</a>`
+    : title;
   return [
     `        <article class="work-card rv" data-type="${esc(w.type)}">`,
     `          <div class="work-cover">`,
@@ -56,7 +61,7 @@ function card(w) {
     `          </div>`,
     `          <div class="work-body">`,
     `            <p class="work-type">${esc(w.type)}</p>`,
-    `            <h3 class="work-title">${esc(w.title)}</h3>`,
+    `            <h3 class="work-title">${titleHtml}</h3>`,
     `            <p class="work-desc">${esc(w.desc)}</p>`,
     `            <div class="work-tags">${tags}</div>`,
     `          </div>`,

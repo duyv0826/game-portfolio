@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="《喊出来 / VOICE BRAWL》单人蓄声训练场：持续发声蓄力，收尾出招，轻拳打断。本地音量分析，不录音、不识别关键词、不上传。">
+<title>蓄声训练场 · 喊出来 VOICE BRAWL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd23f'/%3E%3Cpath d='M7 20V12m6 13V7m6 17V9m6 11v-6' stroke='%23151515' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --yellow:#ffd23f;--red:#ff5a36;--red-action:#b9341d;--ink:#151515;--cream:#fff8e7;--paper:#f3ead7;
+  --teal:#16b8ac;--blue:#246bfd;--muted:#625b4e;--line:3px solid var(--ink);
+  --shadow:7px 7px 0 var(--ink);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);overflow-x:hidden;
+  background-color:var(--yellow);
+  background-image:radial-gradient(rgba(21,21,21,.17) 1.2px,transparent 1.2px);
+  background-size:18px 18px;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.6;-webkit-tap-highlight-color:transparent;
+}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,#arena:focus-visible{
+  outline:4px solid var(--blue);outline-offset:3px;
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:12px;top:-80px;z-index:100;background:var(--cream);border:var(--line);padding:10px 16px;font-weight:900}
+.skip-link:focus{top:12px}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-variant-numeric:tabular-nums}
+.display{font-family:Impact,"Arial Black","Microsoft YaHei",sans-serif;font-weight:900}
+.topbar{background:var(--ink);color:var(--cream);border-bottom:4px solid var(--ink)}
+.top-inner{min-height:62px;display:flex;align-items:center;gap:18px}
+.brand{margin-right:auto;text-decoration:none;font-weight:950;letter-spacing:.08em;font-size:13px;white-space:nowrap}
+.brand b{color:var(--yellow)}
+.top-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-link{font-size:12px;font-weight:800;text-decoration:none;padding:7px 9px;border:2px solid transparent;white-space:nowrap}
+.top-link:hover{border-color:var(--yellow);color:var(--yellow)}
+.lang-btn{min-width:48px;min-height:38px;border:2px solid var(--yellow);background:var(--yellow);color:var(--ink);font-weight:950;box-shadow:3px 3px 0 #777}
+.lang-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #777}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 0 20px}
+.kicker{display:inline-block;background:var(--ink);color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.16em;padding:5px 10px;transform:rotate(-1.5deg)}
+h1{margin:13px 0 4px;font-size:clamp(42px,6.2vw,76px);line-height:.93;letter-spacing:-.035em}
+h1 .slash{color:var(--red);margin-inline:8px;text-shadow:none}
+h1 small{display:block;margin-top:12px;font-size:clamp(16px,2vw,23px);letter-spacing:.19em;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.head-badge{flex:none;background:var(--cream);border:var(--line);box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font-size:11px;font-weight:900;letter-spacing:.08em;transform:rotate(2deg);margin-bottom:5px}
+.intro-panel{display:grid;grid-template-columns:1.18fr .82fr;border:4px solid var(--ink);box-shadow:var(--shadow);background:var(--cream);overflow:hidden}
+.intro-copy{padding:clamp(22px,3.4vw,40px)}
+.intro-copy h2{font-size:clamp(26px,3.5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.lead{max-width:680px;margin:0 0 20px;font-size:14px;color:#37332b}
+.privacy-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.privacy-list li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:13px}
+.privacy-list .icon{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);background:var(--yellow);font-weight:950}
+.privacy-list b{font-weight:950}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.how-item{border:2px solid var(--ink);background:#fffdf5;padding:10px 12px;font-size:12px}
+.how-item b{display:block;font-size:13px;margin-bottom:2px}
+kbd{display:inline-block;min-width:24px;padding:1px 6px;border:2px solid var(--ink);border-bottom-width:3px;border-radius:4px;background:var(--yellow);font:900 11px/1.4 ui-monospace,Consolas,monospace;text-align:center}
+.boundary{margin-top:18px;border-top:2px dashed #a79d8a;padding-top:12px;font-size:12px;color:var(--muted)}
+.boundary summary{cursor:pointer;color:var(--ink);font-weight:900}
+.boundary p{margin:10px 0 0}
+.start-card{position:relative;padding:clamp(24px,3.4vw,38px);background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.start-card::after{content:"";position:absolute;right:-55px;bottom:-55px;width:180px;height:180px;border:24px solid rgba(255,210,63,.13);border-radius:50%;pointer-events:none}
+.start-card h3{color:var(--yellow);font-size:23px;margin:0 0 8px;line-height:1.2}
+.start-card p{font-size:12px;color:#d5cec0;margin:0 0 20px}
+.btn{min-height:48px;border:var(--line);padding:11px 17px;background:var(--cream);font-weight:950;font-size:14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:var(--red-action);color:#fff}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--red)}
+.btn-start{width:100%;margin-bottom:13px;min-height:58px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.btn-start small{display:block;font-size:10px;font-weight:800;letter-spacing:.04em}
+.start-divider{display:flex;align-items:center;gap:10px;color:#9e9688;font-size:10px;font-weight:900;margin:4px 0 14px}
+.start-divider::before,.start-divider::after{content:"";height:1px;background:#555047;flex:1}
+.mic-status{min-height:38px;margin-top:14px!important;color:var(--yellow)!important;font-size:11px!important}
+.game-panel{padding-bottom:26px}
+.game-frame{border:4px solid var(--ink);box-shadow:var(--shadow);background:var(--cream);overflow:hidden}
+.hud{display:grid;grid-template-columns:1fr 86px 1fr;gap:16px;align-items:center;background:var(--ink);color:var(--cream);padding:13px 18px}
+.fighter-hud.mini-right{text-align:right}
+.hud-name{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:950;font-size:13px;letter-spacing:.04em;margin-bottom:5px}
+.mini-right .hud-name{flex-direction:row-reverse}
+.hud-name span:last-child{color:var(--yellow);font-size:11px}
+.hp-track{height:22px;border:2px solid var(--cream);background:#3d3932;position:relative;overflow:hidden}
+.hp-fill{display:block;height:100%;width:100%;background:var(--yellow);transform-origin:left center;transition:transform .12s linear}
+.mini-right .hp-fill{background:var(--red);transform-origin:right center;margin-left:auto}
+.hp-text{display:block;margin-top:3px;font-size:11px;color:#d8d0c2;letter-spacing:.08em}
+.timer-box{background:var(--yellow);color:var(--ink);border:3px solid var(--cream);text-align:center;transform:skew(-5deg);padding:2px 6px}
+.timer-box output{display:block;font:950 30px/1.1 ui-monospace,Consolas,monospace}
+.timer-box small{display:block;font-size:9px;font-weight:950;letter-spacing:.14em}
+.arena{position:relative;isolation:isolate;height:clamp(330px,44vh,450px);overflow:hidden;background:var(--yellow);border-bottom:4px solid var(--ink);touch-action:none}
+.arena::before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-conic-gradient(from -24deg at 50% 108%,rgba(255,90,54,.2) 0deg 9deg,transparent 9deg 24deg)}
+.arena::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(21,21,21,.23) 1.2px,transparent 1.2px);background-size:15px 15px;opacity:.3;mask-image:linear-gradient(to bottom,#000,transparent 62%)}
+.arena-floor{position:absolute;left:0;right:0;bottom:0;height:21%;background:var(--ink);border-top:4px solid var(--ink);z-index:0}
+.arena-floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 55px,rgba(255,210,63,.24) 56px 59px)}
+.floor-mark{position:absolute;left:8%;right:8%;top:36%;border-top:2px dashed rgba(255,248,231,.4);font-size:9px;color:#bdb5a7;letter-spacing:.2em;text-align:center}
+.round-tag{position:absolute;left:16px;top:13px;z-index:3;background:var(--cream);border:2px solid var(--ink);padding:3px 8px;font-size:10px;font-weight:950;transform:rotate(-2deg)}
+.distance-tag{position:absolute;right:16px;top:13px;z-index:3;background:rgba(21,21,21,.86);color:var(--cream);padding:3px 8px;font-size:10px;font-weight:900}
+.fighter{position:absolute;z-index:4;width:clamp(82px,8.6vw,116px);bottom:17%;transform:translateX(-50%);pointer-events:none;will-change:left}
+.fighter-sprite{position:relative;transform-origin:50% 100%;will-change:transform}
+.fighter-motion{transform-origin:50% 100%;filter:drop-shadow(5px 6px 0 rgba(21,21,21,.25))}
+.fighter svg{display:block;width:100%;height:auto;overflow:visible}
+.fighter-shadow{position:absolute;left:8%;right:8%;bottom:-7px;height:13px;border-radius:50%;background:rgba(21,21,21,.35);border:2px solid rgba(21,21,21,.5)}
+.enemy .fighter-motion{filter:hue-rotate(145deg) saturate(.8) drop-shadow(5px 6px 0 rgba(21,21,21,.25))}
+.voice-aura{position:absolute;inset:-16% -22% 0;border:4px solid var(--red);border-radius:48%;opacity:0;transform:scale(.8);pointer-events:none}
+.voice-aura::before,.voice-aura::after{content:"!";position:absolute;top:2%;right:-4%;display:grid;place-items:center;width:30px;height:30px;background:var(--red-action);color:#fff;border:3px solid var(--ink);font:950 19px/1 Impact,sans-serif;transform:rotate(8deg)}
+.voice-aura::after{content:"♪";left:-6%;right:auto;top:24%;background:var(--yellow);color:var(--ink);width:25px;height:25px;font-size:15px}
+.fighter.is-charging .voice-aura{opacity:1;animation:auraPulse .55s ease-in-out infinite alternate}
+.fighter.is-full .voice-aura{border-color:var(--ink);box-shadow:0 0 0 7px rgba(255,90,54,.35)}
+.fighter.is-hit .fighter-motion{animation:hitShake .24s linear}
+.fighter.is-blocking .fighter-motion{transform:rotate(-7deg) translateX(-5px)}
+.enemy.is-blocking .fighter-motion{transform:rotate(7deg) translateX(5px)}
+.fighter.is-perfect .fighter-motion{animation:perfectFlash .28s steps(2)}
+.fighter.is-winding .fighter-motion{animation:windup .42s ease-in-out infinite alternate}
+.fighter.is-attacking .fighter-motion{animation:strike .18s ease-out}
+.fighter.is-ko .fighter-motion{transform:rotate(82deg) translate(12px,20px);transition:transform .45s ease-in}
+.telegraph{position:absolute;z-index:8;top:16%;transform:translateX(-50%);width:min(190px,48vw);pointer-events:none}
+.telegraph-bubble{background:var(--red-action);color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:5px 9px;text-align:center;font-weight:950;font-size:12px;line-height:1.2;transform:rotate(-2deg)}
+.telegraph-bubble small{display:block;color:var(--yellow);font-size:9px;letter-spacing:.12em}
+.telegraph-track{height:8px;border:2px solid var(--ink);background:var(--cream);margin-top:5px}
+.telegraph-fill{display:block;height:100%;background:var(--ink);width:0}
+.announcer{position:absolute;z-index:9;left:50%;top:12%;transform:translate(-50%,-5%) rotate(-2deg);text-align:center;pointer-events:none;width:min(90%,560px);opacity:0}
+.announcer.show{opacity:1}
+.announcer-main{display:inline-block;background:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:3px 15px;font:950 clamp(23px,3.4vw,39px)/1.15 Impact,"Microsoft YaHei",sans-serif;letter-spacing:.03em}
+.announcer-sub{display:block;margin-top:9px;font-size:12px;font-weight:950;text-shadow:1px 1px 0 var(--cream),-1px -1px 0 var(--cream)}
+.projectile{position:absolute;z-index:5;width:46px;height:25px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:4px 3px 0 var(--ink);transform:translate(-50%,-50%);pointer-events:none}
+.projectile.enemy{background:var(--red);border-radius:8px 50% 50% 8px}
+.projectile::after{content:"";position:absolute;inset:4px;border:2px dashed var(--ink);border-radius:50%;opacity:.55}
+.float-label{position:absolute;z-index:10;transform:translate(-50%,-50%);pointer-events:none;font:950 24px/1 Impact,"Microsoft YaHei",sans-serif;color:var(--cream);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.float-label.interrupt{color:var(--yellow);font-size:29px}
+.float-label.block{color:#8ff5e9;font-size:19px}
+.event-strip{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 16px;background:var(--cream);border-bottom:3px solid var(--ink);font-size:12px;font-weight:800}
+.event-dot{flex:none;width:11px;height:11px;background:var(--red);border:2px solid var(--ink);transform:rotate(45deg)}
+#eventText{min-width:0}
+.console{display:grid;grid-template-columns:.88fr 1.32fr;gap:18px;padding:16px 18px 18px;background:var(--paper)}
+.voice-panel{border:3px solid var(--ink);background:var(--cream);padding:13px 14px;min-width:0}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:950;letter-spacing:.04em;margin-bottom:9px}
+.status-chip{display:inline-block;border:2px solid var(--ink);background:#d9d2c4;padding:1px 7px;font-size:10px;white-space:nowrap}
+.status-chip.live{background:#a9efc0}
+.status-chip.full{background:var(--yellow)}
+.volume-row{display:grid;grid-template-columns:42px 1fr 34px;gap:8px;align-items:center;font-size:10px;font-weight:900;margin-bottom:8px}
+.meter-track{height:10px;border:2px solid var(--ink);background:#ded6c6;overflow:hidden}
+.meter-fill{display:block;height:100%;width:0;background:var(--teal);transform-origin:left center}
+.charge-wrap{position:relative;margin-top:5px}
+.charge-track{height:29px;border:3px solid var(--ink);background:#ded6c6;overflow:hidden;position:relative}
+.charge-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow) 0 49%,var(--red) 50% 100%);transform-origin:left center}
+.charge-mark{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.65}
+.charge-mark.half{left:50%}.charge-mark.full{left:100%}
+.charge-labels{display:flex;justify-content:space-between;font-size:9px;font-weight:900;margin-top:3px;color:var(--muted)}
+.voice-actions{display:flex;gap:8px;margin-top:10px}
+.mic-btn{flex:1;min-height:42px;border:2px solid var(--ink);background:var(--yellow);font-size:11px;font-weight:950;padding:6px 8px}
+.charge-pad{flex:1.25;min-height:42px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font-size:11px;font-weight:950;padding:6px 8px;touch-action:none;user-select:none}
+.charge-pad.active{background:var(--red-action);color:#fff}
+.mic-note{font-size:10px;line-height:1.45;color:var(--muted);margin:8px 0 0;min-height:29px}
+.control-panel{min-width:0}
+.utility-row{display:flex;gap:8px;margin-bottom:9px}
+.control-btn{border:3px solid var(--ink);background:var(--cream);min-height:48px;padding:7px 10px;font-weight:950;font-size:12px;box-shadow:3px 3px 0 var(--ink);touch-action:none;user-select:none}
+.control-btn:active,.control-btn.pressed{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:var(--yellow)}
+.move-btn{flex:1;font-size:16px;max-width:104px}
+.utility-btn{flex:1.25;display:flex;align-items:center;justify-content:center;gap:7px}
+.pause-btn{flex:0 0 48px;padding:4px;font-size:17px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.skill-btn{position:relative;min-height:78px;border:3px solid var(--ink);background:var(--yellow);box-shadow:4px 4px 0 var(--ink);padding:9px 8px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;touch-action:manipulation}
+.skill-btn:nth-child(2){background:#ffb13b}.skill-btn:nth-child(3){background:#8ce7dc}
+.skill-btn:hover{filter:brightness(1.04)}
+.skill-btn:active,.skill-btn.pressed{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.skill-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.skill-key{display:inline-grid;place-items:center;min-width:23px;height:22px;border:2px solid var(--ink);background:var(--cream);font:950 12px/1 ui-monospace,Consolas,monospace}
+.skill-cost{font-size:9px;font-weight:900;opacity:.75}
+.skill-name{font-size:15px;font-weight:950;line-height:1.2}
+.skill-data{font-size:10px;font-weight:800;color:#403a31;white-space:nowrap}
+.controls-help{margin:9px 0 0;font-size:10px;color:var(--muted);line-height:1.5}
+.prototype-note{margin:14px 2px 0;font-size:11px;color:#343027;font-weight:700}
+.prototype-note b{background:var(--cream);padding:2px 5px;border:1px solid var(--ink)}
+dialog{width:min(92vw,480px);border:4px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:10px 10px 0 var(--ink);padding:0;max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(21,21,21,.72);backdrop-filter:blur(3px)}
+.dialog-inner{padding:28px}
+.dialog-kicker{font-size:10px;font-weight:950;letter-spacing:.16em;color:var(--red-action)}
+.dialog-inner h2{font-size:38px;line-height:1;margin:10px 0 12px}
+.dialog-inner p{font-size:13px;margin:0 0 18px}
+.dialog-actions{display:grid;gap:11px;margin-top:20px}
+.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.result-stat{border:2px solid var(--ink);background:#fffdf5;padding:9px 11px}
+.result-stat span{display:block;font-size:10px;font-weight:800;color:var(--muted)}
+.result-stat b{font:950 25px/1.15 ui-monospace,Consolas,monospace}
+.result-disclaimer{font-size:10px!important;color:var(--muted);border-top:2px dashed #a79d8a;padding-top:12px}
+.footer{padding:0 0 34px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer a{text-decoration-thickness:2px}
+@keyframes auraPulse{from{transform:scale(.88);opacity:.55}to{transform:scale(1.06);opacity:1}}
+@keyframes hitShake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-9px) rotate(-7deg)}60%{transform:translateX(7px) rotate(5deg)}}
+@keyframes perfectFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(2.2) saturate(.2)}}
+@keyframes windup{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(10deg) scale(1.04) translateX(4px)}}
+@keyframes strike{0%{transform:translateX(0) rotate(0)}45%{transform:translateX(15px) rotate(10deg)}100%{transform:translateX(3px) rotate(2deg)}}
+@media(max-width:900px){
+  .intro-panel{grid-template-columns:1fr}.start-card{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:center}.start-card h3,.start-card p{grid-column:1}.start-card .btn-start{grid-column:2}.start-card .start-divider,.start-card .mic-status{grid-column:1/-1}.start-card .btn-start:first-of-type{grid-row:1 / span 2}
+  .console{grid-template-columns:1fr}.voice-panel{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.voice-panel .panel-title{grid-column:1/-1}.volume-row{grid-column:1}.charge-wrap{grid-column:2;grid-row:3}.charge-labels{grid-column:2}.voice-actions{grid-column:1;align-self:end}.mic-note{grid-column:1/-1}
+}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 22px)}.top-inner{min-height:58px;gap:7px}.brand{display:none}.top-nav{width:100%;justify-content:space-between;gap:4px}.top-link{font-size:11px;padding:6px 5px}.lang-btn{min-width:44px;min-height:40px}
+  .masthead{padding:22px 0 16px;align-items:flex-start}.head-badge{display:none}h1{font-size:46px}h1 .slash{margin-inline:3px}h1 small{letter-spacing:.1em}
+  .intro-copy{padding:21px 17px}.how-grid{grid-template-columns:1fr}.start-card{display:flex;padding:22px 17px}.start-card .btn-start{width:100%}.privacy-list li{font-size:12px}
+  .game-frame{box-shadow:4px 4px 0 var(--ink)}.hud{grid-template-columns:1fr 62px 1fr;gap:8px;padding:10px}.hud-name{font-size:11px}.hud-name span:last-child{display:none}.hp-track{height:19px}.timer-box output{font-size:25px}.timer-box small{font-size:8px}
+  .arena{height:350px}.fighter{width:78px;bottom:19%}.round-tag,.distance-tag{font-size:9px;top:9px}.round-tag{left:9px}.distance-tag{right:9px}.announcer{top:15%}.announcer-sub{font-size:10px}.telegraph{top:20%}
+  .event-strip{padding:7px 10px;font-size:11px;min-height:44px}.console{padding:11px;gap:12px}.voice-panel{display:block;padding:11px}.volume-row{margin-bottom:5px}.charge-wrap{margin-top:4px}.voice-actions{margin-top:9px}.mic-note{margin-top:7px}
+  .skills{gap:7px}.skill-btn{min-height:76px;padding:8px 6px;box-shadow:3px 3px 0 var(--ink)}.skill-name{font-size:13px}.skill-data{font-size:9px;white-space:normal}.skill-cost{display:none}.utility-row{display:grid;grid-template-columns:1fr 1fr 52px;gap:7px}.control-btn{font-size:11px;padding:6px}.move-btn{max-width:none}.pause-btn{flex-basis:auto;grid-column:3;grid-row:1}#lightBtn{grid-column:1;grid-row:2}#guardBtn{grid-column:2 / span 2;grid-row:2}.controls-help{font-size:9px}
+  .dialog-inner{padding:23px 20px}.dialog-inner h2{font-size:33px}.footer{font-size:10px}
+}
+@media(max-width:380px){.skill-name{font-size:12px}.skill-data{letter-spacing:-.03em}.top-link{font-size:10px}.arena{height:325px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+  .hp-fill{transition:none}.announcer{transform:translate(-50%,-5%)}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#gamePanel" data-i18n="skip">跳到训练场</a>
+<header class="topbar">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html#works">PORTFOLIO<b> / </b>VOICE LAB</a>
+    <nav class="top-nav" aria-label="页面导航" data-i18n-aria="nav-label">
+      <a class="top-link" href="voice-brawl.html" data-i18n="back-case">← 返回案例页</a>
+      <a class="top-link" href="index.html#works" data-i18n="back-home">主页作品 ↗</a>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="masthead" aria-labelledby="pageTitle">
+    <div>
+      <span class="kicker" data-i18n="kicker">LOCAL MECHANIC SLICE · 单人训练 / 75 秒</span>
+      <h1 class="display" id="pageTitle">喊出来<span class="slash">/</span><span>VOICE BRAWL</span><small data-i18n="subtitle">蓄声训练场 · 先喊满，再决定要不要出招</small></h1>
+    </div>
+    <div class="head-badge mono" data-i18n="badge">60 Hz COMBAT<br>NO RECOGNITION</div>
+  </section>
+
+  <section class="intro-panel" id="introPanel" aria-labelledby="introTitle">
+    <div class="intro-copy">
+      <h2 id="introTitle" data-i18n="intro-title">持续发声蓄力，<br>收尾词变成一记重拳。</h2>
+      <p class="lead" data-i18n="intro-lead">这是《喊出来 / VOICE BRAWL》的单人机制切片：靠近、打断、精防，再在风险中把 3 秒蓄声换成伤害。它不是 Unity 联机版，也不冒充语音识别或正式试玩。</p>
+      <ul class="privacy-list">
+        <li><span class="icon" aria-hidden="true">MIC</span><span><b data-i18n="privacy1-title">麦克风只计算本机音量。</b> <span data-i18n="privacy1-text">不录音、不保存、不发送，不做关键词识别，也没有网络请求。</span></span></li>
+        <li><span class="icon" aria-hidden="true">123</span><span><b data-i18n="privacy2-title">收尾词由按键确认。</b> <span data-i18n="privacy2-text">发声只是蓄力；按 1 / 2 / 3 或点屏幕技能按钮出招，不会判断你说了什么词。</span></span></li>
+        <li><span class="icon" aria-hidden="true">KB</span><span><b data-i18n="privacy3-title">没有麦克风也能完整玩。</b> <span data-i18n="privacy3-text">键盘模式按住 Space，或按住屏幕“蓄声”区域，即可模拟持续发声。</span></span></li>
+      </ul>
+      <div class="how-grid">
+        <div class="how-item"><b data-i18n="move-title">走位与打断</b><kbd>A</kbd> / <kbd>D</kbd> <span data-i18n="move-text">移动 · </span><kbd>J</kbd> <span data-i18n="light-text">轻拳，可打断敌人前摇</span></div>
+        <div class="how-item"><b data-i18n="guard-title">精准防御</b><kbd>K</kbd> <span data-i18n="guard-text">第 3–8 帧精防免伤；之后普通格挡仅受 20% 伤害。</span></div>
+        <div class="how-item"><b data-i18n="skills-title">三种收尾招</b><kbd>1</kbd> <span data-i18n="skill1-text">语音重拳 · 伤害 / 距离随蓄力提高</span><br><kbd>2</kbd> <span data-i18n="skill2-text">升龙 · 高伤、大后摇</span> · <kbd>3</kbd> <span data-i18n="skill3-text">发波 · 远程</span></div>
+        <div class="how-item"><b data-i18n="charge-title">蓄力规则</b><span data-i18n="charge-text">有效发声 3 秒蓄满；未满蓄时停止发声约 1.2 秒清空，受击 / 出招 / 防御也清空。满蓄则保留 1.5 秒后开始衰减，继续发声也不能永久维持。</span></div>
+      </div>
+      <details class="boundary">
+        <summary data-i18n="boundary-title">原型边界 / 简化项（展开阅读）</summary>
+        <p data-i18n="boundary-text">固定 75 秒回合、单名训练 AI、无跳跃 / 下蹲 / 地形 / 联机 / 公共麦；升龙因此没有可验证的对空场景，只保留高伤与较大后摇。帧数、距离和伤害为网页手感改编，并非 Unity 版逐帧复刻。普通格挡保留 20% 削血。没有麦克风时使用模拟音量，不代表真人发声表现。</p>
+      </details>
+    </div>
+    <aside class="start-card" aria-label="开始游戏" data-i18n-aria="start-aria">
+      <h3 data-i18n="start-title">进入训练场</h3>
+      <p data-i18n="start-sub">授权不是必需的。麦克风不可用、拒绝授权或打开失败，都可以直接回退到键盘 / 触屏。</p>
+      <button class="btn btn-start btn-primary" id="startMic" type="button"><span><span data-i18n="start-mic">启用麦克风开始</span><small data-i18n="start-mic-sub">只读取 RMS 音量，不开启扬声器</small></span><span aria-hidden="true">→</span></button>
+      <div class="start-divider" data-i18n="or">OR / 或</div>
+      <button class="btn btn-start btn-yellow" id="startKeys" type="button"><span><span data-i18n="start-keys">键盘 / 触屏模式</span><small data-i18n="start-keys-sub">按住 Space 或屏幕蓄声键</small></span><span aria-hidden="true">→</span></button>
+      <p class="mic-status" id="startMicStatus" role="status" aria-live="polite"></p>
+    </aside>
+  </section>
+
+  <section class="game-panel" id="gamePanel" aria-label="训练场" data-i18n-aria="game-aria" hidden>
+    <div class="game-frame">
+      <div class="hud">
+        <div class="fighter-hud">
+          <div class="hud-name"><span data-i18n="player">你 / PLAYER</span><span id="pHpText">1000 / 1000</span></div>
+          <div class="hp-track" id="pHpBar" role="progressbar" aria-label="玩家生命值" data-i18n-aria="player-hp-aria" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="1000"><span class="hp-fill" id="pHpFill"></span></div>
+          <span class="hp-text mono" id="pState" data-i18n="ready">准备 / READY</span>
+        </div>
+        <div class="timer-box"><output id="timer" aria-label="剩余时间" data-i18n-aria="timer-aria">75</output><small data-i18n="time-label">SEC</small></div>
+        <div class="fighter-hud mini-right">
+          <div class="hud-name"><span data-i18n="enemy">陪练 / TRAINER</span><span id="eHpText">1000 / 1000</span></div>
+          <div class="hp-track" id="eHpBar" role="progressbar" aria-label="敌人生命值" data-i18n-aria="enemy-hp-aria" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="1000"><span class="hp-fill" id="eHpFill"></span></div>
+          <span class="hp-text mono" id="eState" data-i18n="ai-ready">接近 / APPROACH</span>
+        </div>
+      </div>
+
+      <div class="arena" id="arena" role="group" tabindex="-1" aria-label="战斗区域" data-i18n-aria="arena-aria">
+        <span class="round-tag" data-i18n="round-tag">TRAINING 01 · 1V1</span>
+        <span class="distance-tag mono" id="distance">DIST 0.0 m</span>
+        <div class="arena-floor"><span class="floor-mark" data-i18n="floor-mark">VOICE BRAWL · LOCAL TRAINING GROUND</span></div>
+        <div class="telegraph" id="telegraph" hidden>
+          <div class="telegraph-bubble"><span id="telegraphText">重击前摇</span><small id="telegraphSub">BLOCK OR INTERRUPT</small></div>
+          <div class="telegraph-track"><span class="telegraph-fill" id="telegraphFill"></span></div>
+        </div>
+        <div class="announcer" id="announcer" aria-hidden="true">
+          <span class="announcer-main" id="announceMain"></span>
+          <span class="announcer-sub" id="announceSub"></span>
+        </div>
+        <div class="fighter" id="player">
+          <div class="voice-aura" aria-hidden="true"></div><div class="fighter-shadow"></div>
+          <div class="fighter-sprite"><div class="fighter-motion" id="playerMotion">
+            <svg viewBox="0 0 120 180" role="img" aria-label="玩家漫画拳手" data-i18n-aria="player-art-aria">
+              <path d="M35 169 28 176h31l4-25H42z" fill="#151515" stroke="#151515" stroke-width="4"/>
+              <path d="m75 151 3 25h31l-10-8-9-18z" fill="#151515" stroke="#151515" stroke-width="4"/>
+              <path d="M39 91h43l8 61H34z" fill="#ffd23f" stroke="#151515" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m45 94 15 25 17-25" fill="#fff8e7" stroke="#151515" stroke-width="4"/>
+              <path d="M51 78h20v19H51z" fill="#f0b48c" stroke="#151515" stroke-width="4"/>
+              <circle cx="61" cy="56" r="25" fill="#f0b48c" stroke="#151515" stroke-width="5"/>
+              <path d="M37 52q2-28 26-25 20 1 23 24l-13-7-9 6-12-8-10 10z" fill="#151515"/>
+              <path d="M49 57h7m12 0h7" stroke="#151515" stroke-width="4" stroke-linecap="round"/>
+              <path d="M54 70q8 5 15-1" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round"/>
+              <path d="M39 98 20 119l-7 20" fill="none" stroke="#151515" stroke-width="17" stroke-linecap="round"/>
+              <path d="m14 130-8 18 15 7 11-18z" fill="#ff5a36" stroke="#151515" stroke-width="4"/>
+              <path d="m80 99 18 17 12-7" fill="none" stroke="#151515" stroke-width="17" stroke-linecap="round"/>
+              <path d="m101 103 14-5 8 17-16 8z" fill="#ff5a36" stroke="#151515" stroke-width="4"/>
+              <path d="M47 119h28M44 134h34" stroke="#151515" stroke-width="3" opacity=".35"/>
+            </svg>
+          </div></div>
+        </div>
+        <div class="fighter enemy" id="enemy">
+          <div class="fighter-shadow"></div>
+          <div class="fighter-sprite"><div class="fighter-motion" id="enemyMotion">
+            <svg viewBox="0 0 120 180" role="img" aria-label="敌方训练机器人" data-i18n-aria="enemy-art-aria">
+              <path d="M35 169 28 176h31l4-25H42z" fill="#151515" stroke="#151515" stroke-width="4"/>
+              <path d="m75 151 3 25h31l-10-8-9-18z" fill="#151515" stroke="#151515" stroke-width="4"/>
+              <path d="M39 91h43l8 61H34z" fill="#16b8ac" stroke="#151515" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m45 94 15 25 17-25" fill="#151515" stroke="#151515" stroke-width="4"/>
+              <path d="M51 78h20v19H51z" fill="#b9c4c7" stroke="#151515" stroke-width="4"/>
+              <rect x="35" y="31" width="52" height="48" rx="10" fill="#d9e2e2" stroke="#151515" stroke-width="5"/>
+              <path d="M43 46h36v16H43z" fill="#151515"/>
+              <path d="M49 53h8m12 0h8" stroke="#ff5a36" stroke-width="5" stroke-linecap="round"/>
+              <path d="M61 31V20m-8 0h16" stroke="#151515" stroke-width="5" stroke-linecap="round"/>
+              <path d="M39 98 20 119l-7 20" fill="none" stroke="#151515" stroke-width="17" stroke-linecap="round"/>
+              <path d="m14 130-8 18 15 7 11-18z" fill="#ff5a36" stroke="#151515" stroke-width="4"/>
+              <path d="m80 99 18 17 12-7" fill="none" stroke="#151515" stroke-width="17" stroke-linecap="round"/>
+              <path d="m101 103 14-5 8 17-16 8z" fill="#ff5a36" stroke="#151515" stroke-width="4"/>
+              <path d="M47 119h28M44 134h34" stroke="#151515" stroke-width="3" opacity=".35"/>
+            </svg>
+          </div></div>
+        </div>
+        <div id="projectileLayer"></div>
+        <div id="floatLayer"></div>
+      </div>
+      <div class="event-strip"><span class="event-dot" aria-hidden="true"></span><span id="eventText" role="status" aria-live="polite" data-i18n="event-start">靠近陪练，按住 Space 蓄声；敌人出重击时按 K。</span></div>
+
+      <div class="console">
+        <section class="voice-panel" aria-labelledby="voiceTitle">
+          <div class="panel-title" id="voiceTitle"><span data-i18n="charge-panel">蓄声 / VOICE CHARGE</span><span class="status-chip" id="voiceState" data-i18n="voice-idle">等待发声</span></div>
+          <div class="volume-row"><span data-i18n="volume">音量</span><div class="meter-track" role="meter" id="volumeMeter" aria-label="输入音量" data-i18n-aria="volume-aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="meter-fill" id="volumeFill"></span></div><output id="volumeValue">0%</output></div>
+          <div class="charge-wrap">
+            <div class="charge-track" id="chargeBar" role="progressbar" aria-label="蓄力强度" data-i18n-aria="charge-aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="charge-fill" id="chargeFill"></span><i class="charge-mark half" title="50%"></i><i class="charge-mark full" title="100%"></i></div>
+          </div>
+          <div class="charge-labels"><span data-i18n="charge-half">1.5s / 86</span><span id="chargeValue">0%</span><span data-i18n="charge-full">3.0s / 210</span></div>
+          <div class="voice-actions">
+            <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" data-i18n="mic-enable">启用麦克风</button>
+            <button class="charge-pad" id="chargePad" type="button" data-i18n="hold-charge">按住蓄声 / SPACE</button>
+          </div>
+          <p class="mic-note" id="micNote" data-i18n="mic-note">键盘模式：按住 Space 或此按钮模拟发声。麦克风仅计算音量。</p>
+        </section>
+
+        <section class="control-panel" aria-label="战斗操作" data-i18n-aria="controls-aria">
+          <div class="utility-row">
+            <button class="control-btn move-btn" type="button" data-hold="left" aria-label="← A · 向左移动" data-i18n-aria="left-aria">← A</button>
+            <button class="control-btn move-btn" type="button" data-hold="right" aria-label="D → · 向右移动" data-i18n-aria="right-aria">D →</button>
+            <button class="control-btn utility-btn" id="lightBtn" type="button" data-action="light" aria-keyshortcuts="J"><kbd>J</kbd><span data-i18n="light">轻拳 / 打断</span></button>
+            <button class="control-btn utility-btn" id="guardBtn" type="button" data-action="guard" aria-keyshortcuts="K"><kbd>K</kbd><span data-i18n="guard">精防</span></button>
+            <button class="control-btn pause-btn" id="pauseBtn" type="button" aria-label="Ⅱ · 暂停 / P" data-i18n-aria="pause-aria" aria-keyshortcuts="P">Ⅱ</button>
+          </div>
+          <div class="skills">
+            <button class="skill-btn" type="button" data-action="heavy" aria-keyshortcuts="1">
+              <span class="skill-top"><span class="skill-key">1</span><span class="skill-cost" data-i18n="cost-charge">消耗全部蓄力</span></span>
+              <span class="skill-name" data-i18n="heavy">语音重拳</span><span class="skill-data" id="heavyData">45–210 DMG · 1.7–2.2m</span>
+            </button>
+            <button class="skill-btn" type="button" data-action="upper" aria-keyshortcuts="2">
+              <span class="skill-top"><span class="skill-key">2</span><span class="skill-cost" data-i18n="cost-upper">高伤 / 大后摇</span></span>
+              <span class="skill-name" data-i18n="upper">升龙</span><span class="skill-data" data-i18n="upper-data">70–160 DMG · 慢恢复</span>
+            </button>
+            <button class="skill-btn" type="button" data-action="wave" aria-keyshortcuts="3">
+              <span class="skill-top"><span class="skill-key">3</span><span class="skill-cost" data-i18n="cost-wave">远程 / 中前摇</span></span>
+              <span class="skill-name" data-i18n="wave">发波</span><span class="skill-data" data-i18n="wave-data">55–110 DMG · 远程</span>
+            </button>
+          </div>
+          <p class="controls-help" data-i18n="controls-help">A / D 移动（蓄声时 62% 速度）· J 轻拳 · K 防御 · 1 / 2 / 3 出招 · Space 蓄声 · P / Esc 暂停。触屏可按住移动与蓄声按钮。</p>
+        </section>
+      </div>
+    </div>
+    <p class="prototype-note"><b data-i18n="note-label">本地演示计数</b> <span data-i18n="prototype-note">只统计本局释放、满蓄、命中与被打断；不是语音识别率、延迟、DPS 或正式试玩指标。不收集、不上传，也不保存对局历史。</span></p>
+  </section>
+
+  <footer class="footer">
+    <span data-i18n="footer">原生 HTML / CSS / JS · 60Hz 固定步长 · 无外部素材与依赖</span>
+    <span><a href="voice-brawl.html" data-i18n="footer-case">《喊出来》案例页</a> · <a href="index.html#works" data-i18n="footer-home">返回作品集</a></span>
+  </footer>
+</main>
+
+<dialog id="pauseDialog" aria-labelledby="pauseTitle">
+  <div class="dialog-inner">
+    <span class="dialog-kicker">PAUSED / 60HZ</span>
+    <h2 id="pauseTitle" data-i18n="pause-title">暂停训练</h2>
+    <p data-i18n="pause-text">计时与战斗已停止，麦克风已释放。继续时会在获得浏览器允许后重新启用；也可以改用键盘蓄声。</p>
+    <div class="dialog-actions">
+      <button class="btn btn-primary" id="resumeBtn" type="button" autofocus data-i18n="resume">继续训练</button>
+      <button class="btn" id="restartPauseBtn" type="button" data-i18n="restart">重新开始本局</button>
+      <button class="btn btn-dark" id="quitBtn" type="button" data-i18n="quit">退出到开始说明</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="resultDialog" aria-labelledby="resultTitle">
+  <div class="dialog-inner">
+    <span class="dialog-kicker" id="resultKicker">ROUND COMPLETE</span>
+    <h2 id="resultTitle">K.O.</h2>
+    <p id="resultReason"></p>
+    <div class="result-stats" role="group" aria-label="本局操作计数" data-i18n-aria="result-stats-aria">
+      <div class="result-stat"><span data-i18n="stat-casts">收尾出招 / 释放</span><b id="statCasts">0</b></div>
+      <div class="result-stat"><span data-i18n="stat-full">达到满蓄</span><b id="statFull">0</b></div>
+      <div class="result-stat"><span data-i18n="stat-hits">命中敌人</span><b id="statHits">0</b></div>
+      <div class="result-stat"><span data-i18n="stat-interrupt">被打断 / 出招中断</span><b id="statInterrupt">0</b></div>
+    </div>
+    <p class="result-disclaimer" data-i18n="result-disclaimer">以上仅为本局本地操作计数，不是识别率、延迟、命中率、胜率或正式试玩数据；“命中”只统计命中次数，不除以出招次数。</p>
+    <div class="dialog-actions">
+      <button class="btn btn-primary" id="rematchBtn" type="button" autofocus data-i18n="rematch">再来一局</button>
+      <button class="btn" id="resultKeysBtn" type="button" data-i18n="result-keys">改用键盘 / 触屏重开</button>
+      <button class="btn btn-dark" id="resultQuitBtn" type="button" data-i18n="quit">退出到开始说明</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ROUND_TIME = 75;
+const ARENA_MIN = 1.4, ARENA_MAX = 12.6;
+const FIXED_STEP = 1 / 60;
+const MAX_FRAME_DELTA = .1;
+const MIC_GATE = .035;
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const EN = {
+  'skip':'Skip to training',
+  'nav-label':'Page navigation',
+  'back-case':'← Case study',
+  'back-home':'Works ↗',
+  'kicker':'LOCAL MECHANIC SLICE · SOLO TRAINING / 75 SEC',
+  'subtitle':'Voice-charge training ground · commit before you call the finisher',
+  'badge':'60 HZ COMBAT<br>NO RECOGNITION',
+  'intro-title':'Charge with your voice.<br>Finish with a heavy punch.',
+  'intro-lead':'A solo mechanic slice of VOICE BRAWL: close in, interrupt, perfect-guard, then risk three seconds of charge for damage. This is not the Unity online game, speech recognition, or a formal playtest.',
+  'privacy1-title':'The microphone only computes local volume.',
+  'privacy1-text':'No recording, storage, transmission, keyword recognition, or network requests.',
+  'privacy2-title':'Finisher words are confirmed by buttons.',
+  'privacy2-text':'Voice only builds charge. Press 1 / 2 / 3 or tap a skill; the page does not identify what you said.',
+  'privacy3-title':'The full game works without a microphone.',
+  'privacy3-text':'Hold Space in keyboard mode, or hold the on-screen charge pad, to simulate sustained voice.',
+  'move-title':'Move and interrupt',
+  'move-text':'Move · ',
+  'light-text':'Light punch: fast, low damage, interrupts enemy windup.',
+  'guard-title':'Precision guard',
+  'guard-text':'Frames 3–8 perfect-guard all damage; later normal blocking takes 20% chip damage.',
+  'skills-title':'Three finishers',
+  'skill1-text':'Heavy punch: damage and reach scale with charge',
+  'skill2-text':'Uppercut: high damage, long recovery',
+  'skill3-text':'Projectile: ranged',
+  'charge-title':'Charge rules',
+  'charge-text':'Three seconds of valid voice fills the gauge. Before full charge, about 1.2 s of silence clears it; hits, attacks and guard also clear it. Full charge instead has a 1.5 s grace period before rapid decay, and sustained voice cannot hold it forever.',
+  'boundary-title':'Prototype boundaries / simplifications (expand)',
+  'boundary-text':'Fixed 75-second round, one training AI, no jump, crouch, platforms, networking or shared microphone. Uppercut therefore has no real anti-air scenario; it is simply high-damage with long recovery. Frame data, distances and damage are adapted for this web toy, not a frame-perfect Unity port. Normal guard takes 20% chip damage. Keyboard-simulated volume does not represent real vocal performance.',
+  'start-aria':'Start game',
+  'start-title':'Enter the training ground',
+  'start-sub':'Permission is optional. If the mic is unavailable, denied or fails, fall back to keyboard / touch.',
+  'start-mic':'Enable mic & start',
+  'start-mic-sub':'Reads RMS volume only; monitoring is never enabled',
+  'or':'OR / 或',
+  'start-keys':'Keyboard / touch mode',
+  'start-keys-sub':'Hold Space or the on-screen charge pad',
+  'game-aria':'Training ground',
+  'player':'YOU / PLAYER',
+  'ready':'READY / 准备',
+  'enemy':'TRAINER / ENEMY',
+  'ai-ready':'APPROACH / 接近',
+  'player-hp-aria':'Player health',
+  'enemy-hp-aria':'Enemy health',
+  'timer-aria':'Time remaining',
+  'time-label':'SEC',
+  'round-tag':'TRAINING 01 · 1V1',
+  'floor-mark':'VOICE BRAWL · LOCAL TRAINING GROUND',
+  'arena-aria':'Combat area',
+  'player-art-aria':'Original comic player fighter',
+  'enemy-art-aria':'Original training robot',
+  'event-start':'Close in, hold Space to charge, and press K when the trainer winds up a heavy attack.',
+  'charge-panel':'VOICE CHARGE / 蓄声',
+  'voice-idle':'WAITING',
+  'volume':'MIC',
+  'volume-aria':'Input volume',
+  'charge-aria':'Charge strength',
+  'charge-half':'1.5s / 86',
+  'charge-full':'3.0s / 210',
+  'mic-enable':'Enable mic',
+  'hold-charge':'HOLD TO CHARGE / SPACE',
+  'mic-note':'Keyboard mode: hold Space or this pad to simulate voice. The microphone is used only for local volume.',
+  'controls-aria':'Combat controls',
+  'left-aria':'← A · Move left',
+  'right-aria':'D → · Move right',
+  'pause-aria':'Ⅱ · Pause / P',
+  'light':'Light / interrupt',
+  'guard':'Perfect guard',
+  'cost-charge':'consumes all charge',
+  'heavy':'Voice heavy',
+  'cost-upper':'high damage / recovery',
+  'upper':'Uppercut',
+  'upper-data':'70–160 DMG · long recovery',
+  'cost-wave':'ranged / medium startup',
+  'wave':'Wave shot',
+  'wave-data':'55–110 DMG · ranged',
+  'controls-help':'A / D move (62% speed while charging) · J light · K guard · 1 / 2 / 3 skills · Space charge · P / Esc pause. On touch, hold movement and charge buttons.',
+  'note-label':'LOCAL COUNTERS',
+  'prototype-note':'This match tracks releases, full charges, hits and interruptions only. Not recognition rate, latency, DPS or formal playtest data. Nothing is collected, uploaded, or stored as match history.',
+  'footer':'Native HTML / CSS / JS · fixed 60 Hz · no external assets or dependencies',
+  'footer-case':'VOICE BRAWL case study',
+  'footer-home':'Back to portfolio',
+  'pause-title':'Training paused',
+  'pause-text':'The timer and combat are stopped, and the microphone has been released. Resume will try to re-enable it; keyboard charging remains available.',
+  'restart':'Restart this match',
+  'quit':'Quit to instructions',
+  'result-stats-aria':'Local match action counters',
+  'stat-casts':'Finisher releases',
+  'stat-full':'Full charges reached',
+  'stat-hits':'Hits on enemy',
+  'stat-interrupt':'Charges / startups interrupted',
+  'result-disclaimer':'These are local action counts from this match only, not recognition rate, latency, accuracy, win rate or formal playtest metrics. “Hits” counts successful hits, not hits divided by casts.',
+  'rematch':'Rematch',
+  'result-keys':'Restart with keyboard / touch',
+  'resume':'Resume training'
+};
+
+const ZH = {
+  'mic-requesting':'正在请求麦克风权限……',
+  'mic-enabled':'麦克风音量分析已开启；不会录音或扬声器回放。',
+  'mic-denied':'麦克风不可用或权限被拒绝，已改用键盘 / 触屏。',
+  'mic-disabled':'麦克风已关闭，当前使用键盘 / 触屏蓄声。',
+  'mic-resume-failed':'未能重新启用麦克风，继续使用键盘 / 触屏。',
+  'event-fight':'开始！靠近陪练，蓄满后按 1 / 2 / 3 出招。',
+  'event-full':'满蓄！1.5 秒后开始衰减，赶紧选择收尾招。',
+  'event-decay':'满蓄保留结束，正在快速衰减。',
+  'event-silence':'静音约 1.2 秒：蓄力已清空。',
+  'event-light':'轻拳命中 / 打断！',
+  'event-perfect':'精防成立：免伤！',
+  'event-block':'普通格挡：仅承受 20% 削血。',
+  'event-player-hit':'你被击中，蓄力清空。',
+  'event-enemy-hit':'命中陪练！',
+  'event-enemy-heavy':'陪练重击前摇：按 K 精防，或用 J 打断！',
+  'event-enemy-wave':'陪练发波前摇：用 J 打断，或准备格挡！',
+  'event-enemy-light':'陪练轻拳：蓄力会被打断。',
+  'event-ko-player':'你被 K.O.，训练结束。',
+  'event-ko-enemy':'陪练被 K.O.，训练完成！',
+  'event-time':'时间到，按剩余生命值判定结果。',
+  'event-hidden':'页面已隐藏，已自动暂停并释放麦克风。',
+  'announce-fight-main':'开打！',
+  'announce-fight-sub':'靠近 · 蓄声 · 收尾',
+  'announce-full-main':'满蓄！',
+  'announce-full-sub':'1.5 秒后开始衰减',
+  'announce-perfect-main':'精防！',
+  'announce-perfect-sub':'PERFECT GUARD · 0 伤害',
+  'announce-interrupt-main':'打断！',
+  'announce-interrupt-sub':'LIGHT PUNCH INTERRUPT',
+  'announce-block-main':'格挡',
+  'announce-block-sub':'20% 削血',
+  'announce-ko-main':'K.O.',
+  'announce-ko-sub':'本局结束',
+  'announce-time-main':'TIME UP',
+  'announce-time-sub':'时间到',
+  'result-win':'胜利 / WIN',
+  'result-lose':'落败 / LOSS',
+  'result-draw':'平局 / DRAW',
+  'reason-ko-enemy':'陪练生命值归零。你在 75 秒训练回合内完成 K.O.。',
+  'reason-ko-player':'你的生命值归零。注意敌人的红色前摇，用 K 精防或 J 打断。',
+  'reason-time-win':'时间到：你的剩余生命值高于陪练。',
+  'reason-time-lose':'时间到：陪练的剩余生命值更高。',
+  'reason-time-draw':'时间到：双方剩余生命值相同。',
+  'result-kicker':'ROUND COMPLETE · 本地结算',
+  'state-ready':'准备 / READY',
+  'state-charge':'蓄声中 / CHARGE',
+  'state-full':'满蓄 / FULL',
+  'state-drain':'衰减 / DRAIN',
+  'state-silence':'静音保留 / HOLD',
+  'state-hit':'受击 / HIT',
+  'state-guard':'防御 / GUARD',
+  'state-light':'轻拳 / LIGHT',
+  'state-heavy':'重拳 / HEAVY',
+  'state-upper':'升龙 / UPPER',
+  'state-wave':'发波 / WAVE',
+  'state-ko':'倒地 / K.O.',
+  'enemy-approach':'接近 / APPROACH',
+  'enemy-wait':'观察 / WAIT',
+  'enemy-light':'轻拳前摇 / LIGHT',
+  'enemy-heavy':'重击前摇 / HEAVY',
+  'enemy-wave':'发波前摇 / WAVE',
+  'enemy-hit':'受击 / HIT',
+  'voice-idle':'等待发声',
+  'voice-keys':'键盘模拟',
+  'voice-live':'正在收声',
+  'voice-low':'音量较低',
+  'voice-silence':'静音计时',
+  'voice-full':'满蓄',
+  'voice-drain':'衰减中',
+  'mic-requesting':'请求权限……',
+  'mic-on':'麦克风已开',
+  'mic-enable':'启用麦克风',
+  'mic-off':'启用麦克风',
+  'mic-note-on':'仅分析本机 RMS 音量；音轨不连接扬声器，不录音、不上传。',
+  'mic-note-off':'键盘模式：按住 Space 或此按钮模拟发声。麦克风仅计算音量。',
+  'mic-error':'无法启用麦克风。请检查权限 / 设备，或直接使用键盘 / 触屏。',
+  'telegraph-heavy':'危险重击',
+  'telegraph-wave':'敌方发波',
+  'telegraph-sub':'K 精防 · J 打断',
+  'distance':'距离',
+  'stat-interrupt-label':'被打断 / 出招中断'
+};
+ZH['mic-denied'] = '麦克风不可用或权限被拒绝，已改用键盘 / 触屏。';
+
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'zh') return q;
+  try { return localStorage.getItem('pf-lang') === 'en' ? 'en' : 'zh'; } catch (_) { return 'zh'; }
+})();
+const zhDefaults = {};
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  const key = el.dataset.i18n;
+  if (!(key in zhDefaults)) zhDefaults[key] = el.innerHTML;
+});
+const zhAriaDefaults = new Map();
+document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+  zhAriaDefaults.set(el, el.getAttribute('aria-label') || '');
+});
+function tr(key, vars) {
+  let text = lang === 'en'
+    ? (EN[key] || ZH[key] || zhDefaults[key] || key)
+    : (ZH[key] || zhDefaults[key] || EN[key] || key);
+  if (vars) Object.keys(vars).forEach(k => { text = text.replaceAll('{' + k + '}', String(vars[k])); });
+  return text;
+}
+function applyLanguage() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.title = lang === 'en'
+    ? 'Voice Charge Training · VOICE BRAWL'
+    : '蓄声训练场 · 喊出来 VOICE BRAWL';
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.content = lang === 'en'
+    ? 'A solo VOICE BRAWL mechanic slice: local microphone volume charges attacks, finishers are buttons, light punches interrupt. No recording, recognition or upload.'
+    : '《喊出来 / VOICE BRAWL》单人蓄声训练场：持续发声蓄力，收尾出招，轻拳打断。本地音量分析，不录音、不识别关键词、不上传。';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    el.innerHTML = lang === 'en' ? (EN[key] || ZH[key] || zhDefaults[key] || '') : (zhDefaults[key] ?? ZH[key] ?? EN[key] ?? '');
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.dataset.i18nAria;
+    const fallback = zhAriaDefaults.get(el) || '';
+    el.setAttribute('aria-label', lang === 'en' ? (EN[key] || ZH[key] || fallback) : fallback);
+  });
+  const toggle = $('langToggle');
+  toggle.textContent = lang === 'en' ? '中文' : 'EN';
+  toggle.setAttribute('aria-label', lang === 'en' ? '中文 · Switch to Chinese' : 'EN · Switch to English');
+  $('micBtn').textContent = state.micActive ? tr('mic-on') : tr('mic-enable');
+  $('micNote').textContent = tr(state.micActive ? 'mic-note-on' : 'mic-note-off');
+  if (state.eventKey) $('eventText').textContent = tr(state.eventKey, state.eventVars);
+  if (state.announceKey) {
+    $('announceMain').textContent = tr(state.announceKey + '-main');
+    $('announceSub').textContent = tr(state.announceKey + '-sub');
+  }
+  if (state.phase === 'ended' || state.phase === 'ending') renderResultText();
+  render();
+}
+
+const input = { left:false, right:false, voice:false, padVoice:false };
+let micStream = null, micContext = null, micAnalyser = null, micData = null;
+let micRequestId = 0;
+let rafId = 0, lastTime = 0, accumulator = 0;
+let lastFocused = null;
+let entityId = 0;
+
+function makeFighter(id, x) {
+  return {
+    id, x, hp:1000, facing:id === 'player' ? 1 : -1,
+    charge:0, fullTimer:0, fullCounted:false, draining:false,
+    silence:0, action:null, ko:false
+  };
+}
+const state = {
+  phase:'idle', frame:0, timeLeft:ROUND_TIME, endTimer:0,
+  player:makeFighter('player',4.2), enemy:makeFighter('enemy',9.8),
+  projectiles:[], floats:[], counts:{ casts:0, full:0, hits:0, interrupted:0 },
+  voiced:false, micLevel:0, micActive:false, inputMode:'keys',
+  aiCooldown:240, rngState:20261205,
+  eventKey:'event-start', eventVars:null,
+  announceKey:'', announceFrame:0,
+  result:null, resultTitleKey:'result-win', resultReasonKey:'reason-ko-enemy',
+  pauseReason:''
+};
+function resetMatch() {
+  state.phase = 'playing';
+  state.frame = 0; state.timeLeft = ROUND_TIME; state.endTimer = 0;
+  state.player = makeFighter('player',4.2);
+  state.enemy = makeFighter('enemy',9.8);
+  state.projectiles = []; state.floats = [];
+  state.counts = { casts:0, full:0, hits:0, interrupted:0 };
+  state.voiced = false; state.micLevel = 0;
+  state.aiCooldown = 240; state.rngState = 20261205;
+  state.eventKey = 'event-fight'; state.eventVars = null;
+  state.announceKey = 'announce-fight'; state.announceFrame = 75;
+  state.result = null; state.pauseReason = '';
+  input.left = input.right = input.voice = input.padVoice = false;
+}
+function rand() {
+  let a = state.rngState >>> 0;
+  a += 0x6D2B79F5; state.rngState = a;
+  let t = a;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function distance() { return Math.abs(state.enemy.x - state.player.x); }
+function isBusy(f) { return !!f.action || f.ko; }
+function setEvent(key, vars) { state.eventKey = key; state.eventVars = vars || null; }
+function announce(key, frames) { state.announceKey = key; state.announceFrame = frames || 55; }
+function clearCharge(f) {
+  f.charge = 0; f.fullTimer = 0; f.fullCounted = false; f.draining = false; f.silence = 0;
+}
+function clearHeldInput() {
+  input.left = input.right = input.voice = input.padVoice = false;
+  document.querySelectorAll('.pressed').forEach(el => el.classList.remove('pressed'));
+}
+function spawnFloat(fighter, text, kind) {
+  state.floats.push({ id:++entityId, x:fighter.x, text, kind:kind || '', life:52, maxLife:52 });
+  if (state.floats.length > 18) state.floats.shift();
+}
+
+async function enableMic() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    throw new Error('getUserMedia unavailable');
+  }
+  stopMic(false);
+  const request = ++micRequestId;
+  setMicStatus(tr('mic-requesting'), true);
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false }
+  });
+  if (request !== micRequestId || document.hidden) {
+    stream.getTracks().forEach(track => track.stop());
+    return false;
+  }
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) {
+    stream.getTracks().forEach(track => track.stop());
+    throw new Error('AudioContext unavailable');
+  }
+  let context = null, analyser = null;
+  try {
+    context = new AudioCtx();
+    await context.resume();
+    if (request !== micRequestId) {
+      stream.getTracks().forEach(track => track.stop());
+      context.close().catch(() => {});
+      return false;
+    }
+    const source = context.createMediaStreamSource(stream);
+    analyser = context.createAnalyser();
+    analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = .45;
+    source.connect(analyser);
+    micStream = stream; micContext = context; micAnalyser = analyser;
+  } catch (error) {
+    stream.getTracks().forEach(track => track.stop());
+    if (context && context.state !== 'closed') context.close().catch(() => {});
+    throw error;
+  }
+  micData = new Uint8Array(analyser.fftSize);
+  state.micActive = true; state.inputMode = 'mic';
+  $('micBtn').setAttribute('aria-pressed', 'true');
+  $('micBtn').textContent = tr('mic-on');
+  $('micNote').textContent = tr('mic-note-on');
+  return true;
+}
+function stopMic(updateUI = true) {
+  micRequestId++;
+  if (micStream) micStream.getTracks().forEach(track => track.stop());
+  if (micContext && micContext.state !== 'closed') micContext.close().catch(() => {});
+  micStream = null; micContext = null; micAnalyser = null; micData = null;
+  state.micActive = false; state.micLevel = 0;
+  $('micBtn').setAttribute('aria-pressed', 'false');
+  $('micBtn').textContent = tr('mic-enable');
+  $('micNote').textContent = tr('mic-note-off');
+}
+function readMicLevel() {
+  if (!micAnalyser || !micData) return 0;
+  micAnalyser.getByteTimeDomainData(micData);
+  let sum = 0;
+  for (let i = 0; i < micData.length; i++) {
+    const v = (micData[i] - 128) / 128;
+    sum += v * v;
+  }
+  return Math.sqrt(sum / micData.length);
+}
+function setMicStatus(text, visible) {
+  const el = $('startMicStatus');
+  el.textContent = text || '';
+  el.hidden = !visible;
+}
+
+Object.assign(EN, {
+  'mic-denied':'Mic unavailable or permission denied; keyboard / touch fallback is active.',
+  'mic-disabled':'Microphone off; keyboard / touch charging is active.',
+  'mic-resume-failed':'Could not restart the microphone; keyboard / touch charging is still available.',
+  'event-fight':'Fight! Close in, charge, then press 1 / 2 / 3 to finish.',
+  'event-full':'FULL CHARGE! Decay begins after 1.5 seconds; choose a finisher.',
+  'event-decay':'Full-charge grace ended; charge is rapidly draining.',
+  'event-silence':'Silence for about 1.2 s: charge cleared.',
+  'event-light':'Light hit / interrupt!',
+  'event-perfect':'Perfect guard: no damage!',
+  'event-block':'Normal block: only 20% chip damage.',
+  'event-player-hit':'You were hit; charge cleared.',
+  'event-enemy-hit':'Trainer hit!',
+  'event-enemy-heavy':'Heavy windup: press K to perfect-guard or J to interrupt!',
+  'event-enemy-wave':'Wave windup: interrupt with J, or get ready to block!',
+  'event-enemy-light':'Trainer light punch: getting hit breaks charge.',
+  'event-ko-player':'K.O. — training ended.',
+  'event-ko-enemy':'Trainer K.O. — training complete!',
+  'event-time':'Time up; result decided by remaining HP.',
+  'event-hidden':'Page hidden: paused and microphone released.',
+  'announce-fight-main':'FIGHT!',
+  'announce-fight-sub':'CLOSE · CHARGE · FINISH',
+  'announce-full-main':'FULL CHARGE!',
+  'announce-full-sub':'DECAY AFTER 1.5 S',
+  'announce-perfect-main':'PERFECT!',
+  'announce-perfect-sub':'FRAME 3–8 · ZERO DAMAGE',
+  'announce-interrupt-main':'BREAK!',
+  'announce-interrupt-sub':'LIGHT PUNCH INTERRUPT',
+  'announce-block-main':'BLOCK',
+  'announce-block-sub':'20% CHIP DAMAGE',
+  'announce-ko-main':'K.O.',
+  'announce-ko-sub':'ROUND COMPLETE',
+  'announce-time-main':'TIME UP',
+  'announce-time-sub':'JUDGE BY HP',
+  'result-win':'VICTORY / WIN',
+  'result-lose':'DEFEAT / LOSS',
+  'result-draw':'DRAW',
+  'reason-ko-enemy':'The trainer reached zero HP. You scored a K.O. within the 75-second round.',
+  'reason-ko-player':'Your HP reached zero. Watch the red windup: perfect-guard with K or interrupt with J.',
+  'reason-time-win':'Time up: you have more HP than the trainer.',
+  'reason-time-lose':'Time up: the trainer has more HP.',
+  'reason-time-draw':'Time up: both fighters have the same remaining HP.',
+  'result-kicker':'ROUND COMPLETE · LOCAL COUNTERS',
+  'state-ready':'READY',
+  'state-charge':'CHARGING',
+  'state-full':'FULL',
+  'state-drain':'DECAY',
+  'state-silence':'SILENCE GRACE',
+  'state-hit':'HITSTUN',
+  'state-guard':'GUARD',
+  'state-light':'LIGHT PUNCH',
+  'state-heavy':'HEAVY PUNCH',
+  'state-upper':'UPPERCUT',
+  'state-wave':'WAVE SHOT',
+  'state-ko':'K.O.',
+  'enemy-approach':'APPROACH',
+  'enemy-wait':'OBSERVE',
+  'enemy-light':'LIGHT WINDUP',
+  'enemy-heavy':'HEAVY WINDUP',
+  'enemy-wave':'WAVE WINDUP',
+  'enemy-hit':'HITSTUN',
+  'voice-idle':'WAITING',
+  'voice-keys':'KEYBOARD SIM',
+  'voice-live':'MIC ACTIVE',
+  'voice-low':'LEVEL TOO LOW',
+  'voice-silence':'SILENCE TIMER',
+  'voice-full':'FULL',
+  'voice-drain':'DECAYING',
+  'mic-requesting':'Requesting microphone permission…',
+  'mic-on':'MIC ON',
+  'mic-off':'ENABLE MIC',
+  'mic-note-on':'Local RMS analysis only. The track is never monitored, recorded or uploaded.',
+  'mic-note-off':'Keyboard mode: hold Space or this pad to simulate voice. The mic is used only for local volume.',
+  'mic-error':'Could not enable the microphone. Check permission / device, or use keyboard / touch.',
+  'telegraph-heavy':'HEAVY ATTACK',
+  'telegraph-wave':'WAVE SHOT',
+  'telegraph-sub':'K PERFECT GUARD · J INTERRUPT',
+  'distance':'DIST'
+});
+
+function attackData(f, type) {
+  const power = f.id === 'player' && type !== 'light' ? f.charge / 100 : 0;
+  if (f.id === 'enemy') {
+    if (type === 'light') return { startup:14, activeFrame:14, total:34, range:1.9, damage:38 };
+    if (type === 'heavy') return { startup:46, activeFrame:46, total:78, range:2.25, damage:135 };
+    return { startup:42, activeFrame:42, total:72, range:9, damage:90 };
+  }
+  if (type === 'light') return { startup:4, activeFrame:5, total:17, range:1.7, damage:30 };
+  if (type === 'heavy') {
+    return {
+      startup:Math.round(10 - 4 * power), activeFrame:Math.round(10 - 4 * power),
+      total:Math.round(28 - 4 * power), range:1.7 + .5 * power,
+      damage:power <= .5 ? 45 + 82 * power : 86 + 248 * (power - .5)
+    };
+  }
+  if (type === 'upper') return { startup:13, activeFrame:13, total:52, range:1.95, damage:70 + 90 * power };
+  return { startup:16, activeFrame:16, total:38, range:9, damage:55 + 55 * power };
+}
+function startAttack(f, type) {
+  if (f.ko || f.action) return false;
+  const data = attackData(f, type);
+  const power = f.charge / 100;
+  if (f.id === 'player') {
+    clearCharge(f);
+    if (type === 'heavy' || type === 'upper' || type === 'wave') state.counts.casts++;
+  }
+  f.action = {
+    type, frame:0, activeFrame:data.activeFrame, total:data.total,
+    range:data.range, damage:data.damage, power, hitDone:false
+  };
+  if (f.id === 'enemy' && (type === 'heavy' || type === 'wave')) {
+    setEvent(type === 'heavy' ? 'event-enemy-heavy' : 'event-enemy-wave');
+  }
+  return true;
+}
+function startGuard(f) {
+  if (f.ko || f.action) return false;
+  clearCharge(f);
+  f.action = { type:'guard', frame:0, activeFrame:999, total:32, hitDone:false };
+  return true;
+}
+function playerAct(type) {
+  if (state.phase !== 'playing') return;
+  const p = state.player;
+  if (p.action || p.ko) return;
+  if (type === 'guard') startGuard(p);
+  else startAttack(p, type);
+}
+function separateFighters() {
+  const p = state.player, e = state.enemy;
+  p.x = clamp(p.x, ARENA_MIN, ARENA_MAX);
+  e.x = clamp(e.x, ARENA_MIN, ARENA_MAX);
+  if (e.x - p.x < .9) {
+    const mid = (p.x + e.x) / 2;
+    p.x = Math.max(ARENA_MIN, mid - .45);
+    e.x = Math.min(ARENA_MAX, Math.max(e.x, p.x + .9));
+  }
+}
+function updateMovement() {
+  const p = state.player, e = state.enemy;
+  const pLocked = !!p.action || p.ko;
+  if (!pLocked) {
+    let axis = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    const speed = p.charge > 0 ? .031 : .052;
+    p.x += axis * speed;
+  }
+  const eLocked = !!e.action || e.ko;
+  if (!eLocked) {
+    const d = p.x - e.x;
+    let direction = 0;
+    if (Math.abs(d) > 1.85) direction = d > 0 ? 1 : -1;
+    else if (distance() < 1.25 && state.aiCooldown < 20) direction = -Math.sign(d || 1);
+    if (direction) e.x += direction * .034;
+  }
+  p.x = Math.min(p.x, e.x - .9);
+  e.x = Math.max(e.x, p.x + .9);
+  p.facing = e.x >= p.x ? 1 : -1;
+  e.facing = p.x >= e.x ? 1 : -1;
+  separateFighters();
+}
+function updateCharge() {
+  const p = state.player;
+  if (p.ko) return;
+  const voiced = input.voice || input.padVoice || (state.micActive && state.micLevel > MIC_GATE);
+  const canCharge = !p.action;
+  if (!canCharge) return;
+  if (p.charge >= 100) {
+    p.charge = 100;
+    if (voiced) p.silence = 0;
+    if (!p.draining) {
+      p.fullTimer--;
+      if (p.fullTimer <= 0) {
+        p.draining = true;
+        setEvent('event-decay');
+      }
+    } else {
+      p.charge = Math.max(0, p.charge - 55 / 60);
+      if (p.charge <= 0) clearCharge(p);
+    }
+    return;
+  }
+  if (p.draining) {
+    p.charge = Math.max(0, p.charge - 55 / 60);
+    if (p.charge <= 0) clearCharge(p);
+    return;
+  }
+  if (voiced) {
+    const before = p.charge;
+    p.silence = 0;
+    p.charge = Math.min(100, p.charge + 100 / 180);
+    if (p.charge >= 100 && before < 100) {
+      p.fullTimer = 90;
+      p.fullCounted = true;
+      state.counts.full++;
+      announce('announce-full', 70);
+      setEvent('event-full');
+    }
+  } else if (p.charge > 0) {
+    p.silence++;
+    if (p.silence >= 72) {
+      clearCharge(p);
+      setEvent('event-silence');
+    }
+  }
+}
+function finishRound(reason) {
+  if (state.phase !== 'playing') return;
+  state.phase = 'ending';
+  state.endTimer = 85;
+  clearHeldInput();
+  stopMic(false);
+  if (reason === 'ko-enemy' || reason === 'ko-player') {
+    state.result = reason === 'ko-enemy' ? 'win' : 'lose';
+    state.resultTitleKey = reason === 'ko-enemy' ? 'result-win' : 'result-lose';
+    state.resultReasonKey = reason === 'ko-enemy' ? 'reason-ko-enemy' : 'reason-ko-player';
+    setEvent(reason === 'ko-enemy' ? 'event-ko-enemy' : 'event-ko-player');
+    announce('announce-ko', 85);
+  }
+}
+function finishByTime() {
+  if (state.phase !== 'playing') return;
+  state.timeLeft = 0;
+  const p = state.player.hp, e = state.enemy.hp;
+  state.result = p === e ? 'draw' : (p > e ? 'win' : 'lose');
+  state.resultTitleKey = p === e ? 'result-draw' : (p > e ? 'result-win' : 'result-lose');
+  state.resultReasonKey = p === e ? 'reason-time-draw' : (p > e ? 'reason-time-win' : 'reason-time-lose');
+  setEvent('event-time');
+  announce('announce-time', 65);
+  state.phase = 'ending';
+  state.endTimer = 70;
+  clearHeldInput();
+  stopMic(false);
+}
+function damageFighter(target, rawDamage, attacker, options) {
+  if (target.ko || state.phase !== 'playing') return 'none';
+  options = options || {};
+  let damage = Math.max(1, Math.round(rawDamage));
+  if (target.id === 'player' && target.action && target.action.type === 'guard') {
+    const guardFrame = target.action.frame;
+    if (guardFrame >= 3 && guardFrame <= 8) {
+      if (attacker && attacker.id === 'enemy' && attacker.action && attacker.action.type !== 'hit') {
+        attacker.action = { type:'hit', frame:0, activeFrame:999, total:22, hitDone:true };
+      }
+      target.perfectTimer = 18;
+      announce('announce-perfect', 55);
+      setEvent('event-perfect');
+      spawnFloat(target, 'PERFECT', 'block');
+      return 'perfect';
+    }
+    damage = Math.max(1, Math.round(damage * .2));
+    target.hp = Math.max(0, target.hp - damage);
+    spawnFloat(target, '-' + damage, 'block');
+    announce('announce-block', 38);
+    setEvent('event-block');
+    if (target.hp <= 0) {
+      target.ko = true; target.action = null; clearCharge(target);
+      finishRound('ko-player');
+    }
+    return 'block';
+  }
+  if (target.id === 'player') {
+    const wasCharging = target.charge >= 5;
+    const wasInStartup = target.action && ['light','heavy','upper','wave'].includes(target.action.type)
+      && target.action.frame < target.action.activeFrame;
+    if (wasCharging || wasInStartup) state.counts.interrupted++;
+    clearCharge(target);
+    target.action = { type:'hit', frame:0, activeFrame:999, total:22, hitDone:true };
+    setEvent('event-player-hit');
+  } else {
+    target.action = { type:'hit', frame:0, activeFrame:999, total:16, hitDone:true };
+    if (options.interrupted) {
+      announce('announce-interrupt', 50);
+      setEvent('event-light');
+      spawnFloat(target, 'BREAK!', 'interrupt');
+    }
+  }
+  target.hp = Math.max(0, target.hp - damage);
+  spawnFloat(target, '-' + damage, 'hit');
+  if (target.hp <= 0) {
+    target.ko = true;
+    target.action = null;
+    clearCharge(target);
+    finishRound(target.id === 'enemy' ? 'ko-enemy' : 'ko-player');
+  }
+  return 'hit';
+}
+function resolveMelee(attacker) {
+  const target = attacker.id === 'player' ? state.enemy : state.player;
+  const action = attacker.action;
+  if (!action || action.hitDone) return;
+  action.hitDone = true;
+  if (distance() > action.range || target.ko) return;
+  const interrupted = attacker.id === 'player' && action.type === 'light'
+    && target.action && ['light','heavy','wave'].includes(target.action.type);
+  const result = damageFighter(target, action.damage, attacker, { interrupted });
+  if (attacker.id === 'player' && result !== 'none' && result !== 'miss') state.counts.hits++;
+  if (attacker.id === 'player' && result === 'hit' && !interrupted) setEvent('event-enemy-hit');
+}
+function spawnProjectile(f, action) {
+  const isPlayer = f.id === 'player';
+  state.projectiles.push({
+    id:++entityId, owner:f.id, x:f.x + f.facing * .85,
+    dir:f.facing, speed:.17, damage:Math.round(action.damage), life:105, dead:false
+  });
+}
+function updateAction(f) {
+  const a = f.action;
+  if (!a) return;
+  if (a.type === 'guard') {
+    a.frame++;
+    if (a.frame > a.total) f.action = null;
+    return;
+  }
+  if (['light','heavy','upper','wave'].includes(a.type) && a.frame === a.activeFrame && !a.hitDone) {
+    if (a.type === 'wave') {
+      a.hitDone = true;
+      spawnProjectile(f, a);
+    } else {
+      resolveMelee(f);
+    }
+  }
+  a.frame++;
+  if (a.frame > a.total) f.action = null;
+}
+function updateProjectiles() {
+  for (const p of state.projectiles) {
+    if (p.dead) continue;
+    p.x += p.dir * p.speed;
+    p.life--;
+    const target = p.owner === 'player' ? state.enemy : state.player;
+    if (!target.ko && Math.abs(p.x - target.x) < .72) {
+      p.dead = true;
+      const attacker = p.owner === 'player' ? state.player : state.enemy;
+      const result = damageFighter(target, p.damage, attacker, {});
+      if (p.owner === 'player' && result !== 'none') state.counts.hits++;
+    }
+    if (p.x < ARENA_MIN - 1 || p.x > ARENA_MAX + 1 || p.life <= 0) p.dead = true;
+  }
+  state.projectiles = state.projectiles.filter(p => !p.dead);
+}
+function updateAI() {
+  const e = state.enemy;
+  if (e.ko) return;
+  if (state.aiCooldown > 0) state.aiCooldown--;
+  if (e.action) return;
+  const d = distance();
+  if (state.aiCooldown <= 0 && d > 4.4 && rand() < .035) {
+    startAttack(e, 'wave');
+    state.aiCooldown = 115;
+    return;
+  }
+  if (state.aiCooldown <= 0 && d <= 2.12) {
+    const r = rand();
+    const playerCharging = state.player.charge > 20;
+    if (playerCharging && r < .58) startAttack(e, 'light');
+    else if (r < .43) startAttack(e, 'heavy');
+    else startAttack(e, 'light');
+    state.aiCooldown = 110 + Math.floor(rand() * 45);
+  }
+}
+
+function updateFighterVisualTimers() {
+  [state.player, state.enemy].forEach(f => {
+    if (f.perfectTimer > 0) f.perfectTimer--;
+  });
+  for (const f of state.floats) f.life--;
+  state.floats = state.floats.filter(f => f.life > 0);
+  if (state.announceFrame > 0) state.announceFrame--;
+}
+function fixedStep() {
+  state.frame++;
+  if (state.phase === 'playing') {
+    state.timeLeft = Math.max(0, state.timeLeft - FIXED_STEP);
+    state.micLevel = state.micActive ? readMicLevel() : 0;
+    updateMovement();
+    updateCharge();
+    updateAI();
+    updateAction(state.player);
+    updateAction(state.enemy);
+    updateProjectiles();
+    updateFighterVisualTimers();
+    if (state.phase === 'playing' && state.timeLeft <= 0) finishByTime();
+  } else if (state.phase === 'ending') {
+    state.endTimer--;
+    updateFighterVisualTimers();
+    if (state.endTimer <= 0) showResult();
+  }
+}
+function framePercent(x) { return 6 + clamp((x - ARENA_MIN) / (ARENA_MAX - ARENA_MIN), 0, 1) * 88; }
+function fighterStateKey(f, isPlayer) {
+  if (f.ko) return 'state-ko';
+  const a = f.action;
+  if (a) {
+    if (a.type === 'guard') return 'state-guard';
+    if (a.type === 'hit') return isPlayer ? 'state-hit' : 'enemy-hit';
+    if (a.type === 'light') return isPlayer ? 'state-light' : 'enemy-light';
+    if (a.type === 'heavy') return isPlayer ? 'state-heavy' : 'enemy-heavy';
+    if (a.type === 'upper') return 'state-upper';
+    if (a.type === 'wave') return isPlayer ? 'state-wave' : 'enemy-wave';
+  }
+  if (!isPlayer) {
+    if (distance() > 2.3) return 'enemy-approach';
+    return state.aiCooldown < 35 ? 'enemy-light' : 'enemy-wait';
+  }
+  if (f.charge >= 100) return f.draining ? 'state-drain' : 'state-full';
+  if (f.charge > 0 && f.silence > 0) return 'state-silence';
+  if (f.charge > 0) return 'state-charge';
+  return 'state-ready';
+}
+function fighterClasses(f) {
+  const a = f.action;
+  return {
+    'is-charging': f.id === 'player' && f.charge > 0 && !a,
+    'is-full': f.id === 'player' && f.charge >= 100,
+    'is-hit': a && a.type === 'hit',
+    'is-blocking': a && a.type === 'guard',
+    'is-perfect': f.perfectTimer > 0,
+    'is-winding': a && a.activeFrame > 6 && a.frame < a.activeFrame && ['heavy','upper','wave'].includes(a.type),
+    'is-attacking': a && ['light','heavy','upper','wave'].includes(a.type) && a.frame >= a.activeFrame,
+    'is-ko': f.ko
+  };
+}
+function renderFighter(f, el) {
+  el.style.left = framePercent(f.x).toFixed(2) + '%';
+  el.style.transform = 'translateX(-50%) scaleX(' + f.facing + ')';
+  Object.entries(fighterClasses(f)).forEach(([name, on]) => el.classList.toggle(name, !!on));
+}
+function render() {
+  const p = state.player, e = state.enemy;
+  renderFighter(p, $('player'));
+  renderFighter(e, $('enemy'));
+  $('pHpFill').style.transform = 'scaleX(' + clamp(p.hp / 1000, 0, 1) + ')';
+  $('eHpFill').style.transform = 'scaleX(' + clamp(e.hp / 1000, 0, 1) + ')';
+  $('pHpText').textContent = Math.ceil(p.hp) + ' / 1000';
+  $('eHpText').textContent = Math.ceil(e.hp) + ' / 1000';
+  $('pHpBar').setAttribute('aria-valuenow', String(Math.ceil(p.hp)));
+  $('eHpBar').setAttribute('aria-valuenow', String(Math.ceil(e.hp)));
+  $('pState').textContent = tr(fighterStateKey(p, true));
+  $('eState').textContent = tr(fighterStateKey(e, false));
+  if (state.eventKey) $('eventText').textContent = tr(state.eventKey, state.eventVars);
+  const seconds = Math.max(0, Math.ceil(state.timeLeft));
+  $('timer').textContent = String(seconds).padStart(2, '0');
+  $('distance').textContent = tr('distance') + ' ' + distance().toFixed(1) + ' m';
+  const charge = Math.round(p.charge);
+  $('chargeFill').style.transform = 'scaleX(' + (p.charge / 100) + ')';
+  $('chargeValue').textContent = charge + '%';
+  $('chargeBar').setAttribute('aria-valuenow', String(charge));
+  const volume = Math.round(clamp(state.micLevel * 5, 0, 1) * 100);
+  $('volumeFill').style.transform = 'scaleX(' + (volume / 100) + ')';
+  $('volumeValue').textContent = volume + '%';
+  $('volumeMeter').setAttribute('aria-valuenow', String(volume));
+  let voiceKey = 'voice-idle';
+  if (p.charge >= 100) voiceKey = p.draining ? 'voice-drain' : 'voice-full';
+  else if (p.charge > 0 && p.silence > 0) voiceKey = 'voice-silence';
+  else if (p.charge > 0) voiceKey = state.micActive ? 'voice-live' : 'voice-keys';
+  else if (input.voice || input.padVoice) voiceKey = state.micActive ? 'voice-live' : 'voice-keys';
+  else if (state.micActive && state.micLevel <= MIC_GATE) voiceKey = 'voice-low';
+  $('voiceState').textContent = tr(voiceKey);
+  const heavy = attackData(p, 'heavy');
+  $('heavyData').textContent = Math.round(heavy.damage) + ' DMG · ' + heavy.range.toFixed(1) + 'm';
+  const ea = e.action;
+  const showTelegraph = ea && (ea.type === 'heavy' || ea.type === 'wave') && ea.frame <= ea.activeFrame && !e.ko;
+  $('telegraph').hidden = !showTelegraph;
+  if (showTelegraph) {
+    $('telegraph').style.left = framePercent(e.x) + '%';
+    $('telegraphText').textContent = tr(ea.type === 'heavy' ? 'telegraph-heavy' : 'telegraph-wave');
+    $('telegraphSub').textContent = tr('telegraph-sub');
+    $('telegraphFill').style.width = clamp(ea.frame / ea.activeFrame * 100, 0, 100) + '%';
+  }
+  $('announcer').classList.toggle('show', state.announceFrame > 0);
+  if (state.announceKey) {
+    $('announceMain').textContent = tr(state.announceKey + '-main');
+    $('announceSub').textContent = tr(state.announceKey + '-sub');
+  }
+  $('projectileLayer').innerHTML = state.projectiles.map(proj => {
+    const cls = proj.owner === 'enemy' ? 'projectile enemy' : 'projectile';
+    return '<span class="' + cls + '" style="left:' + framePercent(proj.x).toFixed(2) + '%;top:61%"></span>';
+  }).join('');
+  $('floatLayer').innerHTML = state.floats.map(f => {
+    const progress = 1 - f.life / f.maxLife;
+    const top = 40 - progress * 15;
+    return '<span class="float-label ' + f.kind + '" style="left:' + framePercent(f.x).toFixed(2) + '%;top:' + top.toFixed(1) + '%">' + f.text + '</span>';
+  }).join('');
+}
+function frame(now) {
+  rafId = 0;
+  if (state.phase !== 'playing' && state.phase !== 'ending') return;
+  if (!lastTime) lastTime = now;
+  const delta = Math.min(MAX_FRAME_DELTA, Math.max(0, (now - lastTime) / 1000));
+  lastTime = now;
+  accumulator += delta;
+  let steps = 0;
+  while (accumulator >= FIXED_STEP && steps < 8) {
+    fixedStep();
+    accumulator -= FIXED_STEP;
+    steps++;
+    if (state.phase === 'ended') { accumulator = 0; break; }
+  }
+  render();
+  if (state.phase === 'playing' || state.phase === 'ending') rafId = requestAnimationFrame(frame);
+}
+function startLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  lastTime = 0; accumulator = 0;
+  rafId = requestAnimationFrame(frame);
+}
+function renderResultText() {
+  $('resultTitle').textContent = tr(state.resultTitleKey);
+  $('resultReason').textContent = tr(state.resultReasonKey);
+  $('resultKicker').textContent = tr('result-kicker');
+  $('statCasts').textContent = String(state.counts.casts);
+  $('statFull').textContent = String(state.counts.full);
+  $('statHits').textContent = String(state.counts.hits);
+  $('statInterrupt').textContent = String(state.counts.interrupted);
+}
+function showResult() {
+  state.phase = 'ended';
+  clearHeldInput();
+  stopMic(false);
+  renderResultText();
+  render();
+  if (!$('resultDialog').open) $('resultDialog').showModal();
+  $('rematchBtn').focus();
+}
+
+function beginMatch(useMic) {
+  const wantedMic = !!useMic;
+  stopMic(false);
+  resetMatch();
+  state.inputMode = wantedMic ? 'mic' : 'keys';
+  $('introPanel').hidden = true;
+  $('gamePanel').hidden = false;
+  $('resultDialog').close();
+  $('pauseDialog').close();
+  setMicStatus('', false);
+  render();
+  startLoop();
+  $('arena').focus({ preventScroll:true });
+  $('gamePanel').scrollIntoView({ behavior:REDUCED_MOTION ? 'auto' : 'smooth', block:'start' });
+  if (wantedMic) {
+    enableMic().then(ok => {
+      if (ok) {
+        setEvent('event-fight');
+      }
+    }).catch(() => {
+      stopMic(false);
+      state.inputMode = 'keys';
+      setEvent('mic-denied');
+      $('micNote').textContent = tr('mic-denied');
+    });
+  }
+}
+function pauseGame(reason) {
+  if (state.phase !== 'playing') return;
+  state.phase = 'paused';
+  state.pauseReason = reason || 'manual';
+  clearHeldInput();
+  stopMic(false);
+  if (!$('pauseDialog').open) $('pauseDialog').showModal();
+  $('resumeBtn').focus();
+}
+async function resumeGame() {
+  if (state.phase !== 'paused') return;
+  const shouldUseMic = state.inputMode === 'mic';
+  state.phase = 'playing';
+  $('pauseDialog').close();
+  lastTime = 0; accumulator = 0;
+  startLoop();
+  $('arena').focus({ preventScroll:true });
+  if (shouldUseMic) {
+    try {
+      await enableMic();
+    } catch (_) {
+      if (state.phase !== 'playing') return;
+      stopMic(false);
+      state.inputMode = 'keys';
+      setEvent('mic-resume-failed');
+    }
+  }
+}
+function quitToIntro() {
+  state.phase = 'idle';
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = 0;
+  clearHeldInput();
+  stopMic(false);
+  if ($('pauseDialog').open) $('pauseDialog').close();
+  if ($('resultDialog').open) $('resultDialog').close();
+  $('gamePanel').hidden = true;
+  $('introPanel').hidden = false;
+  setMicStatus('', false);
+  window.scrollTo({ top:0, behavior:REDUCED_MOTION ? 'auto' : 'smooth' });
+  $('startKeys').focus({ preventScroll:true });
+}
+function toggleLanguage() {
+  lang = lang === 'en' ? 'zh' : 'en';
+  try { localStorage.setItem('pf-lang', lang); } catch (_) {}
+  try {
+    const url = new URL(location.href);
+    if (lang === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  } catch (_) {}
+  applyLanguage();
+}
+
+$('langToggle').addEventListener('click', toggleLanguage);
+$('startKeys').addEventListener('click', () => beginMatch(false));
+$('startMic').addEventListener('click', () => beginMatch(true));
+$('pauseBtn').addEventListener('click', () => pauseGame('manual'));
+$('resumeBtn').addEventListener('click', resumeGame);
+$('restartPauseBtn').addEventListener('click', () => {
+  const useMic = state.inputMode === 'mic';
+  beginMatch(useMic);
+});
+$('quitBtn').addEventListener('click', quitToIntro);
+$('quitBtn').addEventListener('click', () => { lastFocused = null; });
+$('rematchBtn').addEventListener('click', () => beginMatch(state.inputMode === 'mic'));
+$('resultKeysBtn').addEventListener('click', () => beginMatch(false));
+$('resultQuitBtn').addEventListener('click', quitToIntro);
+$('pauseDialog').addEventListener('cancel', event => {
+  event.preventDefault();
+  resumeGame();
+});
+$('resultDialog').addEventListener('cancel', event => event.preventDefault());
+$('micBtn').addEventListener('click', async () => {
+  if (state.phase !== 'playing') return;
+  if (state.micActive) {
+    stopMic(false);
+    state.inputMode = 'keys';
+    setEvent('mic-disabled');
+    return;
+  }
+  try {
+    const ok = await enableMic();
+    if (ok) setEvent('event-fight');
+  } catch (_) {
+    stopMic(false);
+    state.inputMode = 'keys';
+    setEvent('mic-denied');
+  }
+});
+
+document.querySelectorAll('[data-action]').forEach(btn => {
+  btn.addEventListener('click', () => playerAct(btn.dataset.action));
+});
+function bindHold(btn, onDown, onUp) {
+  let pointer = null;
+  const release = event => {
+    if (pointer !== null && event && event.pointerId !== pointer) return;
+    pointer = null;
+    btn.classList.remove('pressed');
+    onUp();
+  };
+  btn.addEventListener('pointerdown', event => {
+    if (state.phase !== 'playing') return;
+    event.preventDefault();
+    pointer = event.pointerId;
+    btn.setPointerCapture?.(event.pointerId);
+    btn.classList.add('pressed');
+    onDown();
+  });
+  btn.addEventListener('pointerup', release);
+  btn.addEventListener('pointercancel', release);
+  btn.addEventListener('lostpointercapture', release);
+  btn.addEventListener('contextmenu', event => event.preventDefault());
+}
+document.querySelectorAll('[data-hold]').forEach(btn => {
+  const direction = btn.dataset.hold;
+  bindHold(btn,
+    () => { input[direction] = true; },
+    () => { input[direction] = false; }
+  );
+});
+bindHold($('chargePad'),
+  () => { input.padVoice = true; },
+  () => { input.padVoice = false; }
+);
+
+const KEY_ACTIONS = { KeyJ:'light', KeyK:'guard', Digit1:'heavy', Digit2:'upper', Digit3:'wave', Numpad1:'heavy', Numpad2:'upper', Numpad3:'wave' };
+function isTypingTarget(target) {
+  return target && ['INPUT','TEXTAREA','SELECT'].includes(target.tagName);
+}
+document.addEventListener('keydown', event => {
+  if (isTypingTarget(event.target)) return;
+  if (event.code === 'Escape' || event.code === 'KeyP') {
+    if (state.phase === 'playing') { event.preventDefault(); pauseGame('manual'); }
+    return;
+  }
+  if (state.phase !== 'playing') return;
+  if (event.code === 'Space') {
+    event.preventDefault();
+    input.voice = true;
+    $('chargePad').classList.add('pressed');
+    return;
+  }
+  if (event.code === 'KeyA' || event.code === 'ArrowLeft') {
+    event.preventDefault(); input.left = true; return;
+  }
+  if (event.code === 'KeyD' || event.code === 'ArrowRight') {
+    event.preventDefault(); input.right = true; return;
+  }
+  const action = KEY_ACTIONS[event.code];
+  if (action && !event.repeat) {
+    event.preventDefault();
+    const btn = document.querySelector('[data-action="' + action + '"]');
+    if (btn) {
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 130);
+    }
+    playerAct(action);
+  }
+});
+document.addEventListener('keyup', event => {
+  if (event.code === 'Space') {
+    input.voice = false;
+    $('chargePad').classList.remove('pressed');
+  }
+  if (event.code === 'KeyA' || event.code === 'ArrowLeft') input.left = false;
+  if (event.code === 'KeyD' || event.code === 'ArrowRight') input.right = false;
+});
+window.addEventListener('blur', clearHeldInput);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.phase === 'playing') pauseGame('hidden');
+});
+window.addEventListener('pagehide', () => {
+  stopMic(false);
+});
+document.addEventListener('pointerdown', event => {
+  if (state.phase === 'playing' && !event.target.closest('#gamePanel')) clearHeldInput();
+}, true);
+
+window.__VB_SNAPSHOT__ = () => {
+  const fighter = f => Object.freeze({
+    x:Number(f.x.toFixed(3)), hp:Math.ceil(f.hp), charge:Number(f.charge.toFixed(2)),
+    fullTimer:f.fullTimer, draining:f.draining, silence:f.silence,
+    action:f.action ? Object.freeze({ type:f.action.type, frame:f.action.frame, activeFrame:f.action.activeFrame, total:f.action.total }) : null,
+    ko:f.ko
+  });
+  return Object.freeze({
+    phase:state.phase, frame:state.frame, timeLeft:Number(state.timeLeft.toFixed(2)),
+    player:fighter(state.player), enemy:fighter(state.enemy),
+    counts:Object.freeze({ ...state.counts }),
+    projectileCount:state.projectiles.length,
+    micActive:state.micActive, micLevel:Number(state.micLevel.toFixed(4)),
+    inputMode:state.inputMode, result:state.result,
+    pauseReason:state.pauseReason, lang
+  });
+};
+
+applyLanguage();
+render();
+</script>
+</body>
+</html>

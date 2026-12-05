@@ -80,6 +80,13 @@ header.site{
   padding:5px 12px;cursor:pointer;transition:all .2s var(--ease);
 }
 .lang-toggle:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+.nav-toggle{display:none;width:40px;height:38px;padding:9px 8px;background:transparent;border:1px solid var(--border-strong);border-radius:4px;cursor:pointer;}
+.nav-toggle span{display:block;height:2px;background:var(--muted);position:relative;transition:background .2s;}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:100%;height:2px;background:var(--muted);transition:transform .2s,top .2s;}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
 
 /* ---- 头部 ---- */
 .hero{padding:76px 0 44px;}
@@ -155,7 +162,7 @@ section{padding:44px 0 8px;scroll-margin-top:80px;}
 }
 .method:hover{border-color:var(--border-strong);transform:translateY(-2px);}
 .method .num{
-  font-family:var(--font-display);font-size:26px;font-weight:800;color:rgba(240,178,75,.18);line-height:1;
+  font-family:var(--font-display);font-size:26px;font-weight:800;color:rgba(240,178,75,.62);line-height:1;
 }
 .method h3{font-family:var(--font-display);font-size:16px;font-weight:700;margin:10px 0 8px;letter-spacing:.01em;}
 .method p{color:var(--muted);font-size:14px;}
@@ -228,7 +235,14 @@ footer a{color:var(--faint);border-bottom:1px solid transparent;}
 footer a:hover{color:var(--accent);border-color:var(--accent);}
 
 @media (max-width:720px){
-  .navbar .links{display:none;}
+  .navbar{position:relative;padding:12px 18px;}
+  .brand{font-size:10.5px;letter-spacing:.1em;}
+  .nav-right{gap:10px;}
+  .nav-toggle{display:block;}
+  .navbar .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 14px;background:rgba(11,9,7,.98);border-bottom:1px solid var(--border);}
+  .navbar .links.open{display:flex;}
+  .navbar .links a{padding:12px 6px;border-bottom:1px solid var(--border);}
+  .navbar .links a:last-child{border-bottom:none;}
   .hero{padding:52px 0 30px;}
   .split{grid-template-columns:1fr;}
   .ai-body{padding:20px 18px 24px;}
@@ -246,13 +260,14 @@ footer a:hover{color:var(--accent);border-color:var(--accent);}
   <div class="navbar">
     <a class="brand" href="index.html">PORTFOLIO<b>.</b>TERMINAL<span class="cursor"></span></a>
     <div class="nav-right">
-      <nav class="links" aria-label="主导航">
+      <nav class="links" id="aboutNav" aria-label="主导航">
         <a href="index.html#works" data-i18n="nav-works">作品</a>
         <a href="开发过程与设计思路.html" id="docLink" data-i18n="nav-doc">附册</a>
         <a href="resume.pdf" id="resumeLink" data-i18n="nav-resume">简历</a>
         <a href="about.html" class="here" data-i18n="nav-about">关于</a>
       </nav>
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="EN · Switch to English">EN</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="aboutNav"><span></span></button>
     </div>
   </div>
 </header>
@@ -281,7 +296,7 @@ footer a:hover{color:var(--accent);border-color:var(--accent);}
     <div class="sec-head">
       <span class="sec-no">01 / NOW</span>
       <h2 class="sec-title" data-i18n="now-title">现在<em>在做</em></h2>
-      <p class="sec-desc" data-i18n="now-desc">三件占比重最大的东西，都能点进去看细节。</p>
+      <p class="sec-desc" data-i18n="now-desc">四件占比重最大的东西，都能点进去看细节。</p>
     </div>
 
     <div class="item">
@@ -298,6 +313,18 @@ footer a:hover{color:var(--accent);border-color:var(--accent);}
 
     <div class="item">
       <div class="tag-row">
+        <span class="chip hot" data-i18n="vb-tag1">四人团队</span>
+        <span class="chip" data-i18n="vb-tag2">语音博弈</span>
+        <span class="chip">Unity 6 · EOS</span>
+        <span class="chip" data-i18n="vb-tag3">首轮试玩</span>
+      </div>
+      <h3 data-i18n="vb-h">《喊出来！》· 把“敢不敢喊、何时改口”变成对战决策</h3>
+      <p data-i18n="vb-p">持续发声蓄力，末尾关键词选招，轻拳可以打断，精防可以反制。团队 r12 双机 EOS 全流程已跑通；首轮只有 2 名开发成员，所以公开记录只写观察到的事实：识别稳定是首要风险，延迟、识别率与满蓄占比没有采集就不填估算值。我负责的网络排查、r13 本机回归和试玩证据整理，都留在案例页里。</p>
+      <a class="more" href="voice-brawl.html" data-i18n="vb-more">看案例、试玩记录与机制切片 →</a>
+    </div>
+
+    <div class="item">
+      <div class="tag-row">
         <span class="chip">Glimmer Field</span>
         <span class="chip" data-i18n="a2-tag1">可直接试玩</span>
         <span class="chip" data-i18n="a2-tag2">策略仿真</span>
@@ -309,12 +336,12 @@ footer a:hover{color:var(--accent);border-color:var(--accent);}
 
     <div class="item">
       <div class="tag-row">
-        <span class="chip" data-i18n="a3-tag1">20 件作品</span>
-        <span class="chip" data-i18n="a3-tag2">18 篇附册</span>
+        <span class="chip" data-i18n="a3-tag1">21 件作品</span>
+        <span class="chip" data-i18n="a3-tag2">19 篇附册</span>
         <span class="chip" data-i18n="a3-tag3">8 件可在线打开</span>
       </div>
       <h3 data-i18n="a3-h">除学位作品之外的广度</h3>
-      <p data-i18n="a3-p">游戏设计、互动媒体、视觉研究、系统工程四个方向，编号 NO.00–NO.19。每一件都写了开发过程、设计思路和复盘，包括那些做砸了、被我砍掉的部分——复盘比成品更能说明一个人是怎么想的。</p>
+      <p data-i18n="a3-p">游戏设计、互动媒体、视觉研究、系统工程四个方向，编号 NO.00–NO.20。NO.02–NO.20 附开发过程与设计思路；NO.20《喊出来！》另有完整案例、首轮试玩记录和可玩网页切片。旧作复盘中那些做砸了、被砍掉的部分也保留——复盘比成品更能说明一个人是怎么想的。</p>
       <a class="more" href="index.html#works" data-i18n="a3-more">回主页看全部 →</a>
     </div>
   </section>
@@ -416,7 +443,7 @@ footer a:hover{color:var(--accent);border-color:var(--accent);}
     <button class="mail" id="mailBtn" type="button" data-i18n="c-mail">点击显示邮箱</button>
     <div class="links">
       <a href="index.html" data-i18n="c-works">作品集主页</a>
-      <a href="开发过程与设计思路.html" id="docLink2" data-i18n="c-doc">附册 · 18 篇</a>
+      <a href="开发过程与设计思路.html" id="docLink2" data-i18n="c-doc">附册 · 19 篇</a>
       <a href="resume.pdf" id="resumeLink2" data-i18n="c-resume">简历 PDF</a>
       <a href="https://github.com/duyv0826" target="_blank" rel="noopener">GitHub</a>
       <a href="https://duyv0826.itch.io" target="_blank" rel="noopener">Itch.io</a>
@@ -445,7 +472,11 @@ const I18N_EN = {
   'lede2':'Most of what I make starts with a question that can be answered: does the guidance I place in a game actually reach the player — and if not, is the design wrong, or did I simply never test it? So each project tends to carry two things: <b>a version you can play</b>, and <b>a verification path that produces numbers</b>. The first proves it holds up; the second explains why.',
   'meta1':'Graduate student','meta2':'M.U.S.T. · Macau','meta3':'Zhuhai ↔ Macau','meta4':'B.Sc. Computer Science',
   'now-title':'What I’m <em>Working On</em>',
-  'now-desc':'Three things that take up most of my time — all of them clickable.',
+  'now-desc':'Four main focuses — all of them clickable.',
+  'vb-tag1':'Four-person team','vb-tag2':'Voice mind game','vb-tag3':'First playtest',
+  'vb-h':'VOICE BRAWL — turning “will you shout, and when will you change the call?” into a fighting-game decision',
+  'vb-p':'Continuous speech charges a move, a final keyword selects it, light punches interrupt and perfect guards counter. The team completed the r12 two-PC EOS flow; only two developers joined the first session, so the public record sticks to observed facts: recognition stability is the top risk, and no latency, recognition-rate or full-charge-usage estimates are filled in where data was not collected. My network diagnostics, r13 local regression and playtest evidence work are documented in the case study.',
+  'vb-more':'Case study, playtest records and mechanic slice →',
   'a1-tag1':'Degree project','a1-tag2':'Atmospheric exploration','a1-tag3':'Weak-purpose',
   'a1-h':'Aoli — treating “purpose” as the independent variable',
   'a1-p':'One variable only: purpose and control. I removed the quest list, the arrows and the progress bar one at a time, and watched how much sense of direction survived the loss of explicit goals. On the engineering side, 79 custom scripts and 204 automated tests all pass — not for show, but because “did the guidance land” is not something you can argue in prose.',
@@ -454,9 +485,9 @@ const I18N_EN = {
   'a2-h':'Glimmer Field — the other extreme on the same axis',
   'a2-p':'Same author, same independent variable as Aoli — two endpoints, not a casual control group. Five strategy-bot tiers × 220 runs × 120 seconds answer whether the design holds: <span class="k">current-reading routes yield 3.91 glimmers/100s, 2.7× the brute-force push</span> — and the winning strategy is exactly the reading I hoped for.',
   'a2-more':'Play it now →',
-  'a3-tag1':'20 projects','a3-tag2':'18 written notes','a3-tag3':'8 open online',
+  'a3-tag1':'21 projects','a3-tag2':'19 written notes','a3-tag3':'8 open online',
   'a3-h':'Breadth beyond the degree project',
-  'a3-p':'Four directions — game design, interactive media, visual research, systems engineering — numbered NO.00–NO.19. Each one has its build process, design reasoning and retrospective written up, including the parts that failed and got cut: a retrospective says more about how someone thinks than a finished piece does.',
+  'a3-p':'Four directions — game design, interactive media, visual research, systems engineering — numbered NO.00–NO.20. NO.02–NO.20 have build-process and design notes; NO.20 VOICE BRAWL also has a separate full case study, first-playtest record and playable web slice. Earlier retrospectives keep the parts that failed and got cut: a retrospective says more about how someone thinks than a finished piece does.',
   'a3-more':'See all works →',
   'how-title':'How I <em>Work</em>',
   'how-desc':'Three rules, all grown out of mistakes rather than methodology slogans.',
@@ -484,7 +515,7 @@ const I18N_EN = {
   't3-p':'Data structures and algorithms, operating systems, computer networks, databases; built games and prototypes outside class to get the “technology × creativity” path working early.',
   'c-title':'Internships, collaboration — or <em>just talking about design</em>',
   'c-lead':'Email is fastest. Or read the works first, and the résumé if you prefer.',
-  'c-mail':'Click to reveal email','c-works':'Portfolio home','c-doc':'Appendix · 18 notes','c-resume':'Résumé PDF',
+  'c-mail':'Click to reveal email','c-works':'Portfolio home','c-doc':'Appendix · 19 notes','c-resume':'Résumé PDF',
   'footer':'© 2026 Bingsen Hong · M.U.S.T. · ','footer-back':'Back to portfolio'
 };
 
@@ -511,7 +542,7 @@ function applyLang(){
 
   const lt = document.getElementById('langToggle');
   lt.textContent = LANG === 'en' ? '中文' : 'EN';
-  lt.setAttribute('aria-label', LANG === 'en' ? '切换到中文' : 'Switch to English');
+  lt.setAttribute('aria-label', LANG === 'en' ? '中文 · Switch to Chinese' : 'EN · Switch to English');
 
   document.getElementById('docLink').setAttribute('href', LANG === 'en' ? 'design-notes-en.html' : '开发过程与设计思路.html');
   document.getElementById('docLink2').setAttribute('href', LANG === 'en' ? 'design-notes-en.html' : '开发过程与设计思路.html');
@@ -547,6 +578,22 @@ mailBtn.addEventListener('click', () => {
 });
 
 document.getElementById('langToggle').addEventListener('click', () => setLang(LANG === 'en' ? 'zh' : 'en'));
+const aboutNavToggle = document.getElementById('navToggle');
+const aboutNav = document.getElementById('aboutNav');
+function setAboutNav(open, returnFocus = false) {
+  aboutNav.classList.toggle('open', open);
+  aboutNavToggle.setAttribute('aria-expanded', String(open));
+  aboutNavToggle.setAttribute('aria-label', open
+    ? (LANG === 'en' ? 'Close menu' : '关闭菜单')
+    : (LANG === 'en' ? 'Open menu' : '打开菜单'));
+  if (returnFocus) aboutNavToggle.focus();
+}
+aboutNavToggle.addEventListener('click', () => setAboutNav(!aboutNav.classList.contains('open')));
+aboutNav.addEventListener('click', e => { if (e.target.closest('a')) setAboutNav(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && aboutNav.classList.contains('open')) setAboutNav(false, true);
+});
+matchMedia('(min-width:721px)').addEventListener('change', e => { if (e.matches) setAboutNav(false); });
 applyLang();
 </script>
 </body>

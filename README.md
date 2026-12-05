@@ -20,8 +20,9 @@
 | 入口 | 链接 |
 | --- | --- |
 | 作品集（21 个作品，多个可在线试玩） | https://duyv0826.github.io/game-portfolio/ |
+| NO.20《喊出来！》案例与网页机制切片 | https://duyv0826.github.io/game-portfolio/voice-brawl.html |
 | 学位作品页《澳里·光景》+《微光原野》试玩 | https://duyv0826.github.io/game-portfolio/thesis/ |
-| 附册《开发过程与设计思路》（18 篇） | https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html |
+| 附册《开发过程与设计思路》（19 篇） | https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html |
 | 简历（PDF，2026-09-20 生成） | https://duyv0826.github.io/game-portfolio/resume.pdf |
 | GitHub | https://github.com/duyv0826 |
 | Itch.io | https://duyv0826.itch.io |
@@ -103,7 +104,7 @@ game-portfolio/
 页面已填入真实信息（来自电脑中的简历与作品集资料）：
 
 - 姓名 / 简介 / 教育经历：洪昺森，澳门科技大学计算机科学本科（2022–2026）→ 互动媒体艺术游戏设计方向硕士在读（2026.09 起）
-- 作品共 **20 个**：NO.00《微光原野》（可试玩原型）与 NO.01《澳里·光景》（学位作品）置顶，其后为 Chrono Loop、AI 横版肉鸽游戏、Blender 3D 创作、Android 贪吃蛇、YOLOv8 识别、RTSP 服务器、Chrono Loop Web 试玩原型、XV6 MLFQ 调度器、物语系列设定深挖全景图、全球游戏销量数据看板、脉冲星场交互式声景生成器、星尘捕手交互式收集游戏、岔路 Branch Road（LLM 分支叙事）、抉择的房间（分支叙事）、生生不息（互动媒体艺术）、Co-Desk 联机共创自习桌（HCI 全栈联机自习）、对话归档台 AI 对话总结 MVP（本地模型摘要工具）、Mometa（UE5 卡牌游戏 · 手牌散落交互设计）
+- 作品共 **21 个**：NO.20《喊出来！》（语音博弈团队项目，含案例、首轮试玩证据与网页机制切片）置顶；NO.00《微光原野》（可试玩原型）与 NO.01《澳里·光景》（学位作品）随后；其余为 Chrono Loop、AI 横版肉鸽、Blender 3D、Android 贪吃蛇、YOLOv8、RTSP、XV6 MLFQ、物语全景图、游戏销量看板、声景生成器、星尘捕手、Branch Road、抉择的房间、生生不息、Co-Desk、对话归档台与 Mometa。以 `WORKS` 实际数据为准。
 - 实习：澳门数字动力科技有限公司 研发部实习生（2025.06–2025.08）
 - 联系方式：LinkedIn、GitHub、Itch.io、简历 PDF；邮箱不在本页明文展示，请在作品页「保持联系」区点击获取
 

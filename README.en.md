@@ -10,7 +10,7 @@ Personal portfolio of an M.A. candidate in Interactive Media Arts (game design f
 
 ## About
 
-I develop through an AI-assisted workflow, leading design, validation, and integration. My work asks how guidance reaches players under weak-purpose design: in my Degree Project *Aoli*, a Unity atmospheric exploration game, a headless simulation of 420 runs (7 conditions × 60 seeds) showed that directional-only information raised collection rates from 10% to 100% and cut median completion time from 95.3s to 9.7s; the project is backed by 204 passing automated tests. The accompanying HTML5 prototype *Glimmer Field* was validated with 5 strategy bots across 220 simulated runs. My portfolio includes 20 projects across game design, interactive media, data visualization, and systems engineering.
+I develop through an AI-assisted workflow, leading design, validation, and integration. My work asks how guidance reaches players under weak-purpose design: in my Degree Project *Aoli*, a Unity atmospheric exploration game, a headless simulation of 420 runs (7 conditions × 60 seeds) showed that directional-only information raised collection rates from 10% to 100% and cut median completion time from 95.3s to 9.7s; the project is backed by 204 passing automated tests. The accompanying HTML5 prototype *Glimmer Field* was validated with 5 strategy bots across 220 simulated runs. My portfolio includes 21 projects across game design, interactive media, data visualization, and systems engineering.
 
 Education: B.Sc. in Computer Science, Macau University of Science and Technology (2022–2026) → M.A. in Interactive Media Arts, game design focus (since Sept 2026).
 
@@ -27,16 +27,17 @@ Education: B.Sc. in Computer Science, Macau University of Science and Technology
 
 | Entry | Link |
 | --- | --- |
-| Portfolio (20 works, several playable online) | https://duyv0826.github.io/game-portfolio/ |
+| Portfolio (21 works, several playable online) | https://duyv0826.github.io/game-portfolio/ |
+| NO.20 VOICE BRAWL case study and web mechanic slice | https://duyv0826.github.io/game-portfolio/voice-brawl.html |
 | Degree project page (*Aoli* + *Glimmer Field* playable) | https://duyv0826.github.io/game-portfolio/thesis/ |
-| Dev-process & design-notes appendix (18 essays, in Chinese) | https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html |
+| Dev-process & design-notes appendix (19 essays; w19 English summary) | https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html |
 | Résumé (PDF) | https://duyv0826.github.io/game-portfolio/resume.pdf |
 | GitHub | https://github.com/duyv0826 |
 | Itch.io | https://duyv0826.itch.io |
 
 Email is not listed in plain text here; use the contact section on the portfolio site.
 
-## Works (NO.00–NO.19)
+## Works (NO.00–NO.20)
 
 ### NO.00 Glimmer Field — Weak-Purpose Prototype
 *Degree Project Companion · Playable*
@@ -228,6 +229,15 @@ Tags: HTML5 · Ollama · Local LLM · JSON Protocol · localStorage
 Hand-UI iteration for the UE5 card game Mometa. Eight cards in a 1180px row exposed only 147px each, hiding names and values, while position-as-index spatial memory supports blind play after round three. Validated a grid-plus-jitter scatter layout in an HTML hi-fi prototype, then implemented it in UMG: click flips, double-click plays, drag flicks. Six automated acceptance steps fed coordinates into the real drag code path, passing 6/6 and catching two real bugs (rapid-click card loss, refresh interrupting a drag). Always-on scatter was quantitatively rejected; the final design is hold-Tab inspect, release to restore the row, with out-of-bounds flicks returning cards to the deck instead of tearing them. Tab input routing and real-hand flick feel await hands-on verification.
 
 Tags: UE5 · UMG · Interaction Design · Hi-Fi Prototyping · Automated Acceptance
+
+### NO.20 VOICE BRAWL — Voice-Driven Fighting
+*Game Design · Four-Person Team · Case study + web mechanic slice*
+
+> Hands move, voice commits: continuous speech charges a move, a final keyword selects it, and the opponent can interrupt the exposed wind-up with a light punch or gamble on a perfect guard.
+
+A four-person game-design project; the author’s listed contribution is limited to network diagnostics, local build regression, playtest documentation and the public case / web slice. The team Unity 6 build combines local Vosk recognition, FishNet + EOS P2P networking, deterministic combat and an independent voice-chat channel. The r12 two-PC EOS session completed the full room / preview / battle / rematch flow on 2026-12-04; r13 passed local host-room regression only. The first internal session had two developers and produced issue observations rather than formal recognition-rate, latency or charge-distribution metrics. The public case study keeps those boundaries explicit and links the original playtest workbook. Its independent browser training slice uses microphone volume or keyboard / touch; it has no speech recognition, networking or voice chat.
+
+Tags: Unity 6 · FishNet · Vosk · EOS P2P · Voice Interaction · Fighting Design · Playtest Evidence
 
 ## Running locally
 

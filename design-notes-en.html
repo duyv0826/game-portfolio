@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Development &amp; Design Notes — Bingsen Hong Portfolio Appendix (EN)</title>
-<meta name="description" content="Eighteen project write-ups from Bingsen Hong's portfolio: what was built, which decisions were made and why, and what the result taught. English edition of the Chinese appendix.">
+<meta name="description" content="Nineteen project write-ups from Bingsen Hong's portfolio: what was built, which decisions were made and why, and what the result taught. English edition of the Chinese appendix; w19 is a summary linking to the full bilingual case study.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Development &amp; Design Notes — Bingsen Hong">
-<meta property="og:description" content="18 projects, each with build process, design reasoning and retrospective.">
+<meta property="og:description" content="19 projects, each with build process, design reasoning and retrospective.">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/design-notes-en.html">
 <meta property="og:image" content="https://duyv0826.github.io/game-portfolio/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -46,6 +46,8 @@ body{
 ::selection{background:rgba(240,178,75,.28);}
 a{color:var(--accent);text-decoration:none;transition:color .2s var(--ease);}
 a:hover{color:var(--accent-2);}
+.hero p a,.work p a,footer p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px;}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;}
 
 header.site{
@@ -138,9 +140,9 @@ footer a{color:var(--accent);}
   <div class="wrap">
     <p class="kicker">PORTFOLIO APPENDIX · DEV PROCESS &amp; DESIGN REASONING</p>
     <h1>Development &amp; Design Notes<span class="dot">.</span></h1>
-    <p class="sub">Eighteen projects, each split into four parts: what it is, how it was built, the decisions behind it, and what the result actually showed. Written by me, after the build — including the parts that failed.</p>
-    <p class="meta">18 PROJECTS · GAME DESIGN 7 / INTERACTIVE MEDIA 6 / VISUAL RESEARCH 2 / SYSTEMS 3 · <span>2026.11</span></p>
-    <p class="note">Numbering: notes 01–18 map to portfolio entries NO.02–NO.19. The two degree works — NO.00 <em>Glimmer Field</em> and NO.01 <em>Aoli</em> — have their own pages under <a href="thesis/index.html">/thesis</a> and are not included here.</p>
+    <p class="sub">Nineteen projects, each split into four parts: what it is, how it was built, the decisions behind it, and what the result actually showed. Written by me, after the build — including the parts that failed.</p>
+    <p class="meta">19 PROJECTS · GAME DESIGN 8 / INTERACTIVE MEDIA 6 / VISUAL RESEARCH 2 / SYSTEMS 3 · <span>2026.12</span></p>
+    <p class="note">Numbering: notes 01–19 map to portfolio entries NO.02–NO.20. The two degree works — NO.00 <em>Glimmer Field</em> and NO.01 <em>Aoli</em> — have their own pages under <a href="thesis/index.html">/thesis</a> and are not included here.</p>
   </div>
 </section>
 
@@ -166,6 +168,7 @@ footer a{color:var(--accent);}
     <a href="#w16"><span class="no">16</span>Co-Desk — networked study desk</a>
     <a href="#w17"><span class="no">17</span>Conversation Archive — AI summary MVP</a>
     <a href="#w18"><span class="no">18</span>Mometa (UE5) — hand cards &amp; difficulty</a>
+    <a href="#w19"><span class="no">19</span>VOICE BRAWL — voice-driven fighting</a>
   </div>
 </nav>
 
@@ -532,6 +535,27 @@ footer a{color:var(--accent);}
     <p>One limit worth stating plainly: every sample here is a bot, zero human runs. These curves are the ceiling under ideal execution, not human win rates.</p>
   </div>
   <a class="zh-link" href="开发过程与设计思路.html#w18">中文原文 / Chinese original →</a>
+</article>
+
+<!-- ===== 19 ===== -->
+<article class="work" id="w19">
+  <div class="head"><span class="no">19 · NO.20</span><h2>VOICE BRAWL — voice-driven fighting</h2></div>
+  <div class="badges"><span class="badge type">Game design</span><span class="badge status">Team project + web slice</span><span class="badge">Voice interaction</span><span class="badge">Playtest evidence</span><span class="badge">Web Audio</span></div>
+  <div class="sec overview"><h3>Overview</h3>
+    <p>A four-person game-design project built around a deliberately exposed action: continuous speech charges a move, a final keyword selects it, and the opponent can interrupt the wind-up with a light punch or gamble on a perfect guard. My verifiable contribution was EOS connection diagnostics and network repair notes, local r13 host-room regression, first-playtest event organisation and issue grading, and the public case study / browser training slice. The complete Unity game and team systems are not presented as my solo implementation.</p>
+    <p>This English note is a short index to the fuller bilingual <a href="voice-brawl.html">VOICE BRAWL case study</a>, which includes the original playtest workbook, issue status, image-source labels and the <a href="voice-brawl-play.html">playable web training ground</a>.</p>
+  </div>
+  <div class="sec"><h3>Build</h3>
+    <p>The team Unity 6 design combines local Vosk recognition, FishNet + EOS P2P networking, deterministic combat and a separate voice-chat channel. On 2026-12-04, the r12 two-PC EOS session completed room creation, joining, move reveal, battle and rematch. r13 verified only local node selection, EOS login and host-room listening; it did not produce another two-PC match dataset.</p>
+    <p>The independent browser slice is deliberately narrower: a 75-second single-player training round with movement, three finishers, light interrupt, precision / normal guard, one training AI, KO / time-up results and rematch. The microphone computes RMS volume locally only; there is no speech recognition, recording, upload, networking or shared microphone. Keyboard and touch controls provide the same core loop without permission.</p>
+  </div>
+  <div class="sec"><h3>Design reasoning</h3>
+    <p>The interesting mechanic is not “shout to attack”, but “your charge is readable risk”. Longer investment increases payoff while exposing the player to interruption; the opponent gets a counterplay window rather than waiting for a recognition result. The public case therefore separates design claims from evidence: frame data and charge economy are design descriptions, while the first session produced issue observations, not a recognition rate, input-latency distribution or formal player-performance result.</p>
+  </div>
+  <div class="sec"><h3>Retrospective</h3>
+    <p>The first internal session had two participants, both development members. A-side multi-word recognition repeatedly failed, but the number of attempts per word was not recorded, so recognition accuracy cannot be calculated. Targets of at least 90% recognition, no more than 200 ms word-tail latency and 20–40% full-charge share remain acceptance goals for a formal 8–12-player playtest, not achieved results. The Unity source project was unavailable locally, so the public work focused on verifiable evidence, privacy-safe presentation and an independent mechanic slice rather than claiming a fix to the original networking or recognition code.</p>
+  </div>
+  <a class="zh-link" href="开发过程与设计思路.html#w19">中文原文 / Chinese original →</a>
 </article>
 
 </div>

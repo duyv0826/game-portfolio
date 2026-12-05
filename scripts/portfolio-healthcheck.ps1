@@ -34,6 +34,9 @@ if (Test-Path -LiteralPath $RepoPath) {
     $covers = @(Get-ChildItem -LiteralPath (Join-Path $RepoPath 'assets') -Filter 'work-*.jpg' -File |
         Sort-Object Name | ForEach-Object { "assets/$($_.Name)" })
     $rel += $covers
+    $rel += @(Get-ChildItem -LiteralPath (Join-Path $RepoPath 'assets') -Filter 'voice-brawl-*.jpg' -File |
+        Sort-Object Name | ForEach-Object { "assets/$($_.Name)" })
+    $rel += 'assets/docs/voice-brawl-playtest-20261204.xlsx'
     $rel = @($rel | Where-Object { Test-Path -LiteralPath (Join-Path $RepoPath ($_ -replace '/', '\')) })
 } else {
     Write-Host "本地仓库不在（$RepoPath），退化为固定清单" -ForegroundColor Yellow
