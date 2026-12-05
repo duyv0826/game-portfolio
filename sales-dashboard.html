@@ -446,6 +446,24 @@
 
     .table-wrap {
       overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .table-wrap:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .table-scroll-hint {
+      display: none;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .top-games-section.is-scrollable .table-scroll-hint {
+      display: block;
     }
 
     table {
@@ -828,10 +846,11 @@
     <!-- Top 游戏榜单 -->
     <section class="top-games-section">
       <div class="section-header">
-        <div class="section-title">Top 游戏销量榜</div>
+        <div class="section-title" id="topGamesTitle">Top 游戏销量榜</div>
         <div class="section-subtitle">按全球总销量排序 · TOP 30</div>
       </div>
-      <div class="table-wrap">
+      <p class="table-scroll-hint" id="topGamesScrollHint">左右滑动表格查看更多列；键盘聚焦后，也可用 ← / → 方向键滚动。</p>
+      <div class="table-wrap" id="topGamesScroll" tabindex="-1" role="region" aria-labelledby="topGamesTitle" aria-describedby="topGamesScrollHint">
         <table id="topGamesTable">
           <thead>
             <tr>
@@ -1628,6 +1647,43 @@
       }).join('');
 
       document.getElementById('gamesBody').innerHTML = rows;
+      updateTopGamesScrollability();
+    }
+
+    const topGamesScroll = document.getElementById('topGamesScroll');
+    const topGamesSection = topGamesScroll.closest('.top-games-section');
+
+    function updateTopGamesScrollability() {
+      const scrollable = topGamesScroll.scrollWidth > topGamesScroll.clientWidth + 1;
+      topGamesSection.classList.toggle('is-scrollable', scrollable);
+      topGamesScroll.tabIndex = scrollable ? 0 : -1;
+      if (scrollable) {
+        topGamesScroll.setAttribute('aria-describedby', 'topGamesScrollHint');
+      } else {
+        topGamesScroll.removeAttribute('aria-describedby');
+      }
+    }
+
+    topGamesScroll.addEventListener('keydown', event => {
+      if (!topGamesSection.classList.contains('is-scrollable')) return;
+      const maxScrollLeft = topGamesScroll.scrollWidth - topGamesScroll.clientWidth;
+      const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!direction) return;
+      if ((direction > 0 && topGamesScroll.scrollLeft >= maxScrollLeft - 1) ||
+          (direction < 0 && topGamesScroll.scrollLeft <= 0)) return;
+
+      event.preventDefault();
+      const distance = Math.round(Math.max(80, Math.min(320, topGamesScroll.clientWidth * 0.75)));
+      let target = Math.round(topGamesScroll.scrollLeft + direction * distance);
+      if (direction > 0 && maxScrollLeft - target <= 1) target = maxScrollLeft;
+      if (direction < 0 && target <= 1) target = 0;
+      target = Math.max(0, Math.min(maxScrollLeft, target));
+      topGamesScroll.scrollTo({ left: target, behavior: 'auto' });
+    });
+
+    window.addEventListener('resize', updateTopGamesScrollability);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateTopGamesScrollability).observe(document.getElementById('topGamesTable'));
     }
 
     // ===== 统一更新 =====
