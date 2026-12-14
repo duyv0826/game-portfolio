@@ -1,0 +1,14 @@
+{
+ "sourceId": "moonshot-kimi-pricing",
+ "url": "https://platform.moonshot.cn/docs/pricing/chat",
+ "capturedAt": "2026-12-14T13:37:42.253Z",
+ "status": "ok",
+ "facts": [
+  "K3 系列模型均支持 1,048,576 tokens 上下文窗口",
+  "注:Kimi API 对重复的请求前缀 自动启用 上下文缓存计费,缓存有效期(time-to-live,TTL)默认为 5min",
+  "批量推理(Batch API) : kimi-k3.1-pro 与 kimi-k3 支持批量推理,适合大规模、低实时性要求的任务,各项费用为标准价格的 60%",
+  "K2 系列模型均支持 262,144 tokens 上下文窗口",
+  "此处 1 MTok = 1,000,000 tokens,表格中的价格代表每消耗 1 MTok 的价格",
+  "大致来说,对于一段通常的中文文本,1 个 Token 大约相当于 1.5-2 个汉字"
+ ]
+}

@@ -1,0 +1,55 @@
+name: price-tracker
+
+# 每天抓一次官方定价页。定时任务按 UTC 走，01:20Z = 北京时间 09:20。
+# 抓不到会写一条失败事件进时间线，job 本身不一定红——失败必须被看见，但不能天天红到没人当回事。
+
+on:
+  schedule:
+    - cron: '20 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+
+      - name: 装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 抓取并比对
+        run: node tracker/track.mjs
+
+      - name: 有差异就提交快照
+        run: |
+          git config user.name "price-tracker[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracker/data tracker/state
+          if git diff --cached --quiet; then
+            echo "本次没有变化，不产生提交。"
+            exit 0
+          fi
+          git commit -m "chore(tracker): 定价页快照 $(date -u +%Y-%m-%d) $(date -u +%H:%M)Z"
+          git push
+
+      - name: 汇总到运行日志
+        if: always()
+        run: |
+          node -e "
+            const c = require('./tracker/data/changelog.json');
+            const t = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' });
+            const today = c.events.filter(e => e.date === t);
+            console.log('来源 ' + c.sources.length + ' 个；今日事件 ' + today.length + ' 条');
+            for (const s of c.sources) console.log((s.status === 'ok' ? 'ok  ' : 'FAIL') + ' ' + s.id + ' facts=' + s.factCount);
+          "

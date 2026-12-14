@@ -1,0 +1,155 @@
+{
+ "updatedAt": "2026-12-14T13:37:42.253Z",
+ "date": "2026-12-14",
+ "generatedBy": "tracker/track.mjs · GitHub Actions",
+ "policy": "presentational-only：只记录差异，不改写原文，不判断优先级",
+ "sources": [
+  {
+   "id": "deepseek-api",
+   "name": "DeepSeek 开放平台 · 模型与价格",
+   "vendor": "DeepSeek",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "note": "按量计费的输入/输出单价与上下文长度",
+   "status": "ok",
+   "error": null,
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "triedAt": "2026-12-14T13:37:42.253Z",
+   "factCount": 12,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "id": "siliconflow-pricing",
+   "name": "硅基流动 · 模型价格",
+   "vendor": "硅基流动",
+   "url": "https://siliconflow.cn/pricing",
+   "note": "聚合平台的各模型输入/输出单价（元/百万 tokens）",
+   "status": "ok",
+   "error": null,
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "triedAt": "2026-12-14T13:37:42.253Z",
+   "factCount": 36,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "id": "anthropic-pricing",
+   "name": "Claude 计划与 API 定价",
+   "vendor": "Anthropic",
+   "url": "https://www.anthropic.com/pricing",
+   "note": "Free / Pro / Max 订阅价与各模型每百万 token 单价",
+   "status": "ok",
+   "error": null,
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "triedAt": "2026-12-14T13:37:42.253Z",
+   "factCount": 19,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "id": "moonshot-kimi-pricing",
+   "name": "Kimi 开放平台 · 模型价格",
+   "vendor": "月之暗面",
+   "url": "https://platform.moonshot.cn/docs/pricing/chat",
+   "note": "Kimi 系模型单价、上下文与限速",
+   "status": "ok",
+   "error": null,
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "triedAt": "2026-12-14T13:37:42.253Z",
+   "factCount": 6,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "id": "github-copilot-plans",
+   "name": "GitHub Copilot 计划与权益",
+   "vendor": "GitHub",
+   "url": "https://docs.github.com/en/copilot/get-started/plans",
+   "note": "Free / Pro / Pro+ / Business / Enterprise 各档价格与包含额度",
+   "status": "ok",
+   "error": null,
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "triedAt": "2026-12-14T13:37:42.253Z",
+   "factCount": 19,
+   "added": 0,
+   "removed": 0
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-12-14",
+   "kind": "baseline",
+   "sourceId": "deepseek-api",
+   "sourceName": "DeepSeek 开放平台 · 模型与价格",
+   "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "counts": {
+    "added": 0,
+    "removed": 0
+   },
+   "factCount": 12,
+   "added": [],
+   "removed": []
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "baseline",
+   "sourceId": "siliconflow-pricing",
+   "sourceName": "硅基流动 · 模型价格",
+   "sourceUrl": "https://siliconflow.cn/pricing",
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "counts": {
+    "added": 0,
+    "removed": 0
+   },
+   "factCount": 36,
+   "added": [],
+   "removed": []
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "baseline",
+   "sourceId": "anthropic-pricing",
+   "sourceName": "Claude 计划与 API 定价",
+   "sourceUrl": "https://www.anthropic.com/pricing",
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "counts": {
+    "added": 0,
+    "removed": 0
+   },
+   "factCount": 19,
+   "added": [],
+   "removed": []
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "baseline",
+   "sourceId": "moonshot-kimi-pricing",
+   "sourceName": "Kimi 开放平台 · 模型价格",
+   "sourceUrl": "https://platform.moonshot.cn/docs/pricing/chat",
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "counts": {
+    "added": 0,
+    "removed": 0
+   },
+   "factCount": 6,
+   "added": [],
+   "removed": []
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "baseline",
+   "sourceId": "github-copilot-plans",
+   "sourceName": "GitHub Copilot 计划与权益",
+   "sourceUrl": "https://docs.github.com/en/copilot/get-started/plans",
+   "capturedAt": "2026-12-14T13:37:42.253Z",
+   "counts": {
+    "added": 0,
+    "removed": 0
+   },
+   "factCount": 19,
+   "added": [],
+   "removed": []
+  }
+ ]
+}

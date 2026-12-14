@@ -1,0 +1,27 @@
+{
+ "sourceId": "anthropic-pricing",
+ "url": "https://www.anthropic.com/pricing",
+ "capturedAt": "2026-12-14T13:37:42.253Z",
+ "status": "ok",
+ "facts": [
+  "Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly.",
+  "More usage than Free , every 5 hours and every week",
+  "No Usage credits 50% of weekly limits* 50% of weekly limits*",
+  "No $100/month $200/month",
+  "Per seat / month if billed annually. $25 if billed monthly.",
+  "Per seat / month if billed annually. $125 if billed monthly.",
+  "Up to $500 per month in pooled API credits †",
+  "US$20/seat/month + tax, billed annually, 20 seat minimum. Usage cost scales with model and task.",
+  "50% of weekly limits* on premium seats",
+  "Up to $500/month",
+  "Save 50% with batch processing. Learn more",
+  "Prompts ≤ 100K tokens",
+  "Prompts > 100K tokens",
+  "For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. Learn more .",
+  "$0.08 per session-hour for active runtime",
+  "$10 / 1K searches",
+  "Run Python code in a sandboxed environment for advanced data analysis. 50 free hours of usage daily per organization.",
+  "$0.05 per hour per container",
+  "You can cancel anytime, and your plan stays active until the end of your current billing period. To avoid the next charge, cancel at least 24 hours before your renewal date."
+ ]
+}

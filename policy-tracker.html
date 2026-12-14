@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>官方定价页 · 变更追踪｜价格改了，页面会先说</title>
+<meta name="description" content="每天抓 5 个 AI 官方定价页，抽出带数字的价格、额度与期限句，与上一版逐句比对，把新增与消失的写进时间线。抓取失败会标红，不静默跳过。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="官方定价页 · 变更追踪">
+<meta property="og:description" content="不去读五家官网的定价页，也能知道今天哪一句价格变了。">
+<meta property="og:url" content="https://duyv0826.github.io/game-portfolio/policy-tracker.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+:root{
+  --bg:#0B0907;--bg-2:#100D09;--surface:#16120D;--surface-2:#1D1710;--surface-3:#2A2117;
+  --border:rgba(243,236,225,.12);--border-strong:rgba(243,236,225,.26);
+  --text:#F4EDE1;--muted:#B6AB99;--faint:rgba(243,236,225,.55);
+  --accent:#F0B24B;--accent-dim:#D18F2E;--accent-2:#FF8A5C;--accent-2-dim:#E0693C;
+  --ok:#7FD1A6;--bad:#FF7A6B;
+  --accent-soft:rgba(240,178,75,.10);--accent-2-soft:rgba(255,138,92,.10);
+  --font-display:'Chakra Petch','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --font-body:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --maxw:1100px;--radius:14px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 12% -10%,rgba(240,178,75,.10),transparent 60%),
+                   radial-gradient(700px 400px at 95% 0%,rgba(255,138,92,.07),transparent 60%);}
+a{color:var(--accent)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+header{padding:52px 0 28px}
+.crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-family:var(--font-display)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+h1{font-family:var(--font-display);font-size:clamp(26px,4.2vw,42px);line-height:1.25;margin:14px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);max-width:780px;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-size:12px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:var(--surface)}
+.tag.ok{border-color:rgba(240,178,75,.4);color:var(--accent);background:var(--accent-soft)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 8px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.kpi .k{font-size:12px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;font-family:var(--font-display)}
+.kpi .v{font-family:var(--font-display);font-size:28px;line-height:1.2;margin:8px 0 4px;color:var(--accent)}
+.kpi .v small{font-size:13px;color:var(--muted);margin-left:4px;font-family:var(--font-body)}
+.kpi .n{font-size:13px;color:var(--muted)}
+
+section{margin:46px 0 0}
+h2{font-family:var(--font-display);font-size:20px;letter-spacing:.01em;margin-bottom:6px}
+h2 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;max-width:800px}
+
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-family:var(--font-display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:400}
+td.num{font-family:var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{text-decoration:none;border-bottom:1px solid rgba(240,178,75,.35)}
+td a:hover{border-bottom-color:var(--accent)}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.st.ok{color:var(--ok);border-color:rgba(127,209,166,.4);background:rgba(127,209,166,.08)}
+.st.fail{color:var(--bad);border-color:rgba(255,122,107,.4);background:rgba(255,122,107,.08)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{font:inherit;font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--muted);cursor:pointer;transition:.2s var(--ease)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+.day{margin-top:26px}
+.day-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.day-h .d{font-family:var(--font-display);font-size:15px;color:var(--text);letter-spacing:.02em}
+.day-h .c{font-size:12px;color:var(--faint)}
+.ev{background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--border-strong);
+  border-radius:10px;padding:14px 16px;margin-top:10px}
+.ev.change{border-left-color:var(--accent)}
+.ev.error{border-left-color:var(--bad)}
+.ev.base{border-left-color:var(--border-strong)}
+.ev-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev-h .name{font-size:14.5px;color:var(--text)}
+.ev-h .vendor{font-size:12px;color:var(--faint)}
+.ev-h .delta{font-family:var(--font-display);font-size:13px;margin-left:auto;white-space:nowrap}
+.delta .up{color:var(--ok)}
+.delta .down{color:var(--bad)}
+.lines{margin:10px 0 0;list-style:none;font-size:13.5px;color:var(--muted)}
+.lines li{padding:5px 0;border-top:1px dashed rgba(243,236,225,.08);display:flex;gap:8px}
+.lines li:first-child{border-top:0}
+.lines .sign{font-family:var(--font-display);flex:none;width:12px;text-align:center}
+.lines li.add .sign{color:var(--ok)}
+.lines li.rem .sign{color:var(--bad)}
+.ev-note{font-size:12.5px;color:var(--faint);margin-top:8px}
+.empty{color:var(--muted);font-size:14px;border:1px dashed var(--border-strong);border-radius:10px;padding:18px;margin-top:16px}
+
+.notes{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-top:16px}
+.notes ol{margin:0;padding-left:20px;font-size:14px;color:var(--muted)}
+.notes li+li{margin-top:9px}
+.notes b{color:var(--text);font-weight:600}
+
+footer{margin:56px 0 60px;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+@media(max-width:760px){
+  header{padding:36px 0 20px}
+  table{font-size:13px}
+  th,td{padding:9px 8px}
+  .col-vendor,.col-time{display:none}
+  .ev-h .delta{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="crumb"><a href="index.html">← 作品集</a> · 工具</div>
+  <h1>官方定价页 · <em>变更追踪</em></h1>
+  <p class="lede">价格和额度改动很少发公告，往往是页面悄悄换一行数字。这个页面每天抓五个 AI 官方页，只留下带数字、和钱／额度／期限有关的句子，跟上一次逐句比对，多了什么、少了什么，直接列出来。</p>
+  <div class="tags">
+    <span class="tag ok">零依赖 Node 脚本</span>
+    <span class="tag">GitHub Actions 定时</span>
+    <span class="tag">句子级差异</span>
+    <span class="tag">抓不到就标红</span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">追踪的官方页</div><div class="v" id="k-src">—</div><div class="n">每页只留价格与额度句</div></div>
+  <div class="kpi"><div class="k">最近一次抓取</div><div class="v" id="k-last" style="font-size:20px">—</div><div class="n">北京时间，每天一次</div></div>
+  <div class="kpi"><div class="k">今日变更</div><div class="v" id="k-today">—</div><div class="n">新增 + 消失的句子数</div></div>
+  <div class="kpi"><div class="k">累计事件</div><div class="v" id="k-events">—</div><div class="n">含首次建档与抓取失败</div></div>
+</div>
+
+<section>
+  <h2>当前状态</h2>
+  <p class="sub">每行是官方页面原文的抽取结果。右侧数字是本次相对上一次的增减，点页面名去原文核对。</p>
+  <table>
+    <thead>
+      <tr><th>官方页面</th><th class="col-vendor">厂商</th><th class="col-time">抓取时间</th><th class="col-facts">可核对句</th><th>本次增减</th><th>状态</th></tr>
+    </thead>
+    <tbody id="src-body">
+      <tr><td colspan="6" style="color:var(--faint)">读取中…</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>变更时间线</h2>
+  <p class="sub">同一来源可能一天出现多句改动，合并成一条事件。首次建档不算变更，单独标出。</p>
+  <div class="chips" id="chips"></div>
+  <div id="timeline"><div class="empty">读取中…</div></div>
+</section>
+
+<section>
+  <h2>这套东西怎么算的</h2>
+  <div class="notes">
+    <ol>
+      <li><b>抓</b>：每天定时取回页面 HTML，去掉脚本、样式与页脚，把每一行文字按句读切开。</li>
+      <li><b>筛</b>：只留同时满足「含数字」和「提到价格／额度／期限」的句子，长度 10–200 字；表头、导航、Cookie 提示、广告语全部丢掉。</li>
+      <li><b>比</b>：同一页这次与上次的事实句做集合比对。键是去掉空白后的小写文本，改一个数字就算新句。</li>
+      <li><b>报</b>：有差异的写进时间线；抓取失败单独记一条红色事件，绝不静默跳过——空结果必须能解释成「今天真没变」。</li>
+    </ol>
+    <p class="ev-note" style="margin-top:14px">它做的判断只有一种：这句话上一版有没有。它不认识语义，也不判断哪条对你重要。单句脱离表格时可能丢掉模型名这类上下文（例如只剩「输入 $0.15 输出 $0.66」），所以每条都带原文链接，改动一律以官方页为准。单页新增超过 40 句时会标成「疑似整页改版」，不再逐句列出。</p>
+  </div>
+</section>
+
+<footer>
+  <div>数据：各厂商官方定价页，逐条标注出处链接 · 抓取脚本与时间线数据在仓库 <a href="https://github.com/duyv0826/game-portfolio/tree/main/tracker" target="_blank" rel="noopener">tracker/</a></div>
+  <div>站点与工程：洪昺森（duyv0826）· AI 辅助编写</div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var DATA_URL = 'tracker/data/changelog.json';
+  var state = { log: null, filter: 'all' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtTime(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d)) return '—';
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function todayStr() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function renderKpis(log) {
+    var srcs = log.sources || [];
+    var events = log.events || [];
+    var last = srcs.map(function (s) { return s.capturedAt; }).filter(Boolean).sort().pop();
+    var t = todayStr();
+    var todayCount = events.filter(function (e) { return e.date === t && e.kind === 'change'; })
+      .reduce(function (n, e) { return n + (e.counts ? e.counts.added + e.counts.removed : 0); }, 0);
+    document.getElementById('k-src').textContent = srcs.length || '0';
+    document.getElementById('k-last').textContent = fmtTime(last);
+    document.getElementById('k-today').innerHTML = todayCount + '<small>句</small>';
+    document.getElementById('k-events').textContent = events.length;
+  }
+
+  function renderSources(log) {
+    var body = document.getElementById('src-body');
+    var srcs = log.sources || [];
+    if (!srcs.length) {
+      body.innerHTML = '<tr><td colspan="6" style="color:var(--faint)">还没有抓到第一批数据。</td></tr>';
+      return;
+    }
+    body.innerHTML = srcs.map(function (s) {
+      var ok = s.status === 'ok';
+      var delta = ok
+        ? '<span style="color:var(--ok)">+' + (s.added || 0) + '</span> / <span style="color:var(--bad)">−' + (s.removed || 0) + '</span>'
+        : '<span style="color:var(--faint)">—</span>';
+      return '<tr>' +
+        '<td><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a><div style="font-size:12px;color:var(--faint)">' + esc(s.note || '') + '</div></td>' +
+        '<td class="col-vendor" style="white-space:nowrap">' + esc(s.vendor) + '</td>' +
+        '<td class="col-time num">' + fmtTime(s.capturedAt) + '</td>' +
+        '<td class="col-facts num">' + (ok ? s.factCount : '—') + '</td>' +
+        '<td class="num">' + delta + '</td>' +
+        '<td><span class="st ' + (ok ? 'ok' : 'fail') + '">' + (ok ? '正常' : '抓取失败') + '</span>' +
+        (!ok && s.error ? '<div style="font-size:12px;color:var(--bad);margin-top:4px">' + esc(s.error) + '</div>' : '') +
+        '</td></tr>';
+    }).join('');
+  }
+
+  function renderChips(log) {
+    var box = document.getElementById('chips');
+    var srcs = log.sources || [];
+    var html = '<button class="chip" data-f="all" aria-pressed="' + (state.filter === 'all') + '">全部来源</button>';
+    html += srcs.map(function (s) {
+      return '<button class="chip" data-f="' + esc(s.id) + '" aria-pressed="' + (state.filter === s.id) + '">' + esc(s.vendor) + '</button>';
+    }).join('');
+    box.innerHTML = html;
+    box.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.filter = b.getAttribute('data-f');
+        renderChips(state.log);
+        renderTimeline(state.log);
+      });
+    });
+  }
+
+  function renderTimeline(log) {
+    var box = document.getElementById('timeline');
+    var events = (log.events || []).filter(function (e) {
+      return state.filter === 'all' || e.sourceId === state.filter;
+    });
+    if (!events.length) {
+      box.innerHTML = '<div class="empty">该来源下暂无变更记录。首次建档后，出现价格或额度改动才会在这里出现。</div>';
+      return;
+    }
+    var byDate = {};
+    events.forEach(function (e) { (byDate[e.date] = byDate[e.date] || []).push(e); });
+    var dates = Object.keys(byDate).sort().reverse();
+
+    box.innerHTML = dates.map(function (d) {
+      var list = byDate[d];
+      var changes = list.filter(function (e) { return e.kind === 'change'; }).length;
+      var head = '<div class="day-h"><span class="d">' + d + '</span><span class="c">' +
+        list.length + ' 条事件 · ' + changes + ' 条变更</span></div>';
+      var items = list.map(function (e) {
+        var cls = e.kind === 'change' ? 'change' : (e.kind === 'error' ? 'error' : 'base');
+        var delta = '';
+        if (e.kind === 'change') {
+          delta = '<span class="delta"><span class="up">+' + e.counts.added + '</span> <span class="down">−' + e.counts.removed + '</span></span>';
+        } else if (e.kind === 'baseline') {
+          delta = '<span class="delta" style="color:var(--faint)">建档 ' + (e.factCount || 0) + ' 句</span>';
+        } else {
+          delta = '<span class="delta" style="color:var(--bad)">抓取失败</span>';
+        }
+
+        var body = '';
+        if (e.kind === 'change') {
+          if (e.restructure) {
+            body = '<div class="ev-note">新增 ' + e.counts.added + ' 句，超过整页改版阈值，多半是页面重构或换了模板，不再逐句列出，直接看原文。</div>';
+          } else {
+            var rows = []
+              .concat((e.added || []).map(function (t) { return '<li class="add"><span class="sign">+</span><span>' + esc(t) + '</span></li>'; }))
+              .concat((e.removed || []).map(function (t) { return '<li class="rem"><span class="sign">−</span><span>' + esc(t) + '</span></li>'; }));
+            body = '<ul class="lines">' + rows.join('') + '</ul>' +
+              (e.truncated ? '<div class="ev-note">条目过多，这里只列前 60 句。</div>' : '');
+          }
+        } else if (e.kind === 'error') {
+          body = '<div class="ev-note" style="color:var(--bad)">' + esc(e.error || '未取到页面') + '　本次未作比对，沿用上一次的快照。</div>';
+        } else {
+          body = '<div class="ev-note">首次建档：' + (e.factCount || 0) + ' 句可核对事实，作为后续比对的基准。</div>';
+        }
+
+        return '<div class="ev ' + cls + '">' +
+          '<div class="ev-h"><span class="name">' + esc(e.sourceName) + '</span>' + delta + '</div>' + body +
+          '<div class="ev-note">原文：<a href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener">' + esc(e.sourceUrl.replace(/^https?:\/\//, '')) + '</a> · 抓取于 ' + fmtTime(e.capturedAt) + '</div>' +
+          '</div>';
+      }).join('');
+      return '<div class="day">' + head + items + '</div>';
+    }).join('');
+  }
+
+  fetch(DATA_URL, { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (log) {
+      state.log = log;
+      renderKpis(log);
+      renderSources(log);
+      renderChips(log);
+      renderTimeline(log);
+    })
+    .catch(function () {
+      document.getElementById('src-body').innerHTML =
+        '<tr><td colspan="6" style="color:var(--bad)">数据没读出来。刷新重试；若长期如此，说明抓取任务没跑或数据文件缺失。</td></tr>';
+      document.getElementById('timeline').innerHTML = '<div class="empty">数据没读出来，时间线无法显示。</div>';
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "updated": "2026-12-14",
+  "sources": [
+    {
+      "id": "deepseek-api",
+      "name": "DeepSeek 开放平台 · 模型与价格",
+      "vendor": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "note": "按量计费的输入/输出单价与上下文长度"
+    },
+    {
+      "id": "siliconflow-pricing",
+      "name": "硅基流动 · 模型价格",
+      "vendor": "硅基流动",
+      "url": "https://siliconflow.cn/pricing",
+      "note": "聚合平台的各模型输入/输出单价（元/百万 tokens）"
+    },
+    {
+      "id": "anthropic-pricing",
+      "name": "Claude 计划与 API 定价",
+      "vendor": "Anthropic",
+      "url": "https://www.anthropic.com/pricing",
+      "note": "Free / Pro / Max 订阅价与各模型每百万 token 单价"
+    },
+    {
+      "id": "moonshot-kimi-pricing",
+      "name": "Kimi 开放平台 · 模型价格",
+      "vendor": "月之暗面",
+      "url": "https://platform.moonshot.cn/docs/pricing/chat",
+      "note": "Kimi 系模型单价、上下文与限速"
+    },
+    {
+      "id": "github-copilot-plans",
+      "name": "GitHub Copilot 计划与权益",
+      "vendor": "GitHub",
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "note": "Free / Pro / Pro+ / Business / Enterprise 各档价格与包含额度"
+    }
+  ]
+}
