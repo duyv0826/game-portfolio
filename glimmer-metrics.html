@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微光原野 · 仿真数据看板｜弱目的性设计的可验证部分</title>
+<meta name="description" content="《微光原野》弱目的性原型的设计验证看板：5 档策略 bot × 220 局 × 120 秒无头仿真，读流取道 3.91 异光/100s、1.37 倍压过硬推，含门槛扫描与鲁棒性矩阵。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="微光原野 · 仿真数据看板">
+<meta property="og:description" content="5 档策略 bot × 220 局无头仿真：弱目的性设计里哪些结论是跑出来的，不是想出来的。">
+<meta property="og:url" content="https://duyv0826.github.io/game-portfolio/glimmer-metrics.html">
+<meta property="og:image" content="https://duyv0826.github.io/game-portfolio/assets/work-19.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+:root{
+  --bg:#0B0907;--bg-2:#100D09;--surface:#16120D;--surface-2:#1D1710;--surface-3:#2A2117;
+  --border:rgba(243,236,225,.12);--border-strong:rgba(243,236,225,.26);
+  --text:#F4EDE1;--muted:#B6AB99;--faint:rgba(243,236,225,.55);
+  --accent:#F0B24B;--accent-dim:#D18F2E;--accent-2:#FF8A5C;--accent-2-dim:#E0693C;
+  --accent-soft:rgba(240,178,75,.10);--accent-2-soft:rgba(255,138,92,.10);
+  --font-display:'Chakra Petch','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --font-body:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --maxw:1100px;--radius:14px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 15% -10%,rgba(240,178,75,.10),transparent 60%),
+                   radial-gradient(700px 400px at 95% 0%,rgba(255,138,92,.07),transparent 60%);}
+a{color:var(--accent)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+header{padding:52px 0 28px}
+.crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-family:var(--font-display)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+h1{font-family:var(--font-display);font-size:clamp(26px,4.2vw,42px);line-height:1.25;margin:14px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);max-width:760px;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-size:12px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:var(--surface)}
+.tag.ok{border-color:rgba(240,178,75,.4);color:var(--accent);background:var(--accent-soft)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:30px 0 8px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.kpi .k{font-size:12px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;font-family:var(--font-display)}
+.kpi .v{font-family:var(--font-display);font-size:30px;line-height:1.2;margin:8px 0 4px;color:var(--accent)}
+.kpi .v small{font-size:14px;color:var(--muted);margin-left:4px;font-family:var(--font-body)}
+.kpi .n{font-size:13px;color:var(--muted)}
+
+section{margin:46px 0 0}
+h2{font-family:var(--font-display);font-size:20px;letter-spacing:.01em;margin-bottom:6px}
+h2 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;max-width:780px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:16px}
+.chart{width:100%;height:340px}
+.chart.tall{height:400px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{font:inherit;font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--muted);cursor:pointer;transition:.2s var(--ease)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+.row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:220px;accent-color:var(--accent);background:transparent}
+.readout{font-family:var(--font-display);font-size:15px;color:var(--accent);min-width:190px}
+
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{font-family:var(--font-display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+td.num{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.pass{color:var(--accent)}
+.fail{color:var(--accent-2)}
+
+.note{font-size:13px;color:var(--faint);border-left:2px solid var(--border-strong);padding-left:12px;margin-top:18px}
+.passgrid{display:grid;grid-template-columns:104px repeat(4,1fr);gap:8px;align-items:center;margin-top:8px}
+.pg-head{font-family:var(--font-display);font-size:11px;letter-spacing:.08em;color:var(--faint);text-align:center}
+.pg-row{font-family:var(--font-display);font-size:13px;color:var(--muted)}
+.pg-cell{background:var(--accent-soft);border:1px solid rgba(240,178,75,.35);border-radius:8px;
+  color:var(--accent);text-align:center;padding:11px 0;font-size:15px;line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.chart{height:300px}}
+footer{margin:56px 0 60px;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+</style>
+<script src="assets/vendor/echarts.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crumb"><a href="index.html">← 作品集</a> / <a href="glimmer-field-art.html">微光原野</a> / 数据看板</div>
+  <h1>弱目的性设计里，哪些结论是<em>跑出来的</em></h1>
+  <p class="lede">《微光原野》没有任务清单、箭头、进度条，引导全部做进关卡本身。这页只放能用无头仿真量出来的部分：5 档策略 bot × 220 局 × 120 秒，同一套物理、同一批参数分布，比的是「读流取道」和「硬推」谁更划算。</p>
+  <div class="tags">
+    <span class="tag ok">5 档策略 × 220 局</span>
+    <span class="tag">node 无头仿真 · 非估算</span>
+    <span class="tag">读流 / 狂推 = 1.37×</span>
+    <span class="tag">门槛 0.50</span>
+    <span class="tag">3 档 bot × 4 组参数</span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">吞吐 · 异光 / 100s</div><div class="v">3.91<small>读流</small></div><div class="n">狂推 2.86、随缘 2.50 → 读流压过硬推 1.37 倍（旧版是 0.76，倒挂）</div></div>
+  <div class="kpi"><div class="k">单位时间得分</div><div class="v">2.7×</div><div class="n">读流 0.0177 vs 狂推 0.0067，随缘 0.0056</div></div>
+  <div class="kpi"><div class="k">充能耗时</div><div class="v">3.95<small>s</small></div><div class="n">狂推要 9.66s —— 人到了门口，但没力气点燃</div></div>
+  <div class="kpi"><div class="k">连击门槛</div><div class="v">0.50</div><div class="n">0.40→0.90×、0.47→1.08×、0.50→1.68×、0.55→1.94×</div></div>
+</div>
+
+<section>
+  <h2>一 · 吞吐：<span>流比你快，但它不按你想的去</span></h2>
+  <p class="sub">同一张图里放三条打法：随缘漂、一路狂推、读流取道。异光改成「速度点亮」（充能速率 = clamp((v − V_MIN) / V_SPAN, 0, 1)）之后，骑急流高速穿过即点亮，烧光冲到门口只能干等回光 —— 推进从「唯一解」变成了「看得见的失败态」。</p>
+  <div class="card">
+    <div class="chips" id="stratChips" role="group" aria-label="策略高亮">
+      <button class="chip" aria-pressed="true" data-k="engage">读流取道</button>
+      <button class="chip" aria-pressed="false" data-k="rush">一路狂推</button>
+      <button class="chip" aria-pressed="false" data-k="drift">随缘漂</button>
+    </div>
+    <div id="throughput" class="chart"></div>
+    <div class="note">速度序（FLOW_FORCE 420→520 之后）：急流 578 &gt; 推进 389 &gt; 慢漂 300。纯漂流者点亮数为 0，会漂进静水卡在 50px/s，够不到 V_MIN —— 门就在眼前，但你只是「在那儿」，没有「抵达」。</div>
+  </div>
+</section>
+
+<section>
+  <h2>二 · 得分结构：<span>v3 分 0.454 vs 0.234</span></h2>
+  <p class="sub">吞吐之外还看单位时间收益，避免「点亮数量多但都是碎光」。v3 分下读流 0.454、狂推 0.234、随缘 0.225，最小优势 0.219；旧 v1 公式把随缘排到第一（0.525 &gt; 0.502），已废弃 —— 这正是「公式错了，玩法就歪了」的例子。</p>
+  <div class="card">
+    <div id="score" class="chart"></div>
+  </div>
+</section>
+
+<section>
+  <h2>三 · 门槛扫描：<span>这一项推不出来，只能跑出来</span></h2>
+  <p class="sub">连击门槛原本以为是「省光地板被吃掉」，实测被证伪两次：海底洋流会免费把船推到约 900px/s（终端速度 = FLOW_FORCE·|F| / DAMP_K），所以「不推进」根本不等于「没速度」。真正的毛病是没有区分度 —— 被动滑行 74% ≈ 主动读流 73%（0.99×）。拖滑块看每个阈值点的实测倍数。</p>
+  <div class="card">
+    <div id="threshold" class="chart"></div>
+    <div class="row">
+      <input id="thrRange" type="range" min="0" max="4" step="1" value="3" aria-label="门槛扫描点">
+      <div class="readout" id="thrReadout">门槛 0.50 → 1.68×</div>
+    </div>
+    <div class="note">0.45（0.93×）比 0.40（0.90×）更差，是直方图边界造成的假象，不是真实梯度；0.47 之后才单调。<b>结构解全部失效</b>：充能需主动推进 ×0.35 → 1.13×（读流自身塌到 33%），扣掉洋流漂移 → 0.94×，洋流增益 ×0.25 / 0.60 / 1.00 → 0.95 / 1.04 / 1.10×。结论：只能靠门槛校准，门槛定为 0.50。</div>
+  </div>
+</section>
+
+<section>
+  <h2>四 · 鲁棒性：<span>换 bot 阈值也不翻盘</span></h2>
+  <p class="sub">三档不同阈值的高手 bot（0.8/0.35、1.0/0.5、1.3/0.65）在全部 4 组参数下都压过狂推与随缘，所以 1.37 倍不是对着某一个 bot 调出来的过拟合。</p>
+  <div class="card">
+    <div class="two">
+      <div>
+        <div class="passgrid" aria-label="鲁棒性矩阵：3 档 bot × 4 组参数">
+          <div class="pg-head"></div>
+          <div class="pg-head">组 1</div><div class="pg-head">组 2</div><div class="pg-head">组 3</div><div class="pg-head">组 4</div>
+          <div class="pg-row">0.8 / 0.35</div>
+          <div class="pg-cell">✓</div><div class="pg-cell">✓</div><div class="pg-cell">✓</div><div class="pg-cell">✓</div>
+          <div class="pg-row">1.0 / 0.5</div>
+          <div class="pg-cell">✓</div><div class="pg-cell">✓</div><div class="pg-cell">✓</div><div class="pg-cell">✓</div>
+          <div class="pg-row">1.3 / 0.65</div>
+          <div class="pg-cell">✓</div><div class="pg-cell">✓</div><div class="pg-cell">✓</div><div class="pg-cell">✓</div>
+        </div>
+        <div class="note">每格 = 「该档 bot 在该组参数下压过狂推与随缘」。12 / 12 全绿。</div>
+      </div>
+        <table>
+          <thead><tr><th>Bot 阈值</th><th>4 组参数</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td class="num">0.8 / 0.35</td><td class="num">4 / 4</td><td class="pass">全部压过狂推 + 随缘</td></tr>
+            <tr><td class="num">1.0 / 0.5</td><td class="num">4 / 4</td><td class="pass">全部压过狂推 + 随缘</td></tr>
+            <tr><td class="num">1.3 / 0.65</td><td class="num">4 / 4</td><td class="pass">全部压过狂推 + 随缘</td></tr>
+            <tr><td>旧 v1 公式</td><td class="num">—</td><td class="fail">随缘 0.525 &gt; 读流 0.502，已废弃</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>数据来源：<code>_验证_连击门槛仿真.js</code> / 无头跑批（node，5 档 × 220 局 × 120 秒），数值为实测输出，不是估算。</div>
+  <div><a href="glimmer-field-art.html">美术与制作记录 →</a> · <a href="thesis/glimmer-field.html">试玩原型 →</a></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  if(!window.echarts){return;}
+  const C={bg:'transparent',text:'#F4EDE1',muted:'#B6AB99',faint:'rgba(243,236,225,.45)',
+    amber:'#F0B24B',amberDim:'#D18F2E',coral:'#FF8A5C',line:'rgba(243,236,225,.14)'};
+  const axisBase={axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.muted,fontSize:12},
+    splitLine:{lineStyle:{color:'rgba(243,236,225,.08)'}}};
+  const tip={backgroundColor:'#16120D',borderColor:'rgba(243,236,225,.2)',textStyle:{color:C.text,fontSize:13}};
+
+  const STRATS=[
+    {k:'engage',name:'读流取道',throughput:3.91,v3:0.454,unit:0.0177,color:C.amber},
+    {k:'rush',name:'一路狂推',throughput:2.86,v3:0.234,unit:0.0067,color:C.coral},
+    {k:'drift',name:'随缘漂',throughput:2.50,v3:0.225,unit:0.0056,color:'#8FA3B8'}
+  ];
+
+  const throughput=echarts.init(document.getElementById('throughput'));
+  const score=echarts.init(document.getElementById('score'));
+  const threshold=echarts.init(document.getElementById('threshold'));
+
+  function drawThroughput(active){
+    throughput.setOption({
+      animationDuration:700,tooltip:tip,
+      grid:{left:52,right:24,top:34,bottom:44},
+      xAxis:{type:'category',data:STRATS.map(s=>s.name),...axisBase,
+        axisLabel:{color:C.muted,fontSize:13,margin:12}},
+      yAxis:{type:'value',name:'异光 / 100s',nameTextStyle:{color:C.faint},min:0,max:4.4,
+        ...axisBase,nameGap:12},
+      series:[{
+        type:'bar',barWidth:'38%',
+        data:STRATS.map(s=>({
+          value:s.throughput,
+          itemStyle:{borderRadius:[6,6,0,0],
+            color:new echarts.graphic.LinearGradient(0,0,0,1,[
+              {offset:0,color:s.k===active?s.color:s.color+'cc'},
+              {offset:1,color:s.k===active?'rgba(240,178,75,0.18)':'rgba(255,255,255,0.04)'}])},
+          label:{show:true,position:'top',color:C.text,fontFamily:'Chakra Petch',fontSize:15,
+            formatter:p=>p.value.toFixed(2)+(s.k===active?'  ★':'')}
+        })),
+        markLine:{silent:true,symbol:'none',lineStyle:{color:C.line,type:'dashed'},
+          label:{color:C.faint,fontSize:11,position:'insideStartTop',formatter:'狂推基线 2.86'},
+          data:[{yAxis:2.86}]}
+      }]
+    });
+  }
+  drawThroughput('engage');
+
+  score.setOption({
+    animationDuration:700,tooltip:tip,
+    grid:{left:56,right:30,top:34,bottom:40},
+    xAxis:{type:'category',data:STRATS.map(s=>s.name),...axisBase},
+    yAxis:[
+      {type:'value',name:'v3 分',min:0,max:0.55,nameTextStyle:{color:C.faint},...axisBase},
+      {type:'value',min:0,max:0.022,axisLabel:{color:C.muted,fontSize:11,formatter:v=>v.toFixed(3)},
+        splitLine:{lineStyle:{color:'rgba(243,236,225,.05)'}}}
+    ],
+    series:[
+      {name:'v3 分',type:'bar',barWidth:'26%',barGap:'-26%',
+        data:STRATS.map(s=>({value:s.v3,itemStyle:{color:'rgba(240,178,75,.85)',borderRadius:[4,4,0,0]}})),
+        label:{show:true,position:'top',color:C.text,fontSize:12,formatter:p=>p.value.toFixed(3)}},
+      {name:'单位时间得分',type:'bar',barWidth:'26%',yAxisIndex:1,
+        data:STRATS.map(s=>({value:s.unit,itemStyle:{color:'rgba(255,138,92,.75)',borderRadius:[4,4,0,0]}})),
+        label:{show:true,position:'top',color:C.text,fontSize:12,formatter:p=>p.value.toFixed(4)}}
+    ],
+    legend:{top:0,textStyle:{color:C.muted,fontSize:12},itemWidth:10,itemHeight:10}
+  });
+
+  const SCAN=[
+    {t:0.40,mul:0.90},{t:0.45,mul:0.93},{t:0.47,mul:1.08},{t:0.50,mul:1.68},{t:0.55,mul:1.94}
+  ];
+  let cur=3;
+  function drawThreshold(){
+    threshold.setOption({
+      animationDuration:600,tooltip:{...tip,formatter:p=>`门槛 ${p[0].axisValue} → ${p[0].value}×`},
+      grid:{left:54,right:26,top:34,bottom:44},
+      xAxis:{type:'category',data:SCAN.map(s=>s.t.toFixed(2)),...axisBase,
+        axisLabel:{color:C.muted,fontSize:12,formatter:v=>v}},
+      yAxis:{type:'value',name:'读流/滑行 倍数',min:0.6,max:2.1,nameTextStyle:{color:C.faint},...axisBase},
+      series:[{
+        type:'line',smooth:false,symbol:'circle',symbolSize:9,
+        lineStyle:{color:C.amber,width:2},
+        itemStyle:{color:C.amberDim,borderColor:C.amber,borderWidth:2},
+        areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[
+          {offset:0,color:'rgba(240,178,75,.20)'},{offset:1,color:'rgba(240,178,75,0)'}])},
+        data:SCAN.map((s,i)=>({value:s.mul,
+          itemStyle:{color:i===cur?C.coral:C.amberDim,borderColor:i===cur?C.coral:C.amber,
+            symbolSize:i===cur?16:9}})),
+        markLine:{silent:true,symbol:'none',lineStyle:{color:'rgba(255,138,92,.7)',type:'dashed'},
+          label:{color:C.coral,fontSize:11,formatter:'入选 0.50'},data:[{xAxis:3}]},
+        markPoint:{data:[{coord:[1,0.93],value:'假象',itemStyle:{color:'rgba(143,163,184,.15)'},
+          label:{color:C.muted,fontSize:11}}]}
+      }]
+    });
+  }
+  drawThreshold();
+
+  const rangeEl=document.getElementById('thrRange');
+  const readout=document.getElementById('thrReadout');
+  rangeEl.addEventListener('input',function(){
+    cur=Number(this.value);
+    const s=SCAN[cur];
+    readout.textContent=`门槛 ${s.t.toFixed(2)} → ${s.mul.toFixed(2)}×`+(s.t===0.50?'（最终采用）':'');
+    drawThreshold();
+  });
+
+  document.querySelectorAll('#stratChips .chip').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#stratChips .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+      this.setAttribute('aria-pressed','true');
+      drawThroughput(this.getAttribute('data-k'));
+    });
+  });
+
+  window.addEventListener('resize',function(){
+    [throughput,score,threshold].forEach(c=>c.resize());
+  });
+})();
+</script>
+</body>
+</html>
