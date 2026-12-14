@@ -23,7 +23,7 @@
 | NO.20《喊出来！》案例与网页机制切片 | https://duyv0826.github.io/game-portfolio/voice-brawl.html |
 | 学位作品页《澳里·光景》+《微光原野》试玩 | https://duyv0826.github.io/game-portfolio/thesis/ |
 | 附册《开发过程与设计思路》（19 篇） | https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html |
-| 简历（PDF，2026-09-20 生成） | https://duyv0826.github.io/game-portfolio/resume.pdf |
+| 简历（PDF，2026-12-14 重做，与英文版同构） | https://duyv0826.github.io/game-portfolio/resume.pdf |
 | GitHub | https://github.com/duyv0826 |
 | Itch.io | https://duyv0826.itch.io |
 
@@ -63,7 +63,8 @@ game-portfolio/
 ├── favicon-32.png      # favicon 32px
 ├── favicon-48.png      # favicon 48px
 ├── og-cover-keyart.jpg  # 社交分享卡 1200×630（2026-12-02 起用《微光原野》主视觉；旧 og-cover.png 保留未删）
-├── resume.pdf          # 简历 PDF（2026-09-20 生成，517KB，从旧站迁入）
+├── resume.pdf          # 中文简历 PDF（2026-12-14 重做，292KB，与 resume-en.pdf 同构；源文件 resume-zh.html）
+├── resume-zh.html      # 中文简历源文件（A4 打印样式，改完用 Edge 无头导出 resume.pdf）
 ├── 404.html            # 自定义 404 页（未命中路径时的兜底导航）
 ├── 404.css             # 404 页专用样式（独立文件，不依赖主样式表）
 ├── assets/             # 图片资源（相对路径引用）

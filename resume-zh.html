@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>洪昺森 — 简历</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ink:#15120E;
+    --muted:#585046;
+    --faint:#8A8073;
+    --accent:#A97528;
+    --rule:#D8D1C4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#fff;}
+  body{
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    color:var(--ink);font-size:9.1pt;line-height:1.42;
+    padding:8.5mm 14mm 4mm 14mm;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--ink);text-decoration:none;}
+  .name{
+    font-size:23pt;font-weight:700;letter-spacing:.14em;line-height:1.05;
+  }
+  .role{margin-top:4pt;font-size:10.2pt;color:var(--muted);letter-spacing:.01em;}
+  .role b{color:var(--ink);font-weight:600;}
+  .contact{margin-top:5pt;font-size:8.7pt;color:var(--faint);letter-spacing:.01em;}
+  .contact i{font-style:normal;color:var(--rule);margin:0 5pt;}
+  .contact a{border-bottom:.6pt solid var(--rule);padding-bottom:.5pt;}
+
+  .sec{margin-top:7.5pt;}
+  .sec-h{
+    font-size:8.3pt;font-weight:700;letter-spacing:.24em;
+    color:var(--accent);padding-bottom:2.5pt;border-bottom:.7pt solid var(--rule);
+    margin-bottom:4.5pt;
+  }
+  .profile{color:var(--muted);font-size:9.4pt;line-height:1.5;}
+  .profile b{color:var(--ink);font-weight:600;}
+
+  .job{margin-bottom:4.6pt;}
+  .job:last-child{margin-bottom:0;}
+  .job-h{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;}
+  .job-t{font-size:10.4pt;font-weight:700;letter-spacing:.005em;}
+  .job-t em{font-style:normal;font-weight:600;color:var(--muted);font-size:9.6pt;}
+  .job-m{font-size:8.5pt;color:var(--faint);white-space:nowrap;letter-spacing:.02em;}
+  .job-b{margin-top:1.2pt;color:var(--muted);font-size:9.2pt;line-height:1.46;}
+  .job-b b{color:var(--ink);font-weight:600;}
+
+  .also{color:var(--muted);font-size:9.2pt;line-height:1.46;}
+  .also b{color:var(--ink);font-weight:600;}
+
+  .edu-h{display:flex;justify-content:space-between;align-items:baseline;}
+  .edu-h .l{font-weight:700;font-size:9.9pt;}
+  .edu-h .r{font-size:8.5pt;color:var(--faint);letter-spacing:.02em;}
+  .edu-sub{color:var(--muted);font-size:9.2pt;}
+  .edu + .edu{margin-top:4.5pt;}
+
+  .skills{font-size:9.1pt;color:var(--muted);line-height:1.46;}
+  .skills b{color:var(--ink);font-weight:600;}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="name">洪昺森</div>
+    <div class="role"><b>互动媒体艺术 · 游戏设计</b> — 澳门科技大学 硕士在读（2026.09 起）</div>
+    <div class="contact">
+      <a href="mailto:2260030089@student.must.edu.mo">2260030089@student.must.edu.mo</a><i>|</i>
+      <a href="https://duyv0826.github.io/game-portfolio/">duyv0826.github.io/game-portfolio</a><i>|</i>
+      <a href="https://github.com/duyv0826">github.com/duyv0826</a><i>|</i>
+      <a href="https://duyv0826.itch.io">duyv0826.itch.io</a>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h">简介</div>
+    <p class="profile">做氛围探索与交互设计。当前的问题刻意做得窄：<b>我放进游戏里的引导，玩家到底有没有接到。</b>回答方式是可玩原型加 bot 仿真，不是观点——一组 420 局引导消融、一组 3000 局节奏基线。计算机科学本科出身，自己把设计的东西实现出来；AI 辅助的部分按书面验收测试交付（79 个自行编写的脚本、204 个自动化测试）。</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">作品</div>
+
+    <div class="job">
+      <div class="job-h"><div class="job-t">《澳里·光景》<em>— 学位作品</em></div><div class="job-m">Unity · 开发中 · 2026</div></div>
+      <div class="job-b">以澳门老城招牌与青花瓷砖纹样为视觉基调的氛围探索游戏，没有任务清单、没有数值、没有进度条。引导消融跑 420 局：只留方位提示，收齐全部碎片的比例从 10% 升到 100%，用时中位从 95.3 秒降到 9.7 秒；再补距离读数或整图规划，都没有继续提升。另跑 3000 局节奏基线，单个房间 10.6 秒，对着 3–6 分钟的设计目标——这是关卡尺度的问题，调参补不回来。204 个自动化测试全部通过；玩家那一半还没有答案。</div>
+    </div>
+
+    <div class="job">
+      <div class="job-h"><div class="job-t">《微光原野》<em>— 弱目的性原型</em></div><div class="job-m">HTML5 Canvas · 可试玩</div></div>
+      <div class="job-b">同一个自变量放到另一端：没有目标、没有失败、没有计时。5 档策略 bot × 220 局 × 120 秒，读流取道每 100 秒拿到 3.91 点异光，是狂推策略的 2.7 倍——赢的那条正好是设计想要的那条。</div>
+    </div>
+
+    <div class="job">
+      <div class="job-h"><div class="job-t">Mometa <em>— 手牌交互</em></div><div class="job-m">UE5 / UMG · 开发中</div></div>
+      <div class="job-b">先诊断读牌问题（1180px 横排 8 张，每张只露 147px），又不破坏玩家依赖的「位置＝序号」记忆。高保真 HTML 原型定下 4×2 网格取位加抖动；位姿数据存在牌上；单击翻面、双击出牌、拖拽甩出的动作语法；6 步验收跑在与线上同一段代码路径上，抓出两个真 bug——连点吞牌、刷新打断拖拽。常驻散落被降级为按住 Tab 检视，因为数据说 8 张里只有 3–4 张读得全。</div>
+    </div>
+
+    <div class="job">
+      <div class="job-h"><div class="job-t">《抉择的房间》<em>— 分支叙事</em></div><div class="job-m">JavaScript · 可试玩</div></div>
+      <div class="job-b">4 章、18 结局、18 条线索，全部内容配置驱动，引擎零改动。线索与结局图鉴让收集可量化，内置回归测试防止 18 结局的分支图悄悄断掉。</div>
+    </div>
+
+    <div class="job">
+      <div class="job-h"><div class="job-t">Chrono Loop <em>— 时间回溯解谜</em></div><div class="job-m">Unity · C# · Aseprite · 已完成</div></div>
+      <div class="job-b">从纸上规则写到像素美术，独立完成：回溯是谜题的地基，不是一个技能；难度按认知负荷分级。网页原型让这套循环 30 秒内看懂——5 秒环形缓冲、死亡后 2.5 秒自动回溯、手动 3 秒。</div>
+    </div>
+
+    <div class="job">
+      <div class="job-h"><div class="job-t">Co-Desk <em>— 联机自习桌</em></div><div class="job-m">Electron / React / FastAPI / SQLite</div></div>
+      <div class="job-b">人机交互课程 MVP：座位、专注状态与实时进度被当作陪伴的社交信号。10 项并发断言在两客户端脚本上通过；打包 <span style="white-space:nowrap">win-x64</span>。</div>
+    </div>
+
+    <div class="job">
+      <div class="also"><b>还有</b>——《喊出来！》语音博弈（四人团队；负责 EOS 联网排查与首轮试玩整理，公开案例页保留 23 项验证问题与事件日志）；从协议状态机写起的 RTSP 服务器（FFplay / VLC 下 &lt;200ms、30fps）；1100 张图的 YOLOv8 识别与 ONNX 部署；XV6 MLFQ 调度器与日志可视化；Web Audio 声景；16327 款游戏的销量看板。完整笔记见 <a href="https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html">开发过程与设计思路.html</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">实习</div>
+    <div class="job">
+      <div class="job-h"><div class="job-t">研发部 · 音频算法实习生</div><div class="job-m">澳门数字动力科技 · 2025.06 — 2025.08</div></div>
+      <div class="job-b">用 ONNX + TFLite 全整型量化把深度学习语音增强模型压进嵌入式设备：<b>26.8 MB → 6.9 MB（−74%）</b>。搭评测工具量时延、内存与音质；标注质检把标注者一致性从 78% 提到 94%。</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">教育</div>
+    <div class="edu">
+      <div class="edu-h"><span class="l">澳门科技大学</span><span class="r">2026.09 — 至今</span></div>
+      <div class="edu-sub">互动媒体艺术硕士 · 游戏设计方向</div>
+    </div>
+    <div class="edu">
+      <div class="edu-h"><span class="l">澳门科技大学</span><span class="r">2022 — 2026</span></div>
+      <div class="edu-sub">计算机科学学士 · 校级优异奖学金</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">技能</div>
+    <p class="skills"><b>设计</b> —— 关卡与系统设计、氛围探索、叙事结构、试玩测试、埋点与 bot 仿真、设计文档</p>
+    <p class="skills" style="margin-top:1.5pt"><b>实现</b> —— Unity / C#、HTML5 Canvas / JavaScript、Python、Kotlin、Blender / Cycles、Web Audio；AI 辅助实现按自动化验收测试约束</p>
+  </section>
+
+</body>
+</html>
