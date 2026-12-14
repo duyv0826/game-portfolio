@@ -221,14 +221,14 @@ An interactive MVP that condenses long conversations into three tiers of structu
 
 Tags: HTML5 · Ollama · Local LLM · JSON Protocol · localStorage
 
-### NO.19 Mometa (UE5 Card Game) · Scatter-Layout Hand Interaction
+### NO.19 Mometa (UE5 Card Game) · Hand Interaction and Difficulty Tuning
 *Game Design · In Development*
 
 > Always-on scatter demoted to hold-Tab inspect—a measured decision, not a compromise: only 3–4 of 8 scattered cards stay readable, and row order anchors blind play.
 
-Hand-UI iteration for the UE5 card game Mometa. Eight cards in a 1180px row exposed only 147px each, hiding names and values, while position-as-index spatial memory supports blind play after round three. Validated a grid-plus-jitter scatter layout in an HTML hi-fi prototype, then implemented it in UMG: click flips, double-click plays, drag flicks. Six automated acceptance steps fed coordinates into the real drag code path, passing 6/6 and catching two real bugs (rapid-click card loss, refresh interrupting a drag). Always-on scatter was quantitatively rejected; the final design is hold-Tab inspect, release to restore the row, with out-of-bounds flicks returning cards to the deck instead of tearing them. Tab input routing and real-hand flick feel await hands-on verification.
+Hand-UI iteration for the UE5 card game Mometa. Eight cards in a 1180px row exposed only 147px each, hiding names and values, while position-as-index spatial memory supports blind play after round three. Validated a grid-plus-jitter scatter layout in an HTML hi-fi prototype, then implemented it in UMG: click flips, double-click plays, drag flicks. Six automated acceptance steps fed coordinates into the real drag code path, passing 6/6 and catching two real bugs (rapid-click card loss, refresh interrupting a drag). Always-on scatter was quantitatively rejected; the final design is hold-Tab inspect, release to restore the row, with out-of-bounds flicks returning cards to the deck instead of tearing them. Difficulty was tuned by sampling rather than feel: pinning the start on the same floor and HP showed the final chapter cleared 0 of 4 runs at one draw per turn and 3 of 4 at three, so the draw curve became 2/3/3, and the same pass found two conflicting draw-rate configs that were collapsed to a single source. Per-floor sampling of entry HP, turn count and post-battle HP then put the tightest stretch not in the final chapter but in chapter one—the boss won at full HP, walking out with a dozen points left. Tab input routing and real-hand flick feel await hands-on verification.
 
-Tags: UE5 · UMG · Interaction Design · Hi-Fi Prototyping · Automated Acceptance
+Tags: UE5 · UMG · Interaction Design · Hi-Fi Prototyping · Automated Acceptance · Layered Sampling · Difficulty Curve
 
 ### NO.20 VOICE BRAWL — Voice-Driven Fighting
 *Game Design · Four-Person Team · Case study + web mechanic slice*
