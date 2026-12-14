@@ -47,3 +47,7 @@ node _tools/serve.js 8932 .           # 再开 http://127.0.0.1:8932/policy-trac
 ## 定时
 
 `.github/workflows/tracker.yml`，每天 01:20 UTC（北京 09:20）跑一次，有 diff 才提交。手动触发走 `workflow_dispatch`。
+
+**仓库要给 Actions 写权限**：Settings → Actions → General → Workflow permissions → Read and write permissions。个人仓库新建时默认是只读，不打开的话任务能抓、但提交会被 403 拒掉；workflow 里已经把这一步的报错指向这个开关。
+
+不想动仓库设置的话，退路是在本机用任务计划程序每天跑一次 `node tracker/track.mjs`，再 `git commit / push`（本机走 SSH 密钥，不依赖 Actions 令牌）。代价是电脑得开着。

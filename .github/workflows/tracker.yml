@@ -41,7 +41,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore(tracker): 定价页快照 $(date -u +%Y-%m-%d) $(date -u +%H:%M)Z"
-          git push
+          # 仓库若把 Actions 令牌设成只读，这里会 403。让失败自己说明白怎么修，别只留一屏 git 报错。
+          if ! git push; then
+            echo "::error title=推送被拒::仓库没给 Actions 写权限。到 Settings → Actions → General → Workflow permissions 选 Read and write permissions，再手动 Run workflow 一次。"
+            exit 1
+          fi
 
       - name: 汇总到运行日志
         if: always()
