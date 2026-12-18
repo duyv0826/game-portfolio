@@ -40,10 +40,11 @@
       <p class="lead" data-en="Draw your own fighter, charge with continuous speech, and finish with a keyword. Voice is not a remote button: every charge exposes your timing, and every release can be interrupted. A fighting-game question about risk, bluffing and being heard.">先手绘 DIY 人偶，再用连续蓄声与收尾词出招。语音不是另一个按键：蓄声会暴露意图，轻拳可以打断，精防可以反制。它把“要不要喊、喊多久、何时改口”变成了对战中的真实风险判断。</p>
       <div class="actions">
         <a class="btn primary" href="voice-brawl-play.html" data-en="▶ Play the 75-second web slice">▶ 打开网页机制切片</a>
-        <a class="btn blue" href="assets/docs/voice-brawl-playtest-20261204.xlsx" download data-en="Download playtest record (.xlsx)">下载首轮试玩表</a>
+        <a class="btn blue" href="https://duyv0826.itch.io/voicefighter" target="_blank" rel="noopener" data-en="Download r13 build on itch.io (Windows, 161 MB)">下载 r13 联机检测版（itch.io）</a>
+        <a class="btn ghost" href="assets/docs/voice-brawl-playtest-20261204.xlsx" download data-en="Download playtest record (.xlsx)">下载首轮试玩表</a>
         <a class="btn ghost" href="index.html#works" data-en="← Back to all works">← 返回作品集</a>
       </div>
-      <p class="tiny" style="margin-top:16px" data-en="The web slice uses volume input or keyboard; it does not perform speech recognition, networking or voice chat. The original Unity Windows build remains a course deliverable and is not claimed as an online demo.">网页切片只验证蓄声、打断与攻防节奏，不做识别、联机或公共麦；Unity Windows 构建为课程交付，不冒充在线 Demo。</p>
+      <p class="tiny" style="margin-top:16px" data-en="The web slice uses volume input or keyboard and does not perform speech recognition, networking or voice chat. The full r13 networking-test build (Windows, 161 MB) is free on itch.io; the two-PC flow was verified on r12 only.">网页切片只验证蓄声、打断与攻防节奏，不做识别、联机或公共麦；完整的 r13 联机检测版（Windows，161 MB）已在 itch.io 免费发布，双机对战仅在 r12 跑通。</p>
     </div>
     <div class="hero-art">
       <img src="assets/voice-brawl-cover.jpg" alt="《喊出来！》两名手绘人偶以声波对峙的漫画风概念图" data-en-alt="Comic-style concept art of two hand-drawn fighters facing off with sound waves in VOICE BRAWL" width="1280" height="720">
@@ -65,7 +66,7 @@
       <div class="stat"><b>2</b><span data-en="internal participants">人 · 首轮内部样本</span><small data-en="Both were developers, not target newcomers">均为开发成员，不是目标新玩家</small></div>
       <div class="stat"><b>23</b><span data-en="validation questions">项 · 验证问题</span><small data-en="Only observed facts; missing values stay empty">只记可观察事实，未采集不估算</small></div>
       <div class="stat"><b>1</b><span data-en="top risk: recognition">类 · 首要识别风险</span><small data-en="A-side failures; no denominator for accuracy">A 端多词失败，缺少总尝试次数</small></div>
-      <div class="stat"><b>r12</b><span data-en="full two-PC flow">双机全流程跑通</span><small data-en="r13 only had local host-room regression">r13 仅完成本机建房监听回归</small></div>
+      <div class="stat"><b>r12</b><span data-en="full two-PC flow">双机全流程跑通</span><small data-en="r13 re-verified locally on 2026-12-18; no new two-PC match">r13 本机回归通过（2026-12-18 复验）</small></div>
     </div>
     <div class="notice warn"><strong data-en="Do not read targets as results: ">不要把目标写成成绩：</strong><span data-en="≥90% command recognition, ≤200 ms latency, and 20–40% full-charge usage remain formal-test targets. No per-word attempt counts, latency timestamps, charge distribution or newcomer questionnaire were collected.">口令识别率 ≥90%、词尾延迟 ≤200 ms、满蓄占比 20%–40% 仍是后续目标。本轮没有每词尝试总数、毫秒时间戳、蓄力分布或新玩家问卷，因此不换算百分比。</span></div>
   </div>
@@ -150,9 +151,10 @@
         <p data-en="A four-person team project; the list below covers only my verifiable contribution. The full Unity game and its team systems are not presented as a solo implementation.">四人团队项目；以下仅列本人可核实的推进与记录。完整 Unity 游戏与团队系统不写成个人独立实现。</p>
         <ul>
           <li data-en="EOS connection diagnosis, proxy / UDP path checks and network repair runbook.">EOS 连接诊断、代理与 UDP 链路排查、网络修复操作清单。</li>
-          <li data-en="r13 local startup, node selection, EOS login and host-room log regression; no claim of a new two-PC match.">r13 本机启动、节点优选、EOS 登录与建房监听回归；不把它写成新的双机对战。</li>
+          <li data-en="r13 local startup, node selection, EOS login and host-room log regression; re-verified on 2026-12-18 with node probing 3/3, login success and TURN credentials, still no claim of a new two-PC match.">r13 本机启动、节点优选、EOS 登录与建房监听回归；2026-12-18 复验节点 3/3、登录成功、中继凭据可取，仍不写成新的双机对战。</li>
           <li data-en="Two-person playtest event transcription, issue prioritisation and the 7-sheet evidence workbook.">首轮双机试玩事件整理、问题分级，以及含 7 个工作表的试玩证据簿。</li>
           <li data-en="This public case study and the independent web mechanic slice.">本次公开案例页与独立网页机制切片。</li>
+          <li data-en="Course deliverables: an 80-page design document (64 pages of body text plus a full value-table appendix), a 20-slide defence deck and the r13 Windows build. The signed originals are not published here.">期末交付：策划案终稿 80 页（正文 64 页 + 完整数值表附录）、20 页答辩与 r13 Windows 构建；署名原件不在本站公开。</li>
         </ul>
         <p class="tiny" style="margin-top:16px" data-en="The web slice is a small front-end prototype, not a port of the Unity networking or Vosk pipeline.">网页切片是另写的前端小原型，不是 Unity 联机或 Vosk 链路的移植。</p>
       </div>

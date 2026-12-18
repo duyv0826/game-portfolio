@@ -755,7 +755,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title"><a href="voice-brawl.html">《喊出来！》VOICE BRAWL — 语音博弈对战</a></h3>
-            <p class="work-desc">把语音做成暴露意图的前摇：持续发声蓄力，收尾词选招，轻拳可打断、精防可反制。四人团队用 Unity 6、FishNet、Vosk 与 EOS P2P 跑通双机流程；首轮试玩仅 2 名开发成员，识别与延迟数据待正式样本补充。</p>
+            <p class="work-desc">语音不是按键，而是会被听见的前摇：持续发声蓄力，收尾词选招，轻拳可打断、精防可反制。四人团队跑通双机；首轮仅 2 名开发成员，识别与延迟待正式样本。</p>
             <div class="work-tags"><span class="tag">四人团队</span><span class="tag">Unity 6</span><span class="tag">FishNet</span><span class="tag">Vosk</span><span class="tag">EOS P2P</span><span class="tag">语音交互</span><span class="tag">对战设计</span><span class="tag">首轮试玩</span></div>
           </div>
         </article>
@@ -1164,8 +1164,8 @@ const WORKS = [
     status: '案例 + 可玩切片',
     tags: ['四人团队', 'Unity 6', 'FishNet', 'Vosk', 'EOS P2P', '语音交互', '对战设计', '首轮试玩'],
     cover: 'assets/work-21.jpg',
-    desc: '把语音做成暴露意图的前摇：持续发声蓄力，收尾词选招，轻拳可打断、精防可反制。四人团队用 Unity 6、FishNet、Vosk 与 EOS P2P 跑通双机流程；首轮试玩仅 2 名开发成员，识别与延迟数据待正式样本补充。',
-    detail: '四人团队的游戏策划期末作品，形态是 1v1 语音对战。玩家先绘制人偶、设置 2–4 字喊法，对战中靠持续有效发声积累强度，末尾用关键词释放重拳、升龙或发波。设计核心不在声控新鲜感，而在“暴露意图 × 听声反制”：蓄声时仍可移动，受击、出招或防御会清空积累，对手既能冲近轻拳打断，也能赌精准防御窗口。技术上采用本机 Vosk 识别、60 Hz 整数回滚、FishNet + EOS P2P，另设与识别隔离的公共麦 ADPCM 通道。2026-12-04 的 r12 双机 EOS 试玩跑通创建、加入、亮招、对战与再战；r13 完成本机节点优选、EOS 登录和建房监听回归，但没有产生新的双人对战数据。公开案例页保留 23 项验证问题、事件日志、P01–P10 问题状态与指标口径，并附独立网页机制切片——该切片只用麦克风音量或键盘 / 触屏，不做关键词识别、联机或公共麦，也不是 Unity 原版移植。',
+    desc: '语音不是按键，而是会被听见的前摇：持续发声蓄力，收尾词选招，轻拳可打断、精防可反制。四人团队跑通双机；首轮仅 2 名开发成员，识别与延迟待正式样本。',
+    detail: '四人团队的游戏策划期末作品，形态是 1v1 语音对战。玩家先绘制人偶、设置 2–4 字喊法，对战中靠持续有效发声积累强度，末尾用关键词释放重拳、升龙或发波。设计核心不在声控新鲜感，而在“暴露意图 × 听声反制”：蓄声时仍可移动，受击、出招或防御会清空积累，对手既能冲近轻拳打断，也能赌精准防御窗口。技术上采用本机 Vosk 识别、60 Hz 整数回滚、FishNet + EOS P2P，另设与识别隔离的公共麦 ADPCM 通道。2026-12-04 的 r12 双机 EOS 试玩跑通创建、加入、亮招、对战与再战；r13 在 2026-12-18 冷启动复验通过：EOS 节点优选 5 域 3/3 通（主节点 48 ms）、Connect.Login 成功、TURN 中继凭据取得、Vosk 中文模型加载通过，但仍没有产生新的双人对战数据。公开案例页保留 23 项验证问题、事件日志、P01–P10 问题状态与指标口径，并附独立网页机制切片——该切片只用麦克风音量或键盘 / 触屏，不做关键词识别、联机或公共麦，也不是 Unity 原版移植。',
     story: [
       '这是四人团队的游戏策划项目，以下仅列本人可核实的贡献。完整 Unity 游戏与团队系统不写成个人独立实现；我主要推进 EOS 连接诊断与网络排查、r13 本机回归、首轮试玩事件整理和问题清单，并制作公开案例与网页机制切片。',
       '设计从三个现场问题出发：对着屏幕喊招尴尬、还没蓄满就被轻拳打断、闲聊与出招分不清。对应方案是角色工坊与自定义喊法、用平台 / 矮墙和满蓄 210 伤害补偿暴露风险，以及“前缀持续蓄力 + 末尾关键词选招”；说一半改口也能成为假动作。',
@@ -1190,7 +1190,7 @@ const WORKS = [
     },
     link: 'voice-brawl.html',
     linkLabel: '▶ 打开完整案例、试玩证据与网页训练场',
-    note: '案例页可进入独立网页机制切片并下载原始试玩表。原 Unity Windows 构建为课程交付，未提供公开在线下载；网页切片不做语音识别、EOS 联机或公共麦。',
+    note: '案例页可进入独立网页机制切片并下载原始试玩表。r13 联机检测版（Windows，161 MB）已在 itch.io 免费发布可下载；双机全流程在 r12 跑通，r13 仍无双人复测数据。网页切片不做语音识别、EOS 联机或公共麦。',
     hint: '案例页含操作说明、23 项验证记录与问题清单；网页切片支持麦克风音量或键盘 / 触屏。'
   },
   {
@@ -1561,7 +1561,7 @@ const WORKS_EN = {
     status: 'Case study + web slice',
     tags: ['Four-Person Team', 'Unity 6', 'FishNet', 'Vosk', 'EOS P2P', 'Voice Interaction', 'Fighting Design', 'First Playtest'],
     desc: 'Voice is not an extra button but a readable wind-up: charge through continuous speech, choose with a final keyword, get interrupted by a light punch or countered by a perfect guard. Two-PC flow ran in the team Unity build; only two developers joined the first session, so recognition and latency remain unquantified.',
-    detail: 'A four-person team game-design capstone. Players draw a fighter and set a 2–4-character callout, then charge through continuous voiced input and finish with a keyword for a heavy punch, uppercut or projectile. The core is not voice control as a novelty but “exposed intent × listening counterplay”: movement remains possible while charging, hit / attack / guard clears the accumulated charge, opponents can interrupt with a light punch or gamble on a perfect-guard window. The team architecture includes local Vosk recognition, 60 Hz integer rollback, FishNet + EOS P2P, and an independent ADPCM voice-chat channel kept out of recognition. On 2026-12-04, the r12 two-PC EOS session completed room creation, joining, callout preview, battle and rematch. r13 passed local node selection, EOS login and host-room regression, but produced no new two-player match data. The public case study preserves 23 validation questions, the event log, P01–P10 issue states and metric definitions, plus an independent web mechanic slice. The slice uses microphone volume or keyboard / touch; it has no keyword recognition, networking or voice chat and is not a port of the Unity original.',
+    detail: 'A four-person team game-design capstone. Players draw a fighter and set a 2–4-character callout, then charge through continuous voiced input and finish with a keyword for a heavy punch, uppercut or projectile. The core is not voice control as a novelty but “exposed intent × listening counterplay”: movement remains possible while charging, hit / attack / guard clears the accumulated charge, opponents can interrupt with a light punch or gamble on a perfect-guard window. The team architecture includes local Vosk recognition, 60 Hz integer rollback, FishNet + EOS P2P, and an independent ADPCM voice-chat channel kept out of recognition. On 2026-12-04, the r12 two-PC EOS session completed room creation, joining, callout preview, battle and rematch. r13 was re-verified locally on 2026-12-18: EOS node selection probed 3/3 across 5 domains (primary 48 ms), Connect.Login succeeded, TURN relay credentials were issued and the bundled Vosk Chinese model loaded — still no new two-player match data. The public case study preserves 23 validation questions, the event log, P01–P10 issue states and metric definitions, plus an independent web mechanic slice. The slice uses microphone volume or keyboard / touch; it has no keyword recognition, networking or voice chat and is not a port of the Unity original.',
     story: [
       'A four-person team project; this paragraph covers only my verifiable contribution. The full Unity game and team systems are not presented as a solo implementation. My work focused on EOS connection diagnosis and network troubleshooting, r13 local regression, first-playtest event and issue documentation, plus this public case study and web mechanic slice.',
       'The design started from three observed frictions: shouting at a screen feels awkward, charges get interrupted before completion, and chatter blurs into commands. The answers were the character workshop and custom callouts, space-making platforms / walls and a 210-damage full-charge reward, and a prefix-charge plus final-keyword grammar. Changing the ending halfway through can also become a feint.',
@@ -1569,7 +1569,7 @@ const WORKS_EN = {
       'The new web training ground isolates the small loop of continuous charge, keyword-style release, interruption and guard so visitors can play the decision directly. It is an AI-assisted independent front-end prototype; I defined state boundaries and acceptance criteria. It contains no Vosk, rollback netcode or voice chat, and records no microphone audio.'
     ],
     linkLabel: '▶ Open case study, evidence and web training ground',
-    note: 'The case study links to the web mechanic slice and the original playtest workbook. The Unity Windows build remains a course deliverable without a public online download; the web slice has no speech recognition, EOS networking or voice chat.',
+    note: 'The case study links to the web mechanic slice and the original playtest workbook. The r13 networking-test build (Windows, 161 MB) is now free on itch.io at duyv0826.itch.io/voicefighter; the full two-PC flow ran on r12, and r13 still has no two-player re-test data. The web slice has no speech recognition, EOS networking or voice chat.',
     hint: 'Case study: controls, 23 validation records and issue list. Web slice: microphone volume or keyboard / touch.'
   },
   '00': {
