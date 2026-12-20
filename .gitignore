@@ -10,3 +10,9 @@ thesis/video/_build/
 # 历史 AI 原图备份
 assets/_ai_backup/
 _ai_backup/
+
+# 本地工作流配置、辅助工具、AI 草图与改写日志（不上传）
+.claude/
+_tools/
+assets/ai-drafts/
+run-rewrite.log
