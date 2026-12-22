@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T07:16:34.438Z",
- "date": "2026-12-21",
+ "updatedAt": "2026-12-22T07:34:22.457Z",
+ "date": "2026-12-22",
  "generatedBy": "tracker/track.mjs · GitHub Actions",
  "policy": "presentational-only：只记录差异，不改写原文，不判断优先级",
  "sources": [
@@ -12,8 +12,8 @@
    "note": "按量计费的输入/输出单价与上下文长度",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-21T07:16:34.438Z",
-   "triedAt": "2026-12-21T07:16:34.438Z",
+   "capturedAt": "2026-12-22T07:34:22.457Z",
+   "triedAt": "2026-12-22T07:34:22.457Z",
    "factCount": 12,
    "added": 0,
    "removed": 0
@@ -26,8 +26,8 @@
    "note": "聚合平台的各模型输入/输出单价（元/百万 tokens）",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-21T07:16:34.438Z",
-   "triedAt": "2026-12-21T07:16:34.438Z",
+   "capturedAt": "2026-12-22T07:34:22.457Z",
+   "triedAt": "2026-12-22T07:34:22.457Z",
    "factCount": 36,
    "added": 0,
    "removed": 0
@@ -40,8 +40,8 @@
    "note": "Free / Pro / Max 订阅价与各模型每百万 token 单价",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-21T07:16:34.438Z",
-   "triedAt": "2026-12-21T07:16:34.438Z",
+   "capturedAt": "2026-12-22T07:34:22.457Z",
+   "triedAt": "2026-12-22T07:34:22.457Z",
    "factCount": 19,
    "added": 0,
    "removed": 0
@@ -54,8 +54,8 @@
    "note": "Kimi 系模型单价、上下文与限速",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-21T07:16:34.438Z",
-   "triedAt": "2026-12-21T07:16:34.438Z",
+   "capturedAt": "2026-12-22T07:34:22.457Z",
+   "triedAt": "2026-12-22T07:34:22.457Z",
    "factCount": 6,
    "added": 0,
    "removed": 0
@@ -68,8 +68,8 @@
    "note": "Free / Pro / Pro+ / Business / Enterprise 各档价格与包含额度",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-21T07:16:34.438Z",
-   "triedAt": "2026-12-21T07:16:34.438Z",
+   "capturedAt": "2026-12-22T07:34:22.457Z",
+   "triedAt": "2026-12-22T07:34:22.457Z",
    "factCount": 19,
    "added": 0,
    "removed": 0
