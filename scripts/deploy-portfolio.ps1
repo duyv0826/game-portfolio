@@ -119,6 +119,23 @@ if (Test-Path -LiteralPath $staticScript -PathType Leaf) {
     Write-Warn2 'scripts/build-works-static.js 不存在，跳过静态作品卡同步检查'
 }
 
+# 内联脚本语法 + WORKS / WORKS_EN 可求值（撇号截断这类错会让整站交互失效，必须拦在发布前）
+$jsCheck = Join-Path $RepoPath 'scripts\check-inline-js.js'
+if (Test-Path -LiteralPath $jsCheck -PathType Leaf) {
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        & node $jsCheck (Join-Path $RepoPath 'index.html') 2>&1 | ForEach-Object { Write-Host "    $_" }
+        switch ($LASTEXITCODE) {
+            0 { Write-Ok '内联脚本语法与 WORKS 数据正常' }
+            1 { $blockers += 'index.html 内联脚本语法错误或 WORKS 不可求值：node scripts/check-inline-js.js 查看详情' }
+            default { Write-Warn2 "内联脚本校验返回 $LASTEXITCODE，跳过" }
+        }
+    } else {
+        Write-Warn2 '未找到 node，跳过内联脚本语法检查'
+    }
+} else {
+    Write-Warn2 'scripts/check-inline-js.js 不存在，跳过内联脚本语法检查'
+}
+
 # .gitignore 覆盖
 $ignore = if (Test-Path -LiteralPath (Join-Path $RepoPath '.gitignore')) { [IO.File]::ReadAllText((Join-Path $RepoPath '.gitignore')) } else { '' }
 foreach ($need in @('_backup/', 'assets/_ai_backup/')) {
