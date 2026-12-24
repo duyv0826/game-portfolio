@@ -768,7 +768,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">学位作品配套 · 可直接试玩</p>
             <h3 class="work-title"><a href="glimmer-field-art.html">《微光原野》Glimmer Field — 弱目的性原型</a></h3>
-            <p class="work-desc">去掉任务清单、箭头和进度条后，引导全部做进关卡：洋流力场决定读流取道，异光摆位控制注意力落点，岔路结构决定路线选择。用 5 档 bot 跑 220 局仿真验证：读流取道达 3.91 异光/100s，比硬推路线高 2.7 倍。</p>
+            <p class="work-desc">去掉清单与进度条，引导全做进关卡：洋流定读流取道、异光摆位定注意力、岔路定路线。5 档 bot 跑 220 局：读流取道 3.91 异光/100s，是硬推的 2.7 倍。</p>
             <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas 2D</span><span class="tag">氛围探索</span><span class="tag">弱目的性</span><span class="tag">策略仿真</span><span class="tag">关卡引导</span></div>
           </div>
         </article>
@@ -781,7 +781,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">学位作品 · 氛围探索</p>
             <h3 class="work-title"><a href="https://duyv0826.github.io/game-portfolio/thesis/" target="_blank" rel="noopener">《澳里·光景》Aoli — 学位作品</a></h3>
-            <p class="work-desc">用引导消融替代提示堆叠，420 局验证只留方位提示时收齐率从 10% 升到 100%，用时从 95.3 秒降到 9.7 秒，追加距离或规划提示不再改善。另跑 3000 局节奏基线测得单空间中位 10.6 秒，离 3–6 分钟目标差 17–34 倍，判断为场地尺度上限，调参无法弥补；玩家侧反馈待验证。</p>
+            <p class="work-desc">只留方位：420 局消融收齐率 10%→100%、用时 95.3→9.7 秒；3000 局基线单空间 10.6 秒，距 3–6 分钟差 17–34 倍，玩家侧未验证。</p>
             <div class="work-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">氛围探索</span><span class="tag">弱目的性设计</span><span class="tag">澳门老城纹样</span><span class="tag">无头仿真</span><span class="tag">420 局引导消融</span><span class="tag">3000 局节奏基线</span><span class="tag">204 自动化测试</span></div>
           </div>
         </article>
@@ -794,7 +794,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title"><a href="chrono-web.html">《Chrono Loop》时间循环解谜</a></h3>
-            <p class="work-desc">用 Unity 和 C# 开发时间回溯解谜，回溯窗口设 5 秒并规定可保留的状态。先做 L1 白盒和四段教学梯度，验证关卡梯度成立后才叠内容；程序与像素美术（Aseprite）均由一人完成。</p>
+            <p class="work-desc">时间回溯解谜，回溯窗口定 5 秒并规定哪些状态可留。先在 L1 白盒跑通四段教学梯度，确认梯度成立才叠关卡；程序与像素美术（Aseprite）一人完成。</p>
             <div class="work-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Aseprite</span><span class="tag">时间回溯</span><span class="tag">关卡梯度</span><span class="tag">关卡白盒</span></div>
           </div>
         </article>
@@ -807,7 +807,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title">AI 辅助横版肉鸽游戏</h3>
-            <p class="work-desc">用 Python + Pygame 开发横版肉鸽游戏，敌人密度与攻击频率随玩家血量、失误率实时调整难度。作为 4 人团队负责人，用 Trello 把任务拆到可执行粒度，按期完成交付。</p>
+            <p class="work-desc">横版肉鸽：敌人密度与攻击频率随血量、失误率实时调整。作为 4 人团队负责人，用 Trello 把任务拆到可执行粒度，按期交付可玩版本。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">行为树</span><span class="tag">项目管理</span></div>
           </div>
         </article>
@@ -846,7 +846,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">视觉研究</p>
             <h3 class="work-title">YOLOv8 车型识别系统</h3>
-            <p class="work-desc">采集 700 张正样本和 400 张易混淆车型反样本，训练 YOLOv8 区分 SU7 与外观相似车型。对比 nano(3M) 与 small(11M) 两种规模后确认：小样本下 nano 的性价比更高。</p>
+            <p class="work-desc">700 张正样本加 400 张易混负样本训练 YOLOv8，区分 SU7 与相近车型；对比 nano（3M）与 small（11M）确认：小样本下 nano 性价比更高。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">数据增强</span></div>
           </div>
         </article>
@@ -859,7 +859,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">互动媒体</p>
             <h3 class="work-title">RTSP 流媒体服务器</h3>
-            <p class="work-desc">基于 Python Socket 与多线程实现 RTSP/RTP 流媒体服务器，不依赖现成库：先画出五个核心命令的状态迁移图，再照图实现协议逻辑。用 FFplay 和 VLC 实测，延迟低于 200ms、稳定跑满 30FPS。</p>
+            <p class="work-desc">不依赖现成库：先画五个核心命令的状态迁移图，再用 Python Socket 与多线程照图实现 RTSP/RTP；FFplay、VLC 实测 &lt;200ms、30FPS。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">Socket</span><span class="tag">RTSP/RTP</span><span class="tag">多线程</span></div>
           </div>
         </article>
@@ -872,7 +872,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">互动媒体</p>
             <h3 class="work-title"><a href="chrono-web.html">《Chrono Loop Web》时间回溯原型</a></h3>
-            <p class="work-desc">用 5 秒环形缓冲记录状态，替代存档系统——试错窗口就那么长。死亡自动倒带 2.5 秒、按 R 手动回溯 3 秒，跑 20 局白盒关卡后定为 30 秒内看懂核心循环的节奏，点开即玩。</p>
+            <p class="work-desc">用 5 秒环形缓冲代替存档——试错窗口就值这么长。死亡自动倒带 2.5 秒、按 R 手动回 3 秒；跑 20 局白盒后把「30 秒内看懂核心循环」定为节奏目标。</p>
             <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas</span><span class="tag">JavaScript</span><span class="tag">时间回溯</span><span class="tag">关卡白盒</span></div>
           </div>
         </article>
@@ -885,7 +885,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">系统工程</p>
             <h3 class="work-title">XV6 MLFQ 调度器实现与可视化分析</h3>
-            <p class="work-desc">在 XV6 内核中把默认 Round-Robin 调度替换为三级 MLFQ：CPU 密集进程耗尽时间片即降级，I/O 密集进程靠等待时长保持高优先级，并用定时器防饥饿；导出调度日志生成甘特图，验证交互型进程响应优于 RR。</p>
+            <p class="work-desc">在 XV6 内核把默认 RR 换成三级 MLFQ：CPU 密集耗尽时间片即降级，I/O 密集靠等待时长保高优先级，定时器防饥饿；导出调度日志画甘特图验证响应优于 RR。</p>
             <div class="work-tags"><span class="tag">C</span><span class="tag">XV6</span><span class="tag">MLFQ</span><span class="tag">内核开发</span><span class="tag">Python可视化</span></div>
           </div>
         </article>
@@ -898,7 +898,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">互动媒体</p>
             <h3 class="work-title"><a href="monogatari-map.html">《物语系列》设定深挖全景图</a></h3>
-            <p class="work-desc">制作《物语系列》设定考据全景图，用 HTML5 与 JavaScript 实现可拖拽关系网络图、角色旅程时间线和多视图导航。以斧乃木余接为起点梳理 2012–2019 十二部间的设定母题，通过拖拽与视图切换验证跨作品设定的查找路径。</p>
+            <p class="work-desc">《物语系列》设定考据全景图：HTML5 与 JavaScript 做可拖拽关系网、角色时间线与多视图导航；以斧乃木余接为起点梳理 2012–2019 十二部间的设定母题。</p>
             <div class="work-tags"><span class="tag">HTML5</span><span class="tag">SVG</span><span class="tag">JavaScript</span><span class="tag">数据可视化</span><span class="tag">互动叙事</span></div>
           </div>
         </article>
@@ -911,7 +911,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">互动媒体</p>
             <h3 class="work-title"><a href="sales-dashboard.html">全球游戏销量数据看板</a></h3>
-            <p class="work-desc">用 ECharts 做了一个覆盖 1980–2020 年全球游戏销量的交互看板，支持年份、地区、品类三维筛选联动。筛选后 5 个 KPI 实时刷新，并用 5 种图表交叉对比销量差异。</p>
+            <p class="work-desc">ECharts 交互看板，覆盖 1980–2020 全球游戏销量，年份、地区、品类三维筛选联动；筛选后 5 个 KPI 实时刷新，5 种图表交叉对比差异。</p>
             <div class="work-tags"><span class="tag">数据可视化</span><span class="tag">ECharts</span><span class="tag">交互式看板</span><span class="tag">游戏行业</span></div>
           </div>
         </article>
@@ -924,7 +924,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">互动媒体</p>
             <h3 class="work-title"><a href="pulse-field.html">《脉冲星场》交互式声景生成器</a></h3>
-            <p class="work-desc">开发单文件交互式声景生成器：触碰夜空点亮星尘并实时合成音符，左右定音高、上下定力度。内置四类合成音色与自走作曲模式，可用 Web Audio 与 Canvas 2D 在浏览器直接验证音画交互效果。</p>
+            <p class="work-desc">单文件声景生成器：触碰夜空点亮星尘并实时合成音符，左右定音高、上下定力度；内置四类音色与自走模式，纯 Web Audio 与 Canvas 2D 可直接验证。</p>
             <div class="work-tags"><span class="tag">Web Audio</span><span class="tag">Canvas 2D</span><span class="tag">生成式艺术</span><span class="tag">音画交互</span></div>
           </div>
         </article>
@@ -937,7 +937,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title"><a href="星尘捕手.html">《星尘捕手》交互式收集游戏</a></h3>
-            <p class="work-desc">接星辰、躲流星，一条规则讲完玩法，把功夫全放在反馈密度上：吸入动画、粒子爆裂、屏幕震动，连击每 5 次提倍率。音效全部用 Web Audio 实时合成，零采样，验证了不用素材库也能撑起一套完整的听觉反馈。</p>
+            <p class="work-desc">一条规则讲完玩法——接星辰、躲流星，功夫全放在反馈密度：吸入动画、粒子爆裂、屏幕震动，连击每 5 次提倍率；音效全部 Web Audio 实时合成，零采样。</p>
             <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Canvas 2D</span><span class="tag">Web Audio</span><span class="tag">粒子系统</span><span class="tag">程序化音频</span></div>
           </div>
         </article>
@@ -976,7 +976,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">互动媒体</p>
             <h3 class="work-title"><a href="https://github.com/duyv0826/living-media-art" target="_blank" rel="noopener">《生生不息》互动媒体艺术游戏</a></h3>
-            <p class="work-desc">玩家作为生态中的一股能量参与演化，能影响方向但决定不了任何生命细节。作品围绕「放手的控制」展开设计，用生成式音频与自动演化系统在 HTML5 平台上验证玩家干预与系统自主性之间的边界。</p>
+            <p class="work-desc">玩家作为生态里的一股能量参与演化：能影响方向，决定不了任何生命细节。围绕「放手的控制」，用生成式音频与自动演化在 HTML5 上验证干预与自主的边界。</p>
             <div class="work-tags"><span class="tag">生成式音频</span><span class="tag">自动演化</span><span class="tag">互动媒体</span><span class="tag">HTML5</span></div>
           </div>
         </article>
@@ -989,7 +989,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">系统工程</p>
             <h3 class="work-title"><a href="https://github.com/duyv0826/co-desk" target="_blank" rel="noopener">Co-Desk 联机共创自习桌</a></h3>
-            <p class="work-desc">把「一个人自习太孤独」的观察落成功能：同步的不是聊天，而是同伴座位、专注状态和番茄钟剩余时间，让在场感可见。用 Electron + React + FastAPI + WebSocket + SQLite 实现双客户端联机，10 项断言全部通过。</p>
+            <p class="work-desc">同步的不是聊天，而是同伴座位、专注状态与番茄钟剩余时间，让在场感可见。Electron + React + FastAPI + SQLite 双端联机，10 项断言全过。</p>
             <div class="work-tags"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span><span class="tag">SQLite</span></div>
           </div>
         </article>
@@ -1015,7 +1015,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title">Mometa（UE5 卡牌游戏）· 手牌交互与难度调参</h3>
-            <p class="work-desc">定好“一场战斗＝一份牌库、打出即撕、战后复原”的节奏骨架，用逐层采样把抽牌曲线从每回合 1 张改成 2/3/3。验证后确认：8 张常驻散落中只有 3–4 张可读，横排的空间记忆支撑盲操作，散落仅保留检视态。</p>
+            <p class="work-desc">定下「一场战斗＝一副牌库、打出即撕、战后复原」的骨架，用逐层采样把抽牌从每回合 1 张改成 2/3/3；8 张常驻里只有 3–4 张可读，横排空间记忆支撑盲操作。</p>
             <div class="work-tags"><span class="tag">UE5</span><span class="tag">UMG</span><span class="tag">交互设计</span><span class="tag">高保真原型</span><span class="tag">自动化验收</span><span class="tag">逐层采样</span><span class="tag">难度曲线</span><span class="tag">原型先行</span></div>
           </div>
         </article>
@@ -1200,7 +1200,7 @@ const WORKS = [
     status: '可试玩',
     tags: ['HTML5', 'Canvas 2D', '氛围探索', '弱目的性', '策略仿真', '关卡引导'],
     cover: 'assets/work-00-keyart.jpg',
-    desc: '去掉任务清单、箭头和进度条后，引导全部做进关卡：洋流力场决定读流取道，异光摆位控制注意力落点，岔路结构决定路线选择。用 5 档 bot 跑 220 局仿真验证：读流取道达 3.91 异光/100s，比硬推路线高 2.7 倍。',
+    desc: '去掉清单与进度条，引导全做进关卡：洋流定读流取道、异光摆位定注意力、岔路定路线。5 档 bot 跑 220 局：读流取道 3.91 异光/100s，是硬推的 2.7 倍。',
     detail: 'HTML5 Canvas 写的弱目的性氛围原型，与《澳里·光景》在同一条自变量轴（目的性／控制权）上处于两个极值。配套跑了一组策略仿真：5 档 bot × 220 局 × 120 秒，读流取道策略拿到 3.91 异光/100s，是狂推策略的 2.7 倍——赢的策略与设计意图一致，输的则相反。这条验证路径不依赖眼动仪等生理设备，不需要被试，也不需要实验室排期。',
     story: ["弱目的性氛围原型：没有目标、没有失败、没有计时，光尘在洋流里漂，玩家骑着急流点亮异光。", "身份是设计对照案例（design contrast case）：与《澳里·光景》同作者、同一条自变量轴上的两个极值，而非简单对照组。", "用 5 档策略 bot × 220 局仿真把「这样设计成不成立」变成可以跑出来看的数；赢的策略恰好验证设计意图。"],
     figure: {
@@ -1236,7 +1236,7 @@ const WORKS = [
     status: '开发中',
     tags: ['Unity', 'C#', '氛围探索', '弱目的性设计', '澳门老城纹样', '无头仿真', '420 局引导消融', '3000 局节奏基线', '204 自动化测试'],
     cover: 'assets/work-18.jpg',
-    desc: '用引导消融替代提示堆叠，420 局验证只留方位提示时收齐率从 10% 升到 100%，用时从 95.3 秒降到 9.7 秒，追加距离或规划提示不再改善。另跑 3000 局节奏基线测得单空间中位 10.6 秒，离 3–6 分钟目标差 17–34 倍，判断为场地尺度上限，调参无法弥补；玩家侧反馈待验证。',
+    desc: '只留方位：420 局消融收齐率 10%→100%、用时 95.3→9.7 秒；3000 局基线单空间 10.6 秒，距 3–6 分钟差 17–34 倍，玩家侧未验证。',
     detail: '澳门科技大学互动媒体艺术（游戏设计方向）的学位作品，Unity 氛围探索游戏，目前开发中。核心研究问题：设计者放进去的引导，有没有被玩家接到。工程现状：79 个自研脚本、一万五千余行，204 个自动化测试（EditMode 201 + PlayMode 3）全部通过，提交历史在 GitHub 可查。已搭建无头仿真、叙事导演与谜题状态机，把游戏当作可验证的系统来做——设计决策用数据检验。 首批引导验证仿真已跑完 420 局（7 条件 × 60 seeds × 120 秒，无需打开编辑器，0.2 秒出全部结果）：只留方位信息时，收齐全部碎片的比例从 10% 升到 100%，用时中位从 95.3 秒降到 9.7 秒；再补上距离数字（9.59s vs 9.63s），或让 bot 预先规划整张图并配减速（9.63s vs 12.68s），都没有进一步提升。需要说明边界：这是 bot 的行为，不是玩家的行为——它说明引导信息在理想执行下能达到什么，不能说明玩家有没有接住。 另一组 3000 局仿真（3 策略 × 1000 seeds，1.3 秒跑完）测的是节奏而非引导：单空间 10.6 秒、整局 31.8 秒，与 GDD 写的 3–6 分钟／10–20 分钟目标差 17–38 倍；几何上 18×12 的场地斜穿一次只要 6.4 秒，凑 180 秒得走 28 趟对角线，所以缺口靠调整碎片数补不回来，只能改计时口径。这组数据还暴露一条结构性事实：「攒够 8 块再连按 R」100% 能通关——零松弛经济下，收·收·拼的节奏只有建议、没有强制力。已有内容模块：Tap 点击回应 / Hum 哼鸣互动 / Companion AI 同伴 / 碎片发光三态（可收集 / 聚焦 / 提示信标）/ 方位距离文案 / 记忆墙。',
     story: ["学位作品：Unity 氛围探索游戏，把任务清单、数值和进度条全部拿掉，研究弱目的性设计下「引导是否抵达玩家」。", "题材取自澳门老城的招牌、窗花与瓷砖纹样；记忆墙是叙事核心，碎片发光与哼鸣构成非语言交互。", "工程纪律：79 个自研脚本、204 个自动化测试全部通过、GitHub 提交历史完整可查；配套低目的性 HTML5 原型《微光原野》与 5 档策略 bot × 220 局仿真验证设计意图。"],
     ai: {title: 'AI 使用说明', paras: [
@@ -1273,7 +1273,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Unity', 'C#', 'Aseprite', '时间回溯', '关卡梯度', '关卡白盒'],
     cover: 'assets/work-1.jpg',
-    desc: '用 Unity 和 C# 开发时间回溯解谜，回溯窗口设 5 秒并规定可保留的状态。先做 L1 白盒和四段教学梯度，验证关卡梯度成立后才叠内容；程序与像素美术（Aseprite）均由一人完成。',
+    desc: '时间回溯解谜，回溯窗口定 5 秒并规定哪些状态可留。先在 L1 白盒跑通四段教学梯度，确认梯度成立才叠关卡；程序与像素美术（Aseprite）一人完成。',
     link: 'chrono-web.html',
     linkLabel: '▶ 试玩同机制 Web 版',
     note: '线上试玩是同一机制的 Web 移植（NO.08）：帧级状态环形缓冲、死亡自动回溯 2.5 秒、R 手动回溯 3 秒，含移动平台、尖刺与计时统计，支持移动端触控。Unity 原版为本地工程，未提供在线演示。',
@@ -1293,7 +1293,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'Pygame', '行为树', '项目管理'],
     cover: 'assets/work-6.jpg',
-    desc: '用 Python + Pygame 开发横版肉鸽游戏，敌人密度与攻击频率随玩家血量、失误率实时调整难度。作为 4 人团队负责人，用 Trello 把任务拆到可执行粒度，按期完成交付。',
+    desc: '横版肉鸽：敌人密度与攻击频率随血量、失误率实时调整。作为 4 人团队负责人，用 Trello 把任务拆到可执行粒度，按期交付可玩版本。',
     detail: '设计 AI 敌人行为树，实现基于玩家操作习惯的动态难度调整；担任项目负责人，使用 Trello 协调 4 人团队任务分配，按时交付完整可玩版本。',
     story: ["4 人团队项目，担任负责人：用 Trello 拆分任务、跟进里程碑，协调美术与程序进度，按期交付可玩版本。", "负责 AI 系统：为敌人设计行为树（巡逻 / 追击 / 攻击 / 逃跑的状态迁移），并实现基于玩家操作习惯的动态难度——根据生命值、失误率等指标实时调整敌人密度与攻击频率。", "内测反馈支持「AI 难度自适应」对留存的正向作用。"]
   },
@@ -1326,7 +1326,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'YOLOv8', 'OpenCV', '数据增强'],
     cover: 'assets/work-5.jpg',
-    desc: '采集 700 张正样本和 400 张易混淆车型反样本，训练 YOLOv8 区分 SU7 与外观相似车型。对比 nano(3M) 与 small(11M) 两种规模后确认：小样本下 nano 的性价比更高。',
+    desc: '700 张正样本加 400 张易混负样本训练 YOLOv8，区分 SU7 与相近车型；对比 nano（3M）与 small（11M）确认：小样本下 nano 性价比更高。',
     detail: '采用"正反样本"策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），90/5/5 划分；对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数），640×640 输入、300 轮训练，验证小数据集下 nano 模型已达最优性价比；导出 ONNX 解除框架依赖，支持边缘设备实时部署。',
     story: ["目标是在资源受限的边缘设备上实时识别小米 SU7 车型。采用「正反样本」策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），按 90/5/5 划分训练 / 验证 / 测试。", "对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数）两个模型：统一 640×640 输入、300 轮训练，验证小数据集下 nano 模型已达到最优性价比。", "导出 ONNX 解除框架依赖，支持跨平台边缘部署，为「小样本 + 轻量模型」的落地方案提供完整链路。"]
   },
@@ -1337,7 +1337,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'Socket', 'RTSP/RTP', '多线程'],
     cover: 'assets/work-4.jpg',
-    desc: '基于 Python Socket 与多线程实现 RTSP/RTP 流媒体服务器，不依赖现成库：先画出五个核心命令的状态迁移图，再照图实现协议逻辑。用 FFplay 和 VLC 实测，延迟低于 200ms、稳定跑满 30FPS。',
+    desc: '不依赖现成库：先画五个核心命令的状态迁移图，再用 Python Socket 与多线程照图实现 RTSP/RTP；FFplay、VLC 实测 <200ms、30FPS。',
     detail: '独立从零构建支持多客户端连接的 RTSP 服务器，完整实现 OPTIONS、DESCRIBE、SETUP、PLAY、TEARDOWN 核心命令；设计会话管理机制，动态生成符合标准的 SDP 描述文件，通过 FFplay/VLC 验证，延迟 <200ms、帧率 30FPS。',
     story: ["从零实现 RTSP 流媒体服务器（不依赖现成库），完整实现 OPTIONS、DESCRIBE、SETUP、PLAY、TEARDOWN 五个核心命令，支持多客户端并发连接。", "设计会话管理机制，为每个会话动态生成符合标准的 SDP 描述文件；基于 Socket + 多线程处理并发，用 FFplay / VLC 实测验证：延迟 <200ms、30FPS 稳定传输。", "可复现的验证链：五个命令按 RFC 状态迁移逐条对齐，每个会话独立生成 SDP，并发靠 Socket + 多线程；FFplay 与 VLC 两套播放器交叉拉流都通过。这两项读数是播放端观察值，只覆盖「能播、稳定不卡」这一层，不含公网带宽波动与丢包。"]
   },
@@ -1348,7 +1348,7 @@ const WORKS = [
     status: '可试玩',
     tags: ['HTML5', 'Canvas', 'JavaScript', '时间回溯', '关卡白盒'],
     cover: 'assets/work-7.jpg',
-    desc: '用 5 秒环形缓冲记录状态，替代存档系统——试错窗口就那么长。死亡自动倒带 2.5 秒、按 R 手动回溯 3 秒，跑 20 局白盒关卡后定为 30 秒内看懂核心循环的节奏，点开即玩。',
+    desc: '用 5 秒环形缓冲代替存档——试错窗口就值这么长。死亡自动倒带 2.5 秒、按 R 手动回 3 秒；跑 20 局白盒后把「30 秒内看懂核心循环」定为节奏目标。',
     detail: '将《Chrono Loop》的时间回溯核心机制移植为 Web 可玩原型：按帧记录角色状态（最多 5 秒），死亡后自动回溯或按 R 手动回溯 3 秒，倒带期间呈现残影拖尾与回流光点。关卡包含移动平台、尖刺陷阱与计时统计，用于展示「试错—倒带—重来」的核心玩法循环，可通过 HTML5 直接试玩。',
     story: ["把《Chrono Loop》的时间回溯核心机制移植为浏览器可玩原型，用 Web 端验证「试错—倒带—重来」玩法循环的可行性。", "实现按帧状态记录：角色位置写入 5 秒环形缓冲，死亡后自动回溯 2.5 秒（2 倍速倒带），R 键可手动回溯 3 秒，倒带期间呈现残影拖尾与回流光点粒子；关卡含移动平台、尖刺陷阱与 EXIT 终点。", "开发中修复了历史耗尽兜底、按键残留等边界问题，并补充移动端触控虚拟按键与画布自适应，让面试官在手机上也能直接试玩。"],
     figure: {
@@ -1366,7 +1366,7 @@ const WORKS = [
     status: '已完成',
     tags: ['C', 'XV6', 'MLFQ', '内核开发', 'Python可视化'],
     cover: 'assets/work-8.jpg',
-    desc: '在 XV6 内核中把默认 Round-Robin 调度替换为三级 MLFQ：CPU 密集进程耗尽时间片即降级，I/O 密集进程靠等待时长保持高优先级，并用定时器防饥饿；导出调度日志生成甘特图，验证交互型进程响应优于 RR。',
+    desc: '在 XV6 内核把默认 RR 换成三级 MLFQ：CPU 密集耗尽时间片即降级，I/O 密集靠等待时长保高优先级，定时器防饥饿；导出调度日志画甘特图验证响应优于 RR。',
     detail: '本科毕业设计，在 XV6 内核上实现 MLFQ 调度器并做可视化分析。直接修改内核源码（proc.h / proc.c / trap.c），在进程控制块中新增 queuelevel（0–2 优先级）、ticksinqueue、wait_ticks 三个字段；完全重写 scheduler()，实现 3 级优先级队列：新进程默认进入 Q0，CPU 密集型进程用完时间片后自动降级，I/O 密集型进程因频繁等待而保留高优先级；另基于定时器实现 anti-starvation 机制，防止低优先级进程饥饿。 验证部分：构建 Python 可视化框架，从系统日志生成甘特图（MLFQ 降级过程）与对比柱状图（CPU vs I/O 优先级保留），实验对比显示 MLFQ 对交互型进程的响应速度优于默认 Round-Robin。',
     story: ["本科毕业设计：在 XV6 教学内核中从零实现多级反馈队列（MLFQ）调度器，替换默认 Round-Robin。", "扩展进程控制块新增 queuelevel（0–2 优先级）、ticksinqueue、wait_ticks 字段，完全重写 scheduler()：新进程默认进入 Q0，CPU 密集型进程用完时间片自动降级，I/O 密集型进程因频繁等待保留高优先级，并引入基于定时器的防饥饿机制。", "构建 Python 可视化框架，从真实调度日志生成 MLFQ 降级甘特图与 CPU / I/O 优先级对比图，实验验证 MLFQ 对交互型进程的响应速度显著优于 Round-Robin。"]
   },
@@ -1377,7 +1377,7 @@ const WORKS = [
     status: '可试玩',
     tags: ['HTML5', 'SVG', 'JavaScript', '数据可视化', '互动叙事'],
     cover: 'assets/work-9.jpg',
-    desc: '制作《物语系列》设定考据全景图，用 HTML5 与 JavaScript 实现可拖拽关系网络图、角色旅程时间线和多视图导航。以斧乃木余接为起点梳理 2012–2019 十二部间的设定母题，通过拖拽与视图切换验证跨作品设定的查找路径。',
+    desc: '《物语系列》设定考据全景图：HTML5 与 JavaScript 做可拖拽关系网、角色时间线与多视图导航；以斧乃木余接为起点梳理 2012–2019 十二部间的设定母题。',
     detail: '以「从斧乃木余接出发的一次长线考据」为主线，把《物语系列》的设定梳理成三块可交互内容：余接的旅程，用时间线串起角色出场与关键事件；制造者—被造者母题，做成可拖拽的 SVG 关系网络图，节点可自由拖动、连线展示角色关系，可重置布局；2012–2019 关键时间线，将全系列作品发布与剧情节点对照排列。8 位主要角色头像可快捷跳转到对应板块。全部事实经日文一手资料查证。单文件 HTML，内嵌角色立绘，离线可玩。',
     story: ["以「从斧乃木余接出发的一次长线考据」为叙事主线的互动作品，三视图结构：角色旅程时间线、制造者—被造者关系网络图、2012–2019 全系列时间线。", "关系网络图用 SVG 实现节点自由拖拽与连线展示，支持重置布局；8 位主要角色头像可快捷跳转对应板块，全部事实来自日文一手资料查证。", "单文件 HTML、内嵌角色立绘，离线可玩，把「设定考据」做成可以浏览与探索的互动空间。"],
     link: 'monogatari-map.html'
@@ -1389,7 +1389,7 @@ const WORKS = [
     status: '已完成',
     tags: ['数据可视化', 'ECharts', '交互式看板', '游戏行业'],
     cover: 'assets/work-10.jpg',
-    desc: '用 ECharts 做了一个覆盖 1980–2020 年全球游戏销量的交互看板，支持年份、地区、品类三维筛选联动。筛选后 5 个 KPI 实时刷新，并用 5 种图表交叉对比销量差异。',
+    desc: 'ECharts 交互看板，覆盖 1980–2020 全球游戏销量，年份、地区、品类三维筛选联动；筛选后 5 个 KPI 实时刷新，5 种图表交叉对比差异。',
     detail: '以 16,327 款销量 ≥10 万套的游戏数据为基础，做成一个可交互的数据看板。筛选由三个维度联动组成：年份区间滑块、地区（北美/欧洲/日本/其他）、品类（Action/Adventure 等 12 类），任何一处调整，全部 KPI 和图表都会实时刷新。图表共 5 种：年度销量趋势堆叠面积图（可切换分线对比）、地区销量占比环形图、品类销量对比条形图、平台销量排名等，配深色游戏风格视觉与响应式布局。数据口径在页面底部有明确标注。',
     story: ["基于 16,327 款销量 ≥10 万套的游戏数据构建的交互式分析看板，覆盖 1980–2020 年。", "年份区间滑块 + 地区（北美 / 欧洲 / 日本 / 其他）+ 品类（12 类）三维筛选联动，所有 KPI 与图表实时刷新；年度趋势堆叠面积图（可切换分线对比）、地区占比环形图、品类对比条形图、平台排名等 5 种可视化交叉验证。", "深色游戏风格视觉、响应式布局，数据口径透明标注于页面底部，保证结论可追溯。"],
     link: 'sales-dashboard.html',
@@ -1403,7 +1403,7 @@ const WORKS = [
     status: '可试玩',
     tags: ['Web Audio', 'Canvas 2D', '生成式艺术', '音画交互'],
     cover: 'assets/work-11.jpg',
-    desc: '开发单文件交互式声景生成器：触碰夜空点亮星尘并实时合成音符，左右定音高、上下定力度。内置四类合成音色与自走作曲模式，可用 Web Audio 与 Canvas 2D 在浏览器直接验证音画交互效果。',
+    desc: '单文件声景生成器：触碰夜空点亮星尘并实时合成音符，左右定音高、上下定力度；内置四类音色与自走模式，纯 Web Audio 与 Canvas 2D 可直接验证。',
     detail: '一款以「深空仪器」为概念的声景生成器。用户点击或拖动画布，生成粒子星尘与实时合成音：横坐标映射 A 小调五声音阶音高，纵坐标映射力度，青/紫/品/金四相色随音符轮转。内置 92 BPM 巡航作曲器（i–VI–III–VII 和声进行），底鼓/踩镲/贝斯/旋律四轨以音频时钟 lookahead 调度，音画严格同步。声音全部由原生 Web Audio 合成，零采样依赖，配合 Canvas 2D 粒子系统，单文件零依赖。静音开关常驻，尊重 reduced-motion，适配移动端触控，支持 ?demo=1 无声预览模式。',
     story: ["以「深空仪器」为概念的交互式声景生成器：点击 / 拖动夜空生成粒子星尘并实时合成音符，横坐标映射 A 小调五声音阶音高、纵坐标映射力度，四相色随音符轮转。", "内置 92BPM 巡航作曲器（i–VI–III–VII 和声进行），底鼓 / 踩镲 / 贝斯 / 旋律四轨以音频时钟 lookahead 调度，音画严格同步；全部声音由 Web Audio 原生合成，零采样依赖。", "单文件零依赖，静音开关常驻、尊重 reduced-motion、移动端触控适配，支持 ?demo=1 无声预览模式。"],
     link: 'pulse-field.html',
@@ -1416,7 +1416,7 @@ const WORKS = [
     status: '可试玩',
     tags: ['HTML5', 'Canvas 2D', 'Web Audio', '粒子系统', '程序化音频'],
     cover: 'assets/work-12.jpg',
-    desc: '接星辰、躲流星，一条规则讲完玩法，把功夫全放在反馈密度上：吸入动画、粒子爆裂、屏幕震动，连击每 5 次提倍率。音效全部用 Web Audio 实时合成，零采样，验证了不用素材库也能撑起一套完整的听觉反馈。',
+    desc: '一条规则讲完玩法——接星辰、躲流星，功夫全放在反馈密度：吸入动画、粒子爆裂、屏幕震动，连击每 5 次提倍率；音效全部 Web Audio 实时合成，零采样。',
     detail: '以「接住坠落星辰」为核心循环的休闲街机游戏：用鼠标或触屏控制泡泡，接住金色星辰累计连击与得分，青色稀有星辰给高额奖励，碰到红色流星则损失生命；游玩时间越长，星辰生成越密、下落越快。接星时有吸入动画、粒子爆裂和屏幕震动，连击每 5 次提升得分倍率；背景音乐与全部音效由 Web Audio 实时合成，零采样依赖，最高纪录持久化保存在本地。单文件零依赖，支持 ?demo=1 静置预览模式，可直接试玩。',
     story: ["以「接住坠落星辰」为核心循环的休闲街机游戏：控制泡泡接住金色星辰累计连击，青色稀有星辰提供高额奖励，红色流星碰撞损失生命；游玩越久生成越密、下落越快。", "接星伴随吸入动画、粒子爆裂与屏幕震动，连击每 5 次提升得分倍率；背景音乐与全部音效由 Web Audio 实时合成（零采样依赖），最高纪录持久化保存在本地。", "单文件零依赖，支持 ?demo=1 静置预览模式，无需操作即可直接展示画面与音效。"],
     link: '星尘捕手.html',
@@ -1466,7 +1466,7 @@ const WORKS = [
     status: '原型',
     tags: ['生成式音频', '自动演化', '互动媒体', 'HTML5'],
     cover: 'assets/work-15.jpg',
-    desc: '玩家作为生态中的一股能量参与演化，能影响方向但决定不了任何生命细节。作品围绕「放手的控制」展开设计，用生成式音频与自动演化系统在 HTML5 平台上验证玩家干预与系统自主性之间的边界。',
+    desc: '玩家作为生态里的一股能量参与演化：能影响方向，决定不了任何生命细节。围绕「放手的控制」，用生成式音频与自动演化在 HTML5 上验证干预与自主的边界。',
     detail: '一款以自动演化与生成式音频为核心的互动媒体游戏：屏幕中的生灵群落随时间自动演化，玩家通过移动与点击注入能量、引导生长方向；音频随生灵状态实时变化，构成即时反馈。支持多模式切换、声音开关与暂停，围绕生命循环与演化的主题展开。',
     story: ["以「自动演化 + 生成式音频」为核心的互动媒体艺术游戏：屏幕中的生灵群落随时间自动演化，玩家通过移动与点击注入能量、引导生长方向。", "生成式音频随生灵状态实时变化，提供沉浸式反馈；支持多模式切换（1–4）、声音开关（M）与暂停（空格），围绕「生命循环与演化」主题探索交互与生成艺术的边界。", "可核对的交付形态：单个 index.html、零依赖零构建，线上可直接玩；音频随群落状态实时合成，受浏览器自动播放策略约束，需点击后才启用（M 关声、空格暂停、1–4 切模式）。"],
     github: 'https://github.com/duyv0826/living-media-art',
@@ -1479,7 +1479,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Electron', 'React', 'FastAPI', 'WebSocket', 'SQLite'],
     cover: 'assets/work-16.jpg',
-    desc: '把「一个人自习太孤独」的观察落成功能：同步的不是聊天，而是同伴座位、专注状态和番茄钟剩余时间，让在场感可见。用 Electron + React + FastAPI + WebSocket + SQLite 实现双客户端联机，10 项断言全部通过。',
+    desc: '同步的不是聊天，而是同伴座位、专注状态与番茄钟剩余时间，让在场感可见。Electron + React + FastAPI + SQLite 双端联机，10 项断言全过。',
     detail: '人机交互课程项目的可运行版本（MVP）。Electron + React 桌面客户端连接 FastAPI 后端，SQLite 保存任务、房间与专注记录；通过 WebSocket 实时同步房间在线人数、同伴座位、专注状态、当前任务、番茄钟剩余时间、环境音类型与鼓励卡广播。功能包括自习房间列表与自定义房间、账号注册登录（密码哈希）、番茄钟、任务便利贴与拆解、环境音模拟与座位方向试听、鼓励卡轻互动、专注记录统计与自习时间排行榜。后端可部署至 Render 云端实现互联网联机，客户端填入云端地址即可跨设备进入同一房间实时同步。',
     story: ["设计判断：「一个人自习太孤独」是观察，不是功能需求——直觉方案是加聊天，但聊天打断专注、与自习目标冲突；所以同步的不是聊天，是同伴座位、专注状态、番茄钟剩余，让在场感被看见而不制造新的交互负担。全栈独立搭建：Electron + React 桌面端、FastAPI 后端、SQLite 存储。", "核心是 WebSocket 实时同步：房间在线人数、同伴座位、专注状态、番茄钟剩余时间、环境音类型与鼓励卡广播全部实时推送；账号密码哈希存储；后端设计为可部署云端的架构（HTTPS REST + WSS），客户端填入云端地址即可跨设备联机。", "用双客户端模拟脚本做 10 项联机断言（加入 / 同伴列表 / 状态同步 / 心跳 / 广播 / 退出回落）全部通过，并打包 win-x64 分发版。复盘结论：把「后端可云端化」当作设计约束，MVP 阶段就避免本地单机的架构陷阱。"],
     github: 'https://github.com/duyv0826/co-desk'
@@ -1509,7 +1509,7 @@ const WORKS = [
       { src: 'assets/video/mometa-idle-03.mp4', cap: '角色卡 2D 形变 idle · WEN SHENG', layout: 'col' }
     ],
     videoNote: '以上是角色卡立绘与 2D 网格形变动效（呼吸、衣料微动）；手牌散落、按住 Tab 检视、拖拽甩出这几段的实机录屏还没录，交互结论以文字与 6 步自动化验收为准。',
-    desc: '定好“一场战斗＝一份牌库、打出即撕、战后复原”的节奏骨架，用逐层采样把抽牌曲线从每回合 1 张改成 2/3/3。验证后确认：8 张常驻散落中只有 3–4 张可读，横排的空间记忆支撑盲操作，散落仅保留检视态。',
+    desc: '定下「一场战斗＝一副牌库、打出即撕、战后复原」的骨架，用逐层采样把抽牌从每回合 1 张改成 2/3/3；8 张常驻里只有 3–4 张可读，横排空间记忆支撑盲操作。',
     detail: 'Mometa 是 UE5 卡牌游戏，这里记录手牌交互的迭代过程。问题：横排手牌 8 张叠在 1180px 带里每张只露 147px，牌名数值读不全；但「位置=序号」的空间记忆支撑着玩家第三回合后的盲操作。做法是先搭 HTML 高保真原型，验证「网格取位+抖动」的散落布局（纯随机取位会堆成一坨），再落进 UMG——单击翻面、双击出牌、拖拽甩出，位姿数据存在牌上，选中浮层 / 取消归位 / hover 提层三处耦合统一走位姿基线。验证用 6 步自动化验收，把坐标直接喂进线上同一段拖拽代码（验真代码，不是影子实现），6/6 通过，抓出连点翻面吞牌、刷新打断拖拽 2 个真 bug。取舍上，常驻散落被量化否定（可读性、空间记忆、单击被翻面占用、甩出=永久撕牌惩罚过重），最终改为「按住 Tab 检视、松手收回横排」，检视态甩出边界改为扔回牌库而非撕牌；同一套验收在检视态再跑一遍 6/6。 撕牌不是惩罚动画，是这套牌库经济的地基：打出即撕、本战不再回来，一张牌的消耗要在构筑阶段就付过账；同时取消自由弃牌，只保留「手牌超 8 弃回牌库」一条安全阀。一场战斗对应一份牌库，战后整体复原、牌数守恒，下一场从完整牌组重新开局；另给极端构筑留了一个兜底，避免第一层就把伤害牌撕光直接卡死流程。场外还有一条：牌被甩出屏幕会被场上的东西吃掉，直接进撕牌堆、不走出牌结算——惩罚从扣血换成少一张牌，代价落在构筑而不是生命值。 难度不靠手感，靠逐层采样。换图问题修好后第一局就死在最终章第 8 层——最后一章从没在真实敌池下被跑过。先把「每回合抽几张」单独拎出来：给它做一个能钉死起点的验收开关，从同一层同一血量起跑，结论是最后一章每回合只抽 1 张时四局全没过、抽到 3 张时三局全过，于是抽牌数改成 2/3/3；顺手查出两处抽牌配置并存且互相矛盾，统一成单一来源、不一致时打告警。全流程胜率并没有因此翻盘，硬点从最后一章转到第一章：Boss 四局四破，但「打赢就残」——满血进场、打完只剩十几点，换图后没有任何恢复窗口。于是测法从「跑几局看胜负」换成逐层采样：每图每层记进层血量、回合数、战后血量，按角色上限归一化成百分比曲线，对着曲线上真正的凹陷处动刀。改完之后最紧的那一段不再是断崖，最低进层点被抬了十几层，前两回合阵亡归零。边界：Tab 进入 InputComponent 与真人甩牌手感待手验，另绑右键兜底。',
     story: ["节奏先定：一场战斗＝一份牌库、打出即撕、战后复原，这一层锁死了每局的资源密度，手牌怎么摆是它下面的问题。", "问题驱动：横排手牌读牌成本高，但散落成桌面状会不会毁掉「位置=序号」的空间记忆？先做 HTML 高保真原型验证布局算法——4×2 网格取位 + 抖动，纯随机取位会让 8 张牌堆成一坨，这是原型阶段踩出来的坑。", "动作语法与工程落地：单击翻面（ScaleX 压扁换面，不假装 3D）、双击出牌、拖拽甩出（80ms 速度采样 + 落点预测）；位姿守卫保证同一手牌刷新沿用位姿不重散，界面刷新不打断在途拖拽。", "验证：6 步自动化验收 A1–A6 坐标喂入真实代码路径，6/6 通过；抓出连点吞牌（改翻面排队）与刷新断拖（SetHand 作废在途拖拽）2 个真人会遇到的真 bug。", "杀死自己的创意：常驻散落 8 张仅 3–4 张可读、每回合重排抹掉空间记忆、甩出误触即永久撕牌——量化否定后降级为「按住 Tab 检视」态，越界惩罚由撕牌改为回牌库。好看与好用拆成两个状态，出牌永远在横排完成。", "撕牌的经济学：撕掉还能洗回来的话，稀缺性就成了装饰——所以裁定「一场战斗＝一份牌库」，战后整体复原、牌数守恒；同时留一个兜底，压力不变但不会在第 1 层断粮。惩罚按动作语义分级：检视态甩出回牌库，出牌常态甩出进撕牌堆，场外被吃掉直接进撕牌堆——看牌的动作不该被罚，误触也不该悄悄抹掉一张牌。", "难度是采样出来的：把「跑几局看胜负」换成「逐层记进层血量、回合数、战后血量」，按角色上限归一化成曲线，才知道真正紧的是哪一段——不是最后一章，是第一章的「打赢就残」。改完最紧的那一段从断崖变缓坡，最低进层点抬了十几层，前两回合阵亡归零。"],
     figure: {
