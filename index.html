@@ -1677,7 +1677,7 @@ const WORKS_EN = {
     type: 'Interactive Media',
     status: 'Completed',
     tags: ['Python', 'Socket', 'RTSP/RTP', 'Multithreading'],
-    desc: 'No ready-made library: diagram the five core commands' state transitions first, then implement RTSP/RTP from that diagram in Python sockets and threads. FFplay and VLC measure <200ms at 30FPS.',
+    desc: 'No ready-made library: diagram the five core commands’ state transitions first, then implement RTSP/RTP from that diagram in Python sockets and threads. FFplay and VLC measure <200ms at 30FPS.',
     detail: 'Built an RTSP server from scratch supporting multiple clients, fully implementing OPTIONS, DESCRIBE, SETUP, PLAY, and TEARDOWN. Designed session management and dynamically generated standard-compliant SDP descriptions. Validated with FFplay and VLC: latency under 200ms at 30FPS.',
     story: ['An RTSP server from scratch (no ready-made libraries): OPTIONS, DESCRIBE, SETUP, PLAY, TEARDOWN fully implemented, multi-client concurrency supported.', 'Session management with per-session standards-compliant SDP generation; Socket + threads for concurrency; verified with FFplay and VLC: <200ms latency, stable 30FPS.', 'A reproducible verification chain: five commands aligned to RFC state transitions one by one, independent SDP per session, two players cross-checking the stream. These readings are player-side observations covering “plays, stable, no stalls” — not claims about public-network bandwidth or packet loss.']
   },
@@ -1695,7 +1695,7 @@ const WORKS_EN = {
     type: 'Systems Engineering',
     status: 'Completed',
     tags: ['C', 'XV6', 'MLFQ', 'Kernel Development', 'Python Visualization'],
-    desc: 'XV6's default RR swapped for a three-level MLFQ: CPU-bound demotes after its slice, I/O-bound holds priority on wait time, a timer prevents starvation; exported Gantt charts show response beating RR.',
+    desc: 'XV6’s default RR swapped for a three-level MLFQ: CPU-bound demotes after its slice, I/O-bound holds priority on wait time, a timer prevents starvation; exported Gantt charts show response beating RR.',
     detail: 'Modified the XV6 kernel (proc.h / proc.c / trap.c) in an undergraduate capstone to extend the process control block with queuelevel (priority 0-2), ticksinqueue, and wait_ticks, and rewrote scheduler() to implement a 3-level priority queue. New processes enter Q0; CPU-bound processes demote after their time slice, while I/O-bound processes keep high priority through frequent waiting, and a timer-based anti-starvation rule shields low-priority processes. A Python visualization generated MLFQ demotion Gantt charts and CPU/IO priority-retention bar charts from system logs. Scheduling-log comparison showed MLFQ improving interactive process response speed over default Round-Robin, not a real-workload stress test.',
     story: ['Undergraduate capstone: implemented a multi-level feedback queue scheduler from scratch in the XV6 teaching kernel, replacing default Round-Robin.', 'Extended the process control block with queuelevel (0–2), ticksinqueue and wait_ticks; rewrote scheduler(): new processes enter Q0, CPU-bound processes demote after their slice, I/O-bound processes keep priority through frequent waiting, with timer-based anti-starvation.', 'A Python visualization framework turns real scheduling logs into MLFQ demotion Gantt charts and CPU/IO priority comparisons; experiments confirm significantly better interactive response than Round-Robin.']
   },
