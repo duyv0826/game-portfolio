@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>开发过程 · 设计思路 — 洪昺森作品集附册</title>
 <meta name="description" content="洪昺森作品集附册：20 篇广度作品的开发过程与设计思路，每篇含概述、开发过程、设计思路与复盘，记下做过什么、为什么那样做。">
@@ -122,9 +123,13 @@ footer a{color:var(--accent);}
   .hero{padding:54px 0 40px;}
   .toc .grid{grid-template-columns:1fr;}
 }
+
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--accent,#F0B24B);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
 <header class="site">
   <div class="navbar">
     <div class="brand">HONG BINGSEN · <b>DEV NOTES</b></div>
@@ -134,6 +139,8 @@ footer a{color:var(--accent);}
     </nav>
   </div>
 </header>
+
+<main id="main">
 
 <section class="hero">
   <div class="wrap">
@@ -705,6 +712,7 @@ footer a{color:var(--accent);}
   <p>洪昺森 · 互动媒体艺术 / 游戏设计作品集附册 · <a href="index.html">返回主作品集 →</a></p>
   <p style="margin-top:6px;font-size:12px;letter-spacing:.14em;font-family:var(--font-display);">DEV NOTES · © 2026 HONG BINGSEN · M.U.S.T.</p>
 </footer>
+</main>
 </body>
 </html>
 

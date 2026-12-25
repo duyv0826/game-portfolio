@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/%E6%98%9F%E5%B0%98%E6%8D%95%E6%89%8B.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>星尘捕手 · Stardust Catcher</title>
 <meta name="description" content="移动端休闲小游戏 Web 版：拖动光梭承接坠落的星屑，连击加倍、流星扣血，单文件 HTML5 Canvas 实现，无外部依赖。">
@@ -15,9 +16,15 @@
   /* 视觉隐藏：仅供读屏与检索识别页面主题，不影响画面 */
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
     overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--accent,#F0B24B);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<main id="main">
 <h1 class="sr-only">星尘捕手 · Stardust Catcher</h1>
 <canvas id="game" aria-label="星尘捕手游戏画布：拖动光梭承接坠落的星屑，避开流星"></canvas>
 <script>
@@ -494,5 +501,6 @@ function frame(ts){
 if (DEMO) setupDemo();
 requestAnimationFrame(frame);
 </script>
+</main>
 </body>
 </html>

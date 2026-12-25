@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/pulse-field.html">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="脉冲星场 PULSE FIELD —— 交互式声景生成器：触碰夜空，每一次落点都是一颗星，也是一声音符。Web Audio + Canvas 实时合成，单文件。">
 <title>脉冲星场 · PULSE FIELD</title>
@@ -121,9 +122,15 @@
   @media (prefers-reduced-motion:reduce){
     #overlay{transition:none}
   }
+
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--accent,#F0B24B);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<main id="main">
   <canvas id="stage" aria-label="脉冲星场交互画布"></canvas>
 
   <!-- HUD -->
@@ -691,5 +698,6 @@ setInterval(() => {
   requestAnimationFrame(tick);
 })();
 </script>
+</main>
 </body>
 </html>

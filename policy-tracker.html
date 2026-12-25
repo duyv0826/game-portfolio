@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/policy-tracker.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>官方定价页 · 变更追踪｜价格改了，页面会先说</title>
 <meta name="description" content="每天抓 5 个 AI 官方定价页，抽出带数字的价格、额度与期限句，与上一版逐句比对，把新增与消失的写进时间线。抓取失败会标红，不静默跳过。">
@@ -106,9 +107,13 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   .col-vendor,.col-time{display:none}
   .ev-h .delta{margin-left:0}
 }
+
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--accent,#F0B24B);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
 <div class="wrap">
 
 <header>
@@ -122,6 +127,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <span class="tag">抓不到就标红</span>
   </div>
 </header>
+
+<main id="main">
 
 <div class="kpis">
   <div class="kpi"><div class="k">追踪的官方页</div><div class="v" id="k-src">—</div><div class="n">每页只留价格与额度句</div></div>
@@ -318,5 +325,6 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     });
 })();
 </script>
+</main>
 </body>
 </html>
