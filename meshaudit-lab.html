@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MeshAudit · 代码化 3D 游戏资产下游可用性审计实验室</title>
 <meta name="description" content="7 维离线 glTF/OBJ 游戏资产下游可用性审计实验室：只读实测 8 个真实街区 GLB 与 5 档 Scene-as-Code 对照实验，纯原生 Canvas 3D 零 CDN 运行。">
 <meta property="og:type" content="website">
@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/meshaudit-lab.html">
 <meta property="og:image" content="https://duyv0826.github.io/game-portfolio/assets/work-22.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/meshaudit-lab.html">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
 :root{
@@ -150,23 +151,27 @@ td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .clickable-row{cursor:pointer}
 .clickable-row:hover{background:var(--surface-2)}
 footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--gold);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
 <div class="wrap">
   <header>
     <div>
-      <div class="crumb"><a href="index.html" style="color:var(--muted);text-decoration:none;">← 作品集</a> / <a href="开发过程与设计思路.html#w20" style="color:var(--muted);text-decoration:none;">设计附册</a> / MeshAudit</div>
+      <nav class="crumb" aria-label="面包屑导航"><a href="index.html" style="color:var(--muted);text-decoration:none;">← 作品集</a> / <a href="开发过程与设计思路.html#w20" style="color:var(--muted);text-decoration:none;">设计附册</a> / MeshAudit</nav>
       <h1>MeshAudit · <em>代码化 3D 资产</em>下游可用性审计实验室</h1>
       <p class="lede">把「看起来像样」变成「引擎真能用」：基于 7 维量化 Rubric（拓扑、UV、贴地、碰撞代理、DrawCall、内存预算、Scene-as-Code 可编辑性），只读实测 8 个真实 ZCode3D 街区资产与 5 档参数化对照实验（T0–T4）。</p>
     </div>
-    <div class="plat-switch" id="platSwitch">
+    <div class="plat-switch" id="platSwitch" role="group" aria-label="目标平台预算切换">
       <button class="plat-btn active" data-plat="mobile_webgl">Mobile / WebGL</button>
       <button class="plat-btn" data-plat="pc_indie">PC Indie</button>
       <button class="plat-btn" data-plat="aaa_ue5">AAA / UE5</button>
     </div>
   </header>
 
+  <main id="main">
   <div class="kpis" id="kpiRow"></div>
 
   <!-- 核心区域 A: 3D 检视器 + 7 维雷达 -->
@@ -195,7 +200,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--border);font-
           </div>
         </div>
         <div class="canvas-wrap">
-          <canvas id="viewport3d"></canvas>
+          <canvas id="viewport3d" role="img" aria-label="3D 资产交互式检视画布"></canvas>
           <div class="vp-hint">拖拽 360° 旋转 ｜ 滚轮缩放 ｜ 金线=地面网格 ｜ 橙线=凸包碰撞代理</div>
         </div>
         <div class="vp-stats" id="vpStats"></div>
@@ -206,7 +211,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--border);font-
           <strong style="font-size:14px;">7 维能力雷达图</strong>
           <span id="radarBadge" class="pill pill-PASS">—</span>
         </div>
-        <svg id="radarSvg" viewBox="0 0 320 245" width="100%" height="235"></svg>
+        <svg id="radarSvg" viewBox="0 0 320 245" width="100%" height="235" role="img" aria-label="7 维可用性能力雷达图"></svg>
         <div style="font-size:12px;color:var(--faint);font-family:var(--font-mono);margin-top:2px;">缺陷诊断与修复建议</div>
         <div class="issue-list" id="issueList"></div>
       </div>
@@ -227,7 +232,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--border);font-
         </div>
         <div class="slider-row">
           <span style="font-size:12px;color:var(--faint);font-family:var(--font-mono);">T0</span>
-          <input type="range" id="tierSlider" min="0" max="4" step="1" value="2" oninput="updateTierPanel(this.value)">
+          <input type="range" id="tierSlider" min="0" max="4" step="1" value="2" aria-label="Scene-as-Code 档位选择 T0 至 T4" oninput="updateTierPanel(this.value)">
           <span style="font-size:12px;color:var(--faint);font-family:var(--font-mono);">T4</span>
         </div>
         <pre class="codebox" id="tierCode"></pre>
@@ -235,7 +240,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--border);font-
       </div>
       <div class="card">
         <strong style="font-size:14px;">3 套平台预算下的「档位 × 可用性总分」权衡曲线</strong>
-        <svg id="curveSvg" viewBox="0 0 600 280" width="100%" height="268" style="margin-top:8px;"></svg>
+        <svg id="curveSvg" viewBox="0 0 600 280" width="100%" height="268" style="margin-top:8px;" role="img" aria-label="三套平台预算下的档位与可用性权衡曲线"></svg>
       </div>
     </div>
   </section>
@@ -264,6 +269,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--border);font-
       <div id="objStatus" style="margin-top:10px;font-size:13px;color:var(--muted);"></div>
     </div>
   </section>
+  </main>
 
   <footer>
     <span>MeshAudit RTD Lab · 生成自 <code>scripts/procedural_tier_experiment.py</code> 与 <code>results/full_audit_results.json</code></span>

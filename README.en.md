@@ -10,7 +10,7 @@ Personal portfolio of an M.A. candidate in Interactive Media Arts (game design f
 
 ## About
 
-I develop through an AI-assisted workflow, leading design, validation, and integration. My work asks how guidance reaches players under weak-purpose design: in my Degree Project *Aoli*, a Unity atmospheric exploration game, a headless simulation of 420 runs (7 conditions × 60 seeds) showed that directional-only information raised collection rates from 10% to 100% and cut median completion time from 95.3s to 9.7s; the project is backed by 204 passing automated tests. The accompanying HTML5 prototype *Glimmer Field* was validated with 5 strategy bots across 220 simulated runs. My portfolio includes 21 projects across game design, interactive media, data visualization, and systems engineering.
+I develop through an AI-assisted workflow, leading design, validation, and integration. My work asks how guidance reaches players under weak-purpose design: in my Degree Project *Aoli*, a Unity atmospheric exploration game, a headless simulation of 420 runs (7 conditions × 60 seeds) showed that directional-only information raised collection rates from 10% to 100% and cut median completion time from 95.3s to 9.7s; the project is backed by 204 passing automated tests. The accompanying HTML5 prototype *Glimmer Field* was validated with 5 strategy bots across 220 simulated runs. My portfolio includes 22 projects across game design, interactive media, data visualization, and systems engineering.
 
 Education: B.Sc. in Computer Science, Macau University of Science and Technology (2022–2026) → M.A. in Interactive Media Arts, game design focus (since Sept 2026).
 
@@ -29,15 +29,17 @@ Education: B.Sc. in Computer Science, Macau University of Science and Technology
 | --- | --- |
 | Portfolio (22 works, several playable online) | https://duyv0826.github.io/game-portfolio/ |
 | NO.20 VOICE BRAWL case study and web mechanic slice | https://duyv0826.github.io/game-portfolio/voice-brawl.html |
+| NO.21 MeshAudit — Procedural 3D Asset Usability Lab | https://duyv0826.github.io/game-portfolio/meshaudit-lab.html |
 | Degree project page (*Aoli* + *Glimmer Field* playable) | https://duyv0826.github.io/game-portfolio/thesis/ |
-| Dev-process & design-notes appendix (19 essays; w19 English summary) | https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html |
+| Dev-process & design-notes appendix — Chinese (20 essays) | https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html |
+| Dev-process & design-notes appendix — English (20 essays) | https://duyv0826.github.io/game-portfolio/design-notes-en.html |
 | Résumé (PDF) | https://duyv0826.github.io/game-portfolio/resume.pdf |
 | GitHub | https://github.com/duyv0826 |
 | Itch.io | https://duyv0826.itch.io |
 
 Email is not listed in plain text here; use the contact section on the portfolio site.
 
-## Works (NO.00–NO.20)
+## Works (NO.00–NO.21)
 
 ### NO.00 Glimmer Field — Weak-Purpose Prototype
 *Degree Project Companion · Playable*
@@ -239,10 +241,20 @@ A four-person game-design project; the author’s listed contribution is limited
 
 Tags: Unity 6 · FishNet · Vosk · EOS P2P · Voice Interaction · Fighting Design · Playtest Evidence
 
+### NO.21 MeshAudit — Procedural 3D Asset Usability Lab
+*Systems Engineering · Live Tool*
+
+> Translating “looks decent” into “engine-ready”: a 7-axis, 100-point offline audit rubric across Mobile/WebGL, PC Indie, and AAA/UE5 budgets.
+
+A zero-CDN single-file HTML5 Canvas 3D + SVG interactive lab and AI-assisted Python auditing pipeline. The offline auditor parses raw glTF 2.0 JSON chunks alongside `trimesh`/`numpy` geometry, separating hard-edge vertex splits from welded manifold topology so intentional creases are not misflagged as holes; a synthetic defect self-test verifies penalties (clean baseline 92.0 vs defective mesh 64.3). Tested across 8 real street GLBs (exposing low-poly material fragmentation such as `Room_Home.glb`: 292 tris across 12 materials, D5 at 7%, and single-node flattening across 8/8 assets) and a 5-tier T0–T4 Scene-as-Code experiment where enforcing constraints lifts T2 +28.2 pts over T0 while dense T4 (6,656 tris) drops to 78.4 under mobile budgets. Boundary: all scores reflect offline static mesh and glTF structure—no live Unity/UE5 frame-rate, shadow, or lightmap-bake benchmarks.
+
+Tags: glTF 2.0 · 3D Audit · Canvas 3D · Scene-as-Code · Python · RTD Prototype
+Live tool: https://duyv0826.github.io/game-portfolio/meshaudit-lab.html
+
 ## Running locally
 
 Open `index.html` directly in a browser, or serve the folder with `python -m http.server 8000` and visit `http://localhost:8000`.
 
 ---
 
-*Works data lives in the `WORKS` array inside `index.html`. The dev-process appendix (18 essays) is currently available in Chinese only.*
+*Works data lives in the `WORKS` array inside `index.html`. The dev-process appendix (20 essays) is available in both Chinese and English.*

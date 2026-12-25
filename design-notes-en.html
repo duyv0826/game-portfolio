@@ -15,6 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/design-notes-en.html">
 <link rel="icon" href="favicon.ico">
 <link rel="alternate" hreflang="zh-Hans" href="https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html">
 <link rel="alternate" hreflang="en" href="https://duyv0826.github.io/game-portfolio/design-notes-en.html">
@@ -122,13 +123,16 @@ footer a{color:var(--accent);}
   .hero{padding:52px 0 38px;}
   .toc .grid{grid-template-columns:1fr;}
 }
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--accent);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="navbar">
     <div class="brand">HONG BINGSEN · <b>DEV NOTES</b></div>
-    <nav class="links">
+    <nav class="links" aria-label="Primary navigation">
       <a href="index.html?lang=en">← Portfolio</a>
       <a href="#toc">Contents</a>
       <a class="zh" href="开发过程与设计思路.html">中文版</a>
@@ -136,18 +140,19 @@ footer a{color:var(--accent);}
   </div>
 </header>
 
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <p class="kicker">PORTFOLIO APPENDIX · DEV PROCESS &amp; DESIGN REASONING</p>
     <h1>Development &amp; Design Notes<span class="dot">.</span></h1>
-    <p class="sub">Nineteen projects, each split into four parts: what it is, how it was built, the decisions behind it, and what the result actually showed. Written by me, after the build — including the parts that failed.</p>
+    <p class="sub">Twenty projects, each split into four parts: what it is, how it was built, the decisions behind it, and what the result actually showed. Written by me, after the build — including the parts that failed.</p>
     <p class="meta">20 PROJECTS · GAME DESIGN 8 / INTERACTIVE MEDIA 6 / VISUAL RESEARCH 2 / SYSTEMS 4 · <span>2026.12</span></p>
-    <p class="note">Numbering: notes 01–19 map to portfolio entries NO.02–NO.20. The two degree works — NO.00 <em>Glimmer Field</em> and NO.01 <em>Aoli</em> — have their own pages under <a href="thesis/index.html">/thesis</a> and are not included here.</p>
+    <p class="note">Numbering: notes 01–20 map to portfolio entries NO.02–NO.21. The two degree works — NO.00 <em>Glimmer Field</em> and NO.01 <em>Aoli</em> — have their own pages under <a href="thesis/index.html">/thesis</a> and are not included here.</p>
   </div>
 </section>
 
 <div class="wrap">
-<nav class="toc" id="toc">
+<nav class="toc" id="toc" aria-label="Table of contents">
   <p class="toc-title">CONTENTS</p>
   <div class="grid">
     <a href="#w01"><span class="no">01</span>Chrono Loop — time-loop puzzler</a>
@@ -580,6 +585,7 @@ footer a{color:var(--accent);}
 </article>
 
 </div>
+</main>
 
 <footer>
   <p>Bingsen Hong · Interactive Media Arts / Game Design portfolio appendix · <a href="index.html?lang=en">Back to portfolio →</a></p>
