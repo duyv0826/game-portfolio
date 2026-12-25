@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>开发过程 · 设计思路 — 洪昺森作品集附册</title>
-<meta name="description" content="洪昺森作品集附册：19 篇广度作品的开发过程与设计思路，每篇含概述、开发过程、设计思路与复盘，记下做过什么、为什么那样做。">
+<meta name="description" content="洪昺森作品集附册：20 篇广度作品的开发过程与设计思路，每篇含概述、开发过程、设计思路与复盘，记下做过什么、为什么那样做。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="开发过程 · 设计思路 — 洪昺森作品集附册">
-<meta property="og:description" content="19 篇作品的开发过程与设计思路：概述 / 开发过程 / 设计思路 / 复盘。">
+<meta property="og:description" content="20 篇作品的开发过程与设计思路：概述 / 开发过程 / 设计思路 / 复盘。">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html">
 <meta property="og:image" content="https://duyv0826.github.io/game-portfolio/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -139,8 +139,8 @@ footer a{color:var(--accent);}
   <div class="wrap">
     <p class="kicker">PORTFOLIO APPENDIX · DEV PROCESS &amp; DESIGN THINKING</p>
     <h1>开发过程 · 设计思路<span class="dot">.</span></h1>
-    <p class="sub">作品集 19 篇广度作品的完整开发说明：每篇拆成「概述 · 开发过程 · 设计思路 · 复盘」四段，记录我是怎么做的、为什么这么做，以及做完之后的反思。</p>
-    <p class="meta">19 PROJECTS · 游戏设计 8 / 互动媒体 6 / 视觉研究 2 / 系统工程 3 · <span>2026.12</span></p>
+    <p class="sub">作品集 20 篇广度作品的完整开发说明：每篇拆成「概述 · 开发过程 · 设计思路 · 复盘」四段，记录我是怎么做的、为什么这么做，以及做完之后的反思。</p>
+    <p class="meta">20 PROJECTS · 游戏设计 8 / 互动媒体 6 / 视觉研究 2 / 系统工程 4 · <span>2026.12</span></p>
     <p class="meta" style="margin-top:10px;letter-spacing:.04em;color:var(--muted);">编号对应：本页 01–19 依次对应作品集中的 NO.02–NO.20；NO.00《微光原野》、NO.01《澳里·光景》两件学位作品另有独立页面，不在本册。</p>
   </div>
 </section>
@@ -168,6 +168,7 @@ footer a{color:var(--accent);}
     <a href="#w17"><span class="no">17</span>对话归档台 · AI 对话总结 MVP</a>
     <a href="#w18"><span class="no">18</span>Mometa · 手牌交互与难度调参</a>
     <a href="#w19"><span class="no">19</span>《喊出来 VOICE BRAWL》语音格斗</a>
+    <a href="#w20"><span class="no">20</span>《MeshAudit》代码化 3D 资产审计实验室</a>
   </div>
 </nav>
 
@@ -673,6 +674,29 @@ footer a{color:var(--accent);}
   </div>
   <div class="sec"><h3>复盘</h3>
     <p>边界如实记：这是网页端的宣传页与原型，不是引擎内实机对战，蓄力、判定、扣血、冻结全部由页面 JS 按策划案数值复算，只证明「数值能被读出来」，不替代引擎里的手感验收；真人双人抢麦一局没测；麦克风链路只验到「授权 → 取到电平 → 推条」这一段。平台侧留下两条观察：一是免费额度看着很多（签到约 2 万/月），真正的卡点是 1 个云服务 + 7 天窗口 + 不能导源码，所以一开始就该按「能不能带走」规划；二是平台的预览 iframe 里，程序化合成鼠标事件压不住蓄力条，数值一直停在 0——同样的代码在真机与本地服务上正常，说明预览态与真机之间有一层不可忽略的差，验收必须在真机上做。</p>
+  </div>
+</article>
+
+<article class="work" id="w20">
+  <div class="head">
+    <span class="no">NO.20</span><h2>《MeshAudit》代码化 3D 游戏资产可用性实验室</h2>
+  </div>
+  <div class="badges">
+    <span class="badge type">系统工程</span><span class="badge status">可在线体验</span>
+    <span class="badge">glTF 2.0</span><span class="badge">3D 资产审计</span><span class="badge">Canvas 3D</span><span class="badge">Rubric</span><span class="badge">RTD 原型</span>
+  </div>
+  <div class="sec overview"><h3>概述</h3>
+    <p>一套与 AI 协作构建的 3D 游戏资产下游可用性审计管线与零 CDN 单文件交互实验室（<a href="meshaudit-lab.html">直接打开体验 →</a>）。它将「模型看起来像样」拆解为 7 个可量化、可跨平台切换（Mobile/WebGL、PC Indie、AAA/UE5）的引擎级指标，并对 8 个真实街区 GLB 与 5 档参数化 Scene-as-Code 对照实验给出可对账体检结果。</p>
+  </div>
+  <div class="sec"><h3>开发过程</h3>
+    <p><b>引擎侧审计（Python）：</b>基于 <code>trimesh</code>、<code>numpy</code> 与原生 glTF 2.0 JSON chunk 解析，区分「硬边/UV 拆点原始网格」与「顶点焊接流形网格」，避免把硬边拆点误判为破洞；同时内置合成缺陷回归自检（干净基准 92.0 分 vs 退化面/UV 越界/浮空/单匿名节点缺陷样本 64.3 分）。</p>
+    <p><b>对照实验与前端呈现：</b>以同一套可读参数化规格导出 T0–T4 共 5 档报刊亭 GLB（含模拟无约束 AI 裸输出的 T0 与过密细分 T4），并只读审计 8 个真实街区资产；前端采用纯原生 HTML5 Canvas 3D + SVG（无 Three.js 或外部 CDN），支持 360° 旋转、实体/线框/凸包碰撞代理/地面轴心叠加与本地 <code>.obj</code> 离线拖拽体检。</p>
+  </div>
+  <div class="sec"><h3>设计思路</h3>
+    <p>当前生成式 3D 工作流普遍强调建模耗时下降，却少有下游可用性报告。MeshAudit 把拓扑退化、UV 越界、底面离地、物理凸度、低模高 Draw Call 碎片化、内存预算和节点语义可编辑性收进一套 100 分制 Rubric：在 8 个真实街区资产上精准抓出 <code>Room_Home.glb</code> 仅 292 面却占 12 材质槽（平均 24.3 面/槽，D5 仅 7%）与全量 8/8 资产压扁为单节点；在 T0–T4 曲线上直观呈现「加约束即跃升 +28.2 分、过密细分在移动端触发预算拐点回落至 78.4 分」。</p>
+  </div>
+  <div class="sec"><h3>复盘</h3>
+    <p>边界如实记录：所有评分均来自离线静态网格与 glTF 2.0 结构解析，不含 Unity/Unreal 实机帧率、阴影、LOD 切换或光照贴图烘焙实测；本地 <code>.obj</code> 拖拽模式只做轻量化前端近似检查，完整 7 维拓扑与凸包分析仍以 Python 端为准。开发过程中通过真实 headless 截图目检发现并修复了 Canvas 3D 透视投影在像素尺度下过度放大的 bug——再次印证「渲染目检」不可替代。后续可将 Tripo/Meshy 等外部 AI 3D 导出件直接接入同一脚本扩充样本。</p>
   </div>
 </article>
 </div>

@@ -27,7 +27,7 @@ Education: B.Sc. in Computer Science, Macau University of Science and Technology
 
 | Entry | Link |
 | --- | --- |
-| Portfolio (21 works, several playable online) | https://duyv0826.github.io/game-portfolio/ |
+| Portfolio (22 works, several playable online) | https://duyv0826.github.io/game-portfolio/ |
 | NO.20 VOICE BRAWL case study and web mechanic slice | https://duyv0826.github.io/game-portfolio/voice-brawl.html |
 | Degree project page (*Aoli* + *Glimmer Field* playable) | https://duyv0826.github.io/game-portfolio/thesis/ |
 | Dev-process & design-notes appendix (19 essays; w19 English summary) | https://duyv0826.github.io/game-portfolio/%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF.html |

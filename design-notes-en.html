@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Development &amp; Design Notes — Bingsen Hong Portfolio Appendix (EN)</title>
-<meta name="description" content="Nineteen project write-ups from Bingsen Hong's portfolio: what was built, which decisions were made and why, and what the result taught. English edition of the Chinese appendix; w19 is a summary linking to the full bilingual case study.">
+<meta name="description" content="Twenty project write-ups from Bingsen Hong's portfolio: what was built, which decisions were made and why, and what the result taught. English edition of the Chinese appendix; w19 is a summary linking to the full bilingual case study.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Development &amp; Design Notes — Bingsen Hong">
-<meta property="og:description" content="19 projects, each with build process, design reasoning and retrospective.">
+<meta property="og:description" content="20 projects, each with build process, design reasoning and retrospective.">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/design-notes-en.html">
 <meta property="og:image" content="https://duyv0826.github.io/game-portfolio/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -141,7 +141,7 @@ footer a{color:var(--accent);}
     <p class="kicker">PORTFOLIO APPENDIX · DEV PROCESS &amp; DESIGN REASONING</p>
     <h1>Development &amp; Design Notes<span class="dot">.</span></h1>
     <p class="sub">Nineteen projects, each split into four parts: what it is, how it was built, the decisions behind it, and what the result actually showed. Written by me, after the build — including the parts that failed.</p>
-    <p class="meta">19 PROJECTS · GAME DESIGN 8 / INTERACTIVE MEDIA 6 / VISUAL RESEARCH 2 / SYSTEMS 3 · <span>2026.12</span></p>
+    <p class="meta">20 PROJECTS · GAME DESIGN 8 / INTERACTIVE MEDIA 6 / VISUAL RESEARCH 2 / SYSTEMS 4 · <span>2026.12</span></p>
     <p class="note">Numbering: notes 01–19 map to portfolio entries NO.02–NO.20. The two degree works — NO.00 <em>Glimmer Field</em> and NO.01 <em>Aoli</em> — have their own pages under <a href="thesis/index.html">/thesis</a> and are not included here.</p>
   </div>
 </section>
@@ -169,6 +169,7 @@ footer a{color:var(--accent);}
     <a href="#w17"><span class="no">17</span>Conversation Archive — AI summary MVP</a>
     <a href="#w18"><span class="no">18</span>Mometa (UE5) — hand cards &amp; difficulty</a>
     <a href="#w19"><span class="no">19</span>VOICE BRAWL — voice-driven fighting</a>
+    <a href="#w20"><span class="no">20</span>MeshAudit — 3D Asset Usability Lab</a>
   </div>
 </nav>
 
@@ -556,6 +557,26 @@ footer a{color:var(--accent);}
     <p>The first internal session had two participants, both development members. A-side multi-word recognition repeatedly failed, but the number of attempts per word was not recorded, so recognition accuracy cannot be calculated. Targets of at least 90% recognition, no more than 200 ms word-tail latency and 20–40% full-charge share remain acceptance goals for a formal 8–12-player playtest, not achieved results. The Unity source project was unavailable locally, so the public work focused on verifiable evidence, privacy-safe presentation and an independent mechanic slice rather than claiming a fix to the original networking or recognition code.</p>
   </div>
   <a class="zh-link" href="开发过程与设计思路.html#w19">中文原文 / Chinese original →</a>
+</article>
+
+<!-- ===== 20 ===== -->
+<article class="work" id="w20">
+  <div class="head"><span class="no">20 · NO.21</span><h2>MeshAudit — Procedural 3D Asset Usability Lab</h2></div>
+  <div class="badges"><span class="badge type">Systems</span><span class="badge status">Live Tool</span><span class="badge">glTF 2.0</span><span class="badge">3D Audit</span><span class="badge">Canvas 3D</span><span class="badge">RTD Prototype</span></div>
+  <div class="sec overview"><h3>Overview</h3>
+    <p>A zero-CDN single-file interactive lab (<a href="meshaudit-lab.html">open live tool →</a>) and Python auditing pipeline built with AI assistance. It translates “looks decent” into a 7-axis, 100-point engine-readiness rubric across Mobile/WebGL, PC Indie and AAA/UE5 budgets, tested on 8 real street GLBs and a 5-tier parametric Scene-as-Code experiment.</p>
+  </div>
+  <div class="sec"><h3>Build</h3>
+    <p>The offline auditor parses raw glTF 2.0 JSON chunks alongside <code>trimesh</code>/<code>numpy</code> geometry, separating hard-edge vertex splits from welded manifold topology so intentional creases are not misflagged as holes. A synthetic defect self-test verifies penalties (clean baseline 92.0 vs defective mesh 64.3).</p>
+    <p>Five kiosk GLB tiers (T0 unchecked AI-style raw output through T4 over-dense subdivision) were exported from one readable parametric spec and audited alongside 8 read-only street assets. The browser lab runs entirely on vanilla HTML5 Canvas 3D + SVG with 360° orbit, shaded/wireframe/convex-hull/grid overlays and offline <code>.obj</code> drag-and-drop checks.</p>
+  </div>
+  <div class="sec"><h3>Design reasoning</h3>
+    <p>Generative 3D showcases emphasize creation speed while skipping downstream checks. Auditing real assets exposed low-poly material fragmentation (<code>Room_Home.glb</code>: 292 tris across 12 materials, D5 at 7%) and single-node flattening across 8/8 assets. Across T0–T4, enforcing constraints lifts T2 (+28.2 pts over T0) while dense T4 (6,656 tris) drops to 78.4 under mobile budgets — demonstrating an explicit budget-vs-usability inflection point.</p>
+  </div>
+  <div class="sec"><h3>Retrospective</h3>
+    <p>Boundaries recorded plainly: all scores reflect offline static mesh and glTF structure — no live Unity/UE5 frame-rate, shadow or lightmap-bake benchmarks. Visual headless screenshot QA also caught and fixed a perspective projection scale bug in Canvas 3D where distance was mixed with pixel units. External AI 3D exports (e.g., Tripo/Meshy) can plug straight into the same CLI to scale the benchmark.</p>
+  </div>
+  <a class="zh-link" href="开发过程与设计思路.html#w20">中文原文 / Chinese original →</a>
 </article>
 
 </div>
