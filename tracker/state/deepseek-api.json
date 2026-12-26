@@ -1,7 +1,7 @@
 {
  "sourceId": "deepseek-api",
  "url": "https://api-docs.deepseek.com/quick_start/pricing",
- "capturedAt": "2026-12-25T07:40:30.190Z",
+ "capturedAt": "2026-12-26T07:17:31.779Z",
  "status": "ok",
  "facts": [
   "(CACHE HIT) OFF-PEAK $0.003 $0.022",
@@ -10,7 +10,7 @@
   "PEAK $0.3 $1.32",
   "1M OUTPUT TOKENS OFF-PEAK $0.6 $1.98",
   "PEAK $1.2 $3.96",
-  "Search API (text) Per 1,000 successful requests $0.75",
+  "Search API (text and image search) Per 1,000 successful requests $0.75",
   "Fetch API Per 1,000 successful requests $0.75",
   "File parsing , OCR API Per 1,000 pages $0.225",
   "API Unit List price Limited-time price (50% off)",

@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-25T07:40:30.190Z",
- "date": "2026-12-25",
+ "updatedAt": "2026-12-26T07:17:31.779Z",
+ "date": "2026-12-26",
  "generatedBy": "tracker/track.mjs · GitHub Actions",
  "policy": "presentational-only：只记录差异，不改写原文，不判断优先级",
  "sources": [
@@ -12,11 +12,11 @@
    "note": "按量计费的输入/输出单价与上下文长度",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-25T07:40:30.190Z",
-   "triedAt": "2026-12-25T07:40:30.190Z",
+   "capturedAt": "2026-12-26T07:17:31.779Z",
+   "triedAt": "2026-12-26T07:17:31.779Z",
    "factCount": 12,
-   "added": 0,
-   "removed": 0
+   "added": 1,
+   "removed": 1
   },
   {
    "id": "siliconflow-pricing",
@@ -26,8 +26,8 @@
    "note": "聚合平台的各模型输入/输出单价（元/百万 tokens）",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-25T07:40:30.190Z",
-   "triedAt": "2026-12-25T07:40:30.190Z",
+   "capturedAt": "2026-12-26T07:17:31.779Z",
+   "triedAt": "2026-12-26T07:17:31.779Z",
    "factCount": 36,
    "added": 0,
    "removed": 0
@@ -40,8 +40,8 @@
    "note": "Free / Pro / Max 订阅价与各模型每百万 token 单价",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-25T07:40:30.190Z",
-   "triedAt": "2026-12-25T07:40:30.190Z",
+   "capturedAt": "2026-12-26T07:17:31.779Z",
+   "triedAt": "2026-12-26T07:17:31.779Z",
    "factCount": 19,
    "added": 0,
    "removed": 0
@@ -54,8 +54,8 @@
    "note": "Kimi 系模型单价、上下文与限速",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-25T07:40:30.190Z",
-   "triedAt": "2026-12-25T07:40:30.190Z",
+   "capturedAt": "2026-12-26T07:17:31.779Z",
+   "triedAt": "2026-12-26T07:17:31.779Z",
    "factCount": 6,
    "added": 0,
    "removed": 0
@@ -68,14 +68,35 @@
    "note": "Free / Pro / Pro+ / Business / Enterprise 各档价格与包含额度",
    "status": "ok",
    "error": null,
-   "capturedAt": "2026-12-25T07:40:30.190Z",
-   "triedAt": "2026-12-25T07:40:30.190Z",
+   "capturedAt": "2026-12-26T07:17:31.779Z",
+   "triedAt": "2026-12-26T07:17:31.779Z",
    "factCount": 19,
    "added": 0,
    "removed": 0
   }
  ],
  "events": [
+  {
+   "date": "2026-12-26",
+   "kind": "change",
+   "sourceId": "deepseek-api",
+   "sourceName": "DeepSeek 开放平台 · 模型与价格",
+   "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+   "capturedAt": "2026-12-26T07:17:31.779Z",
+   "counts": {
+    "added": 1,
+    "removed": 1
+   },
+   "factCount": 12,
+   "restructure": false,
+   "added": [
+    "Search API (text and image search) Per 1,000 successful requests $0.75"
+   ],
+   "removed": [
+    "Search API (text) Per 1,000 successful requests $0.75"
+   ],
+   "truncated": false
+  },
   {
    "date": "2026-12-14",
    "kind": "baseline",
