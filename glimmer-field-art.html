@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/glimmer-field-art.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>微光原野 GlimmerField · 视觉设定集</title>
 
@@ -168,6 +169,8 @@
     .swatches{grid-template-columns:repeat(2,1fr)}
     .wrap{padding:0 20px}
   }
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--indigo,#3a3e52);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
 </style>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="洪昺森 Portfolio">
@@ -181,6 +184,7 @@
 
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
 
 <!-- ===== 顶部导航 ===== -->
 <header class="topbar">
@@ -197,6 +201,7 @@
   </div>
 </header>
 
+<main id="main">
 <!-- ===== 视图：首屏 ===== -->
 <div class="hero">
   <img src="assets/glimmer/hero.jpg" alt="微光原野 主视觉：黄昏草原与远处瞭望塔">
@@ -388,6 +393,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">

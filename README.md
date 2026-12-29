@@ -22,7 +22,7 @@
 | 作品集（22 个作品，多个可在线试玩） | https://duyv0826.github.io/game-portfolio/ |
 | NO.20《喊出来！》案例与网页机制切片 | https://duyv0826.github.io/game-portfolio/voice-brawl.html |
 | 学位作品页《澳里·光景》+《微光原野》试玩 | https://duyv0826.github.io/game-portfolio/thesis/ |
-| 附册《开发过程与设计思路》（19 篇） | https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html |
+| 附册《开发过程与设计思路》（20 篇） | https://duyv0826.github.io/game-portfolio/开发过程与设计思路.html |
 | 简历（PDF，2026-12-14 重做，与英文版同构） | https://duyv0826.github.io/game-portfolio/resume.pdf |
 | GitHub | https://github.com/duyv0826 |
 | Itch.io | https://duyv0826.itch.io |
@@ -89,7 +89,7 @@ game-portfolio/
 ├── monogatari-map.html # 第 9 个作品：物语系列设定深挖全景图（可试玩，2.3MB 内嵌立绘）
 ├── pulse-field.html    # 第 11 个作品：脉冲星场交互式声景生成器（单文件可玩）
 ├── 星尘捕手.html        # 第 12 个作品：星尘捕手交互式收集游戏（单文件可玩，已部署独立链接）
-├── 开发过程与设计思路.html # 附册：17 个广度作品完整开发过程与设计思路（与作品集同风格，线上可访问）
+├── 开发过程与设计思路.html # 附册：20 篇广度作品完整开发过程与设计思路（与作品集同风格，线上可访问）
 └── README.md           # 本说明
 ```
 
@@ -105,7 +105,7 @@ game-portfolio/
 页面已填入真实信息（来自电脑中的简历与作品集资料）：
 
 - 姓名 / 简介 / 教育经历：洪昺森，澳门科技大学计算机科学本科（2022–2026）→ 互动媒体艺术游戏设计方向硕士在读（2026.09 起）
-- 作品共 **21 个**：NO.20《喊出来！》（语音博弈团队项目，含案例、首轮试玩证据与网页机制切片）置顶；NO.00《微光原野》（可试玩原型）与 NO.01《澳里·光景》（学位作品）随后；其余为 Chrono Loop、AI 横版肉鸽、Blender 3D、Android 贪吃蛇、YOLOv8、RTSP、XV6 MLFQ、物语全景图、游戏销量看板、声景生成器、星尘捕手、Branch Road、抉择的房间、生生不息、Co-Desk、对话归档台与 Mometa。以 `WORKS` 实际数据为准。
+- 作品共 **22 个**：NO.20《喊出来！》（语音博弈团队项目，含案例、首轮试玩证据与网页机制切片）置顶；NO.00《微光原野》（可试玩原型）与 NO.01《澳里·光景》（学位作品）随后；其余为 Chrono Loop、AI 横版肉鸽、Blender 3D、Android 贪吃蛇、YOLOv8、RTSP、XV6 MLFQ、物语全景图、游戏销量看板、声景生成器、星尘捕手、Branch Road、抉择的房间、生生不息、Co-Desk、对话归档台、Mometa 与 NO.21 MeshAudit。以 `WORKS` 实际数据为准。
 - 实习：澳门数字动力科技有限公司 研发部实习生（2025.06–2025.08）
 - 联系方式：LinkedIn、GitHub、Itch.io、简历 PDF；邮箱不在本页明文展示，请在作品页「保持联系」区点击获取
 

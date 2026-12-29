@@ -122,3 +122,22 @@ pwsh -File .\scripts\portfolio-healthcheck.ps1 -Json .\health.json
 
 已配置定时任务「作品集线上巡检」：每周一 11:20（云端执行，不依赖本机开机）检查上述 33 个地址，全绿只回一行结论，有异常逐条列出地址与状态码。手动排查用上面的脚本，两者清单一致。
 
+---
+
+## apply-desc-batch.js — 批量写回作品卡片 desc
+
+按 `old` 原文精确定位并替换 `index.html` 中 `WORKS` 数组的 `desc` 字符串，不动其它字段与格式。
+
+```powershell
+# 干跑预检（检查匹配、引号与字数，不落盘）
+node scripts/apply-desc-batch.js scripts/works-desc-batch-1228.json --dry
+
+# 确认无误后写回（写回前请先按 AGENTS.md 铁律备份 index.html）
+node scripts/apply-desc-batch.js scripts/works-desc-batch-1228.json
+```
+
+内置防呆检查：
+- `new` 含 ASCII 撇号 `'` 时直接报错拦截（退出码 `1`），防止截断单引号 JS 字符串；请改用全角 `’`。
+- `new` 字符数不在 `55–86` 区间时输出警告（实际 1440px 桌面两列完整显示 2 行约 68–70 字，写回后仍需真实渲染复验 `line-clamp`）。
+- 写回后请继续执行 `node scripts/build-works-static.js` 同步静态作品卡，并跑 `node scripts/check-inline-js.js`。
+

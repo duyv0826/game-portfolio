@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/resume-zh.html">
 <title>洪昺森 — 简历</title>
 <style>
   @page { size: A4; margin: 0; }
@@ -59,6 +60,9 @@
 
   .skills{font-size:9.1pt;color:var(--muted);line-height:1.46;}
   .skills b{color:var(--ink);font-weight:600;}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--accent,#A97528);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
+@media print{.skip-link{display:none !important;}}
 </style>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="洪昺森 Portfolio">
@@ -72,9 +76,10 @@
 
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
 
   <header>
-    <div class="name">洪昺森</div>
+    <h1 class="name">洪昺森</h1>
     <div class="role"><b>互动媒体艺术 · 游戏设计</b> — 澳门科技大学 硕士在读（2026.09 起）</div>
     <div class="contact">
       <a href="mailto:2260030089@student.must.edu.mo">2260030089@student.must.edu.mo</a><i>|</i>
@@ -84,6 +89,7 @@
     </div>
   </header>
 
+<main id="main">
   <section class="sec">
     <div class="sec-h">简介</div>
     <p class="profile">做氛围探索与交互设计。当前的问题刻意做得窄：<b>我放进游戏里的引导，玩家到底有没有接到。</b>回答方式是可玩原型加 bot 仿真，不是观点——一组 420 局引导消融、一组 3000 局节奏基线。计算机科学本科出身，自己把设计的东西实现出来；AI 辅助的部分按书面验收测试交付（79 个自行编写的脚本、204 个自动化测试）。</p>
@@ -152,6 +158,7 @@
     <p class="skills"><b>设计</b> —— 关卡与系统设计、氛围探索、叙事结构、试玩测试、埋点与 bot 仿真、设计文档</p>
     <p class="skills" style="margin-top:1.5pt"><b>实现</b> —— Unity / C#、HTML5 Canvas / JavaScript、Python、Kotlin、Blender / Cycles、Web Audio；AI 辅助实现按自动化验收测试约束</p>
   </section>
+</main>
 
 </body>
 </html>

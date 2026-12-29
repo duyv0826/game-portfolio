@@ -810,7 +810,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title">AI 辅助横版肉鸽游戏</h3>
-            <p class="work-desc">横版肉鸽：敌人密度与攻击频率随血量、失误率实时调整。作为 4 人团队负责人，用 Trello 把任务拆到可执行粒度，按期交付可玩版本。</p>
+            <p class="work-desc">敌人密度与攻击频率随血量、失误率实时调整的横版肉鸽。作为 4 人团队负责人，在 Trello 里把任务拆到可执行粒度，按期交付可玩版本。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">行为树</span><span class="tag">项目管理</span></div>
           </div>
         </article>
@@ -823,7 +823,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">视觉研究</p>
             <h3 class="work-title">Blender 3D 数字内容创作</h3>
-            <p class="work-desc">用 Blender Cycles 渲染玻璃与液体静物，叠多层节点处理透射和折射，反复调布光直到通透不发灰。搭建、路径、批量渲染交 Python 脚本跑，减少手动重复操作。</p>
+            <p class="work-desc">Blender Cycles 渲染玻璃与液体静物：多层节点控透射折射、调布光至通透不发灰；搭建与批量渲染交 Python 脚本。</p>
             <div class="work-tags"><span class="tag">Blender</span><span class="tag">Cycles</span><span class="tag">Python</span><span class="tag">材质渲染</span></div>
           </div>
         </article>
@@ -849,7 +849,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">视觉研究</p>
             <h3 class="work-title">YOLOv8 车型识别系统</h3>
-            <p class="work-desc">700 张正样本加 400 张易混负样本训练 YOLOv8，区分 SU7 与相近车型；对比 nano（3M）与 small（11M）确认：小样本下 nano 性价比更高。</p>
+            <p class="work-desc">用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下 nano 更划算。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">数据增强</span></div>
           </div>
         </article>
@@ -1005,13 +1005,13 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">系统工程</p>
             <h3 class="work-title">对话归档台 · AI 对话总结 MVP</h3>
-            <p class="work-desc">把 AI 对话总结拆成手动触发、本地运行的轻量版，避免自动总结丢细节或干扰用户操作；本地 Ollama 返回严格 JSON，模型不可用时降级为本地规则摘要，保证演示不中断。</p>
+            <p class="work-desc">手动触发、本地运行的轻量 AI 对话总结，防丢细节与干扰；本地 Ollama 返严格 JSON，不可用时降级规则摘要，演示不断。</p>
             <div class="work-tags"><span class="tag">HTML5</span><span class="tag">Ollama</span><span class="tag">本地大模型</span><span class="tag">JSON 协议</span><span class="tag">localStorage</span></div>
           </div>
         </article>
         <article class="work-card rv" data-type="游戏设计">
           <div class="work-cover">
-            <img src="assets/work-20.png" alt="Mometa（UE5 卡牌游戏）· 手牌交互与难度调参 封面" loading="lazy" width="1280" height="720">
+            <img src="assets/work-20.jpg" alt="Mometa（UE5 卡牌游戏）· 手牌交互与难度调参 封面" loading="lazy" width="1280" height="720">
             <span class="work-no">19</span>
             <span class="work-status">开发中</span>
           </div>
@@ -1309,7 +1309,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'Pygame', '行为树', '项目管理'],
     cover: 'assets/work-6.jpg',
-    desc: '横版肉鸽：敌人密度与攻击频率随血量、失误率实时调整。作为 4 人团队负责人，用 Trello 把任务拆到可执行粒度，按期交付可玩版本。',
+    desc: '敌人密度与攻击频率随血量、失误率实时调整的横版肉鸽。作为 4 人团队负责人，在 Trello 里把任务拆到可执行粒度，按期交付可玩版本。',
     detail: '设计 AI 敌人行为树，实现基于玩家操作习惯的动态难度调整；担任项目负责人，使用 Trello 协调 4 人团队任务分配，按时交付完整可玩版本。',
     story: ["4 人团队项目，担任负责人：用 Trello 拆分任务、跟进里程碑，协调美术与程序进度，按期交付可玩版本。", "负责 AI 系统：为敌人设计行为树（巡逻 / 追击 / 攻击 / 逃跑的状态迁移），并实现基于玩家操作习惯的动态难度——根据生命值、失误率等指标实时调整敌人密度与攻击频率。", "内测反馈支持「AI 难度自适应」对留存的正向作用。"]
   },
@@ -1320,7 +1320,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Blender', 'Cycles', 'Python', '材质渲染'],
     cover: 'assets/work-3.jpg',
-    desc: '用 Blender Cycles 渲染玻璃与液体静物，叠多层节点处理透射和折射，反复调布光直到通透不发灰。搭建、路径、批量渲染交 Python 脚本跑，减少手动重复操作。',
+    desc: 'Blender Cycles 渲染玻璃与液体静物：多层节点控透射折射、调布光至通透不发灰；搭建与批量渲染交 Python 脚本。',
     detail: '负责桌面与杯具场景的 3D 建模、材质调试与渲染优化。用 Python 脚本搭建场景、生成路径动画并控制渲染流程，减少了手动重复操作，完成技术调试与视觉效果的落地。',
     story: ["以桌面静物为对象的 3D 数字创作，独立完成核心模型（桌面与杯具）建模、Cycles 材质调试与渲染优化。", "半透明材质（玻璃与液体）是主要难点：通过多层材质节点叠加透射与折射，配合布光反复调试才获得通透感。", "用 Python 脚本把场景自动化搭建、镜头路径动画与批量渲染脚本化，把重复劳动交给工具，专注视觉打磨。"]
   },
@@ -1342,7 +1342,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'YOLOv8', 'OpenCV', '数据增强'],
     cover: 'assets/work-5.jpg',
-    desc: '700 张正样本加 400 张易混负样本训练 YOLOv8，区分 SU7 与相近车型；对比 nano（3M）与 small（11M）确认：小样本下 nano 性价比更高。',
+    desc: '用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下 nano 更划算。',
     detail: '采用"正反样本"策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），90/5/5 划分；对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数），640×640 输入、300 轮训练，验证小数据集下 nano 模型已达最优性价比；导出 ONNX 解除框架依赖，支持边缘设备实时部署。',
     story: ["目标是在资源受限的边缘设备上实时识别小米 SU7 车型。采用「正反样本」策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），按 90/5/5 划分训练 / 验证 / 测试。", "对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数）两个模型：统一 640×640 输入、300 轮训练，验证小数据集下 nano 模型已达到最优性价比。", "导出 ONNX 解除框架依赖，支持跨平台边缘部署，为「小样本 + 轻量模型」的落地方案提供完整链路。"]
   },
@@ -1507,7 +1507,7 @@ const WORKS = [
     status: '原型',
     tags: ['HTML5', 'Ollama', '本地大模型', 'JSON 协议', 'localStorage'],
     cover: 'assets/work-17.jpg',
-    desc: '把 AI 对话总结拆成手动触发、本地运行的轻量版，避免自动总结丢细节或干扰用户操作；本地 Ollama 返回严格 JSON，模型不可用时降级为本地规则摘要，保证演示不中断。',
+    desc: '手动触发、本地运行的轻量 AI 对话总结，防丢细节与干扰；本地 Ollama 返严格 JSON，不可用时降级规则摘要，演示不断。',
     detail: '这是一个可交互的 MVP 原型，做的事是把一段长会话整理成结构化要点，按核心结论、细节补充、待办行动三档分类。每条要点可点击定位回原文并高亮，支持单条删除与重新生成；隐私开关开启后内容不出本机。引擎优先调用本机 Ollama（qwen3:8b），要求输出严格 JSON；模型不可用时自动降级为浏览器本地规则摘要。P1 追加两项：自动归档（切换会话后台生成并用 localStorage 缓存）和智能命名（模型产出 ≤12 字会话标题）；同时支持粘贴自定义对话。P2 追加归档库：跨会话搜索全部已归档要点（关键词高亮）、按会话聚合主题标签与归档统计、点击可直达对应会话，数据用 localStorage 单机持久化。验证方式是解析器单测、真实模型链路与页面自检，三项全部通过。',
     story: ["从一次产品需求评估出发：为 AI 产品规划「历史对话自动总结」功能，按痛点、使用频率、开发成本、解决效果、副作用五维评估后，结论是「应该做，但以手动触发的轻量 MVP 起步」——自动总结会改变用户行为、可能丢失细节，手动触发把选择权还给用户。", "引擎设计为双层降级：优先调用本机 Ollama（qwen3:8b）做真实摘要，模型输出约束为严格 JSON（标题 + 要点 + 锚点 + 等级）；模型不可用或隐私模式开启时，自动降级为浏览器本地规则摘要（关键词 + 句长打分抽取重点句），内容全程不出本机，演示永不中断。", "P1 追加自动归档与智能命名：切换会话时后台为离开的会话生成摘要并缓存（localStorage 持久化）、重新打开即见；模型顺带产出 ≤12 字会话标题。验证：解析器 17 项单测、真实模型链路 6 条要点全过、页面自检零 console 错误。", "P2 追加归档库（全局记忆 + 摘要搜索）：顶栏一键进入归档库视图，统计全部会话归档情况，跨会话检索每条要点的标题与内容并高亮命中，按会话展示主题标签，点击任意条目直接跳回对应会话重新查看；localStorage 单机持久化，多端同步需后端服务、本地版明确不做。"]
   },
@@ -1517,7 +1517,7 @@ const WORKS = [
     type: '游戏设计',
     status: '开发中',
     tags: ['UE5', 'UMG', '交互设计', '高保真原型', '自动化验收', '逐层采样', '难度曲线', '原型先行'],
-    cover: 'assets/work-20.png',
+    cover: 'assets/work-20.jpg',
     videos: [
       { src: 'assets/video/mometa-cast.mp4', cap: '三角色分镜 · 10 秒 · 640×352' },
       { src: 'assets/video/mometa-idle-01.mp4', cap: '角色卡 2D 形变 idle · 岑烬', layout: 'col' },

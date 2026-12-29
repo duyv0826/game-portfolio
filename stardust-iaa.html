@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/stardust-iaa.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>星尘捕手 · IAA 构建</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 64 64%22%3E%3Crect width%3D%2264%22 height%3D%2264%22 rx%3D%2214%22 fill%3D%22%230e3a52%22/%3E%3Ctext x%3D%2232%22 y%3D%2245%22 font-size%3D%2238%22 text-anchor%3D%22middle%22 fill%3D%22%23ffd166%22%3E%E2%98%85%3C/text%3E%3C/svg%3E">
@@ -11,6 +12,9 @@
     font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     user-select:none; -webkit-user-select:none; }
   #game { display:block; width:100vw; height:100vh; touch-action:none; }
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:#F0B24B;color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="洪昺森 Portfolio">
@@ -24,7 +28,11 @@
 
 </head>
 <body>
-<canvas id="game"></canvas>
+<a class="skip-link" href="#main">跳到主内容</a>
+<main id="main">
+<h1 class="sr-only">星尘捕手 · IAA 构建</h1>
+<canvas id="game" aria-label="星尘捕手 IAA 游戏画布"></canvas>
+</main>
 <script>
 "use strict";
 /* ============================================================
