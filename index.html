@@ -861,7 +861,7 @@ html.js .rv.in{opacity:1;transform:none;}
           </div>
           <div class="work-body">
             <p class="work-type">互动媒体</p>
-            <h3 class="work-title"><a href="rtsp-server.html">RTSP 流媒体服务器</a></h3>
+            <h3 class="work-title"><a href="rtsp-stream.html">RTSP 流媒体服务器</a></h3>
             <p class="work-desc">不依赖现成库：先画五个核心命令的状态迁移图，再用 Python Socket 与多线程照图实现 RTSP/RTP；FFplay、VLC 实测 &lt;200ms、30FPS。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">Socket</span><span class="tag">RTSP/RTP</span><span class="tag">多线程</span></div>
           </div>
@@ -1354,7 +1354,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'Socket', 'RTSP/RTP', '多线程'],
     cover: 'assets/work-4.jpg',
-    link: 'rtsp-server.html',
+    link: 'rtsp-stream.html',
     desc: '不依赖现成库：先画五个核心命令的状态迁移图，再用 Python Socket 与多线程照图实现 RTSP/RTP；FFplay、VLC 实测 <200ms、30FPS。',
     detail: '独立从零构建支持多客户端连接的 RTSP 服务器，完整实现 OPTIONS、DESCRIBE、SETUP、PLAY、TEARDOWN 核心命令；设计会话管理机制，动态生成符合标准的 SDP 描述文件，通过 FFplay/VLC 验证，延迟 <200ms、帧率 30FPS。',
     story: ["从零实现 RTSP 流媒体服务器（不依赖现成库），完整实现 OPTIONS、DESCRIBE、SETUP、PLAY、TEARDOWN 五个核心命令，支持多客户端并发连接。", "设计会话管理机制，为每个会话动态生成符合标准的 SDP 描述文件；基于 Socket + 多线程处理并发，用 FFplay / VLC 实测验证：延迟 <200ms、30FPS 稳定传输。", "可复现的验证链：五个命令按 RFC 状态迁移逐条对齐，每个会话独立生成 SDP，并发靠 Socket + 多线程；FFplay 与 VLC 两套播放器交叉拉流都通过。这两项读数是播放端观察值，只覆盖「能播、稳定不卡」这一层，不含公网带宽波动与丢包。"]
