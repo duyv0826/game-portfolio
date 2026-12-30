@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/dialog-archive.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话归档台 · AI 对话总结 MVP · 洪昺森作品集</title>
+<meta name="description" content="一个把长会话整理成结构化要点的可交互原型：核心结论、细节补充、待办行动三档分类，每条要点可点回原文并高亮；引擎优先调用本机 Ollama（qwen3:8b）返回严格 JSON，不可用或隐私模式下自动降级为本地规则摘要。" data-en-description="An interactive prototype that turns a long conversation into structured takeaways across three tiers — core conclusion, supporting detail, action item — with every point linking back to its source line. The engine prefers local Ollama (qwen3:8b) with strict JSON output and degrades to browser-side rule-based summarisation when the model is unavailable or privacy mode is on.">
+<meta property="og:title" content="对话归档台 — 把长会话压成可回查的要点">
+<meta property="og:description" content="三档结构化要点 + 原文锚点回链 + 严格 JSON + 本地规则降级，单机持久化。">
+<meta property="og:image" content="https://duyv0826.github.io/game-portfolio/assets/work-17.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--ink:#151515;--paper:#f6f0df;--yellow:#ffd23f;--orange:#ff6b35;--red:#c7362a;--blue:#0b68b3;--cyan:#31d6d0;--muted:#625d52;--line:3px solid var(--ink);--shadow:7px 7px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;line-height:1.75}img{display:block;max-width:100%;height:auto}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.display{font-family:Impact,"Arial Black","Microsoft YaHei",sans-serif;font-weight:900;letter-spacing:.03em}.top{position:sticky;top:0;z-index:20;background:rgba(246,240,223,.96);border-bottom:var(--line);backdrop-filter:blur(10px)}.nav{min-height:66px;display:flex;align-items:center;gap:18px}.brand{text-decoration:none;font-weight:900;letter-spacing:.06em;margin-right:auto}.brand span{color:var(--red)}.nav a{font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent}.nav a:hover,.nav a:focus-visible{border-color:var(--red)}.lang{border:2px solid var(--ink);background:var(--yellow);padding:5px 11px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}.lang:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.hero{position:relative;overflow:hidden;border-bottom:var(--line);background:var(--cyan)}.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ink) 1.3px,transparent 1.3px);background-size:18px 18px;opacity:.12;pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center;padding:64px 0 70px}.kicker{display:inline-block;background:var(--ink);color:var(--paper);padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.15em;transform:rotate(-2deg)}.hero h1{font-size:clamp(46px,6.6vw,86px);line-height:.98;margin:24px 0 10px;letter-spacing:-.03em;text-shadow:4px 4px 0 var(--yellow),8px 8px 0 var(--ink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}.hero h1 small{display:block;font-size:clamp(15px,1.9vw,22px);letter-spacing:.1em;margin-top:18px;-webkit-text-stroke:0;text-shadow:none}.lead{max-width:600px;color:#292720;font-size:15px;margin:18px 0 0}.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}.btn{display:inline-block;text-decoration:none;border:var(--line);background:var(--yellow);padding:11px 20px;font-weight:900;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-size:14px;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}.btn.primary{background:var(--red);color:#fff}.btn.ghost{background:var(--paper)}.hero-art{position:relative;transform:rotate(2deg)}.hero-art img{border:4px solid var(--ink);box-shadow:11px 11px 0 var(--ink)}.hero-note{position:absolute;left:-18px;bottom:-22px;background:var(--paper);border:3px solid var(--ink);padding:7px 13px;font-size:12px;font-weight:800;transform:rotate(-3deg)}.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:var(--line)}.ticker .wrap{display:flex;gap:34px;white-space:nowrap;padding:10px 0;font-weight:900;font-size:13px;letter-spacing:.08em}.ticker b{color:var(--yellow)}section{padding:72px 0 0}.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}.sec-no{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--red)}.sec-head h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:8px 0 0;letter-spacing:-.02em}.sec-head p{max-width:470px;color:var(--muted);font-size:14px;margin:0}.panel{background:#fffdf6;border:var(--line);box-shadow:var(--shadow);padding:28px}.flow{display:flex;flex-direction:column;gap:14px}.flow-step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;border:var(--line);padding:18px 20px;background:#fffdf6}.flow-step .big{font-family:Impact,sans-serif;font-size:34px;color:var(--red);line-height:1}.flow-step h3{margin:0 0 4px;font-size:18px}.flow-step p{margin:0;color:var(--muted);font-size:13.5px}.table-wrap{overflow-x:auto;border:var(--line);box-shadow:var(--shadow);background:#fffdf6}table{width:100%;border-collapse:collapse;min-width:640px;font-size:13.5px}th,td{text-align:left;padding:14px 17px;border-bottom:2px solid #d8d0c0;vertical-align:top}th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.08em}tr:last-child td{border-bottom:0}td b{font-weight:900}code{background:#eee7d8;padding:1px 5px;color:var(--ink)}.notice{margin-top:20px;border-left:6px solid var(--blue);background:#e8f4fb;padding:13px 18px;font-size:13.5px}.notice.warn{border-color:var(--orange);background:#fff0df}.notice strong{font-weight:900}.shot{margin:0;border:var(--line);background:var(--ink);box-shadow:6px 6px 0 rgba(21,21,21,.18)}.shot figcaption{background:var(--paper);color:var(--muted);font-size:12px;padding:11px 15px;border-top:var(--line)}.shot figcaption b{color:var(--ink)}.figure-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}.diagram{border:var(--line);background:#fffdf6;box-shadow:var(--shadow);padding:16px}.diagram svg{width:100%;height:auto}.tiny{font-size:12px;color:var(--muted)}ul.clean{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}ul.clean li+li{margin-top:7px}.cta{margin:72px 0 0;background:var(--red);color:#fff;border-top:var(--line);border-bottom:var(--line);position:relative;overflow:hidden}.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#151515 1.5px,transparent 1.5px);background-size:20px 20px;opacity:.15}.cta-inner{position:relative;padding:52px 0;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:clamp(28px,3.8vw,44px);line-height:1.1;margin:0 0 10px}.cta p{margin:0;color:#fff4e8;max-width:650px;font-size:14px}.cta .btn{flex:none}footer{padding:28px 0 40px;font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{font-weight:800}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.hero-grid,.figure-grid{grid-template-columns:1fr}.hero-art{max-width:650px}.sec-head{align-items:start;flex-direction:column;gap:10px}.cta-inner{align-items:flex-start;flex-direction:column}.hero-note{left:8px}}
+@media(max-width:600px){.wrap{width:min(100% - 26px,1180px)}.nav{gap:12px;min-height:60px}.nav .nav-link{display:none}.brand{font-size:13px}.hero-grid{padding:44px 0 48px;gap:34px}.hero h1{text-shadow:3px 3px 0 var(--yellow),5px 5px 0 var(--ink)}.hero-note{font-size:10px;bottom:-16px}.panel{padding:20px 17px;box-shadow:4px 4px 0 var(--ink)}.flow-step{grid-template-columns:40px 1fr;padding:15px}section{padding-top:52px}.btn{padding:10px 15px}.ticker .wrap{gap:22px;font-size:11px}.cta-inner{padding:38px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--yellow);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html#works">PORTFOLIO<span>.</span>NO.18</a>
+    <a class="nav-link" href="#shape" data-en="Structure">结构</a>
+    <a class="nav-link" href="#engine" data-en="Engine">引擎</a>
+    <a class="nav-link" href="#proof" data-en="Checks">验证</a>
+    <a class="btn ghost" style="padding:6px 12px;box-shadow:3px 3px 0 var(--ink)" href="index.html#works" data-en="← All works">← 全部作品</a>
+    <button class="lang" id="langToggle" type="button" aria-label="EN · Switch to English">EN</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker" data-en="SYSTEMS · INTERACTIVE PROTOTYPE">系统工程 · 可交互原型</span>
+      <h1>对话归档台<small class="display" data-en="CONVERSATION DIGEST · AI SUMMARY MVP">AI 对话总结 MVP</small></h1>
+      <p class="lead" data-en="A long conversation becomes three tiers of takeaways, and every point can jump back to the line it came from. The engine asks local Ollama for strict JSON; when the model is missing or privacy mode is on, it degrades to a browser-side rule summariser so the demo never breaks.">把一段长会话压成三档要点，每条都能点回原文那一行高亮。引擎优先让本机 Ollama 返回严格 JSON；模型不可用或开了隐私模式，就降级成本地规则摘要，演示从不中断。</p>
+      <div class="actions">
+        <a class="btn primary" href="#shape" data-en="▶ See how it is built">▶ 看它怎么搭的</a>
+        <a class="btn ghost" href="index.html#works" data-en="← Back to all works">← 返回作品集</a>
+      </div>
+      <p class="tiny" style="margin-top:16px" data-en="Pure front-end, single machine. No backend service, no account, no cloud model in this build.">纯前端、单机运行；这一版没有后端服务、没有账号，也不接云端模型。</p>
+    </div>
+    <div class="hero-art">
+      <img src="assets/work-17.jpg" alt="对话归档台实机界面截图：右侧为归档摘要区，三条要点分红、绿、黄三档并各带原文锚点，左侧是带序号的会话原文，顶部显示本地模型 qwen3:8b 与隐私模式、自动归档开关" data-en-alt="Screenshot of the Conversation Digest UI: the right panel lists three takeaways colour-coded by tier, each with source anchors; the left panel shows the numbered transcript; the top bar shows local model qwen3:8b plus privacy-mode and auto-archive toggles" width="1280" height="720">
+      <div class="hero-note" data-en="Real UI capture · not a mockup">实机界面截图 · 非设计稿</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="wrap"><span data-en="Three tiers of takeaways"><b>01</b> 三档结构化要点</span><span data-en="Anchors back to source"><b>02</b> 原文锚点回链</span><span data-en="Strict JSON output"><b>03</b> 严格 JSON 约束</span><span data-en="Rule-based fallback"><b>04</b> 本地规则降级</span><span data-en="Cross-session search"><b>05</b> 归档库跨会话检索</span></div></div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">01 / WHY THIS SHAPE</span><h2 class="display" data-en="Evaluated first, then built small">先评估，再决定做多小</h2></div>
+      <p data-en="The starting point was not “build a summariser” but a product-requirement review: score the feature on five dimensions, then decide whether it should exist and how small the first version may be.">起点不是「做个总结器」，而是一次产品需求评估：先在五个维度上打分，再决定这个功能该不该做、第一版能小到什么程度。</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="五维需求评估表，窄屏可横向滚动 / Five-dimension requirement review table; scroll horizontally on small screens">
+      <table>
+        <thead><tr><th data-en="Dimension">维度</th><th data-en="Reading">判断</th></tr></thead>
+        <tbody>
+          <tr><td><b data-en="Pain severity">痛点强度</b></td><td data-en="Real: long conversations mean scrolling back through dozens of messages to find one decision.">确实存在：会话越长，回头翻几十条找某个结论的成本越高。</td></tr>
+          <tr><td><b data-en="Frequency">使用频率</b></td><td data-en="Not the top tier: only some users revisit history; most read once and leave.">不是最高档：只有部分重度用户会反复回看，多数人读完就走。</td></tr>
+          <tr><td><b data-en="Dev cost">开发成本</b></td><td data-en="Cheap if it stays a single-session summary; a full-archive index would raise cost sharply.">只做单会话摘要便宜；要做全库摘要索引，成本明显上升。</td></tr>
+          <tr><td><b data-en="Effect">解决效果</b></td><td data-en="Decision available: a manual trigger gives the user the choice instead of summarising behind their back.">可控：自动总结会改变用户行为，手动触发把选择权还给用户。</td></tr>
+          <tr><td><b data-en="Side effects">副作用</b></td><td data-en="Auto-summarising risks silently dropping detail the user did not notice; manual keeps the original untouched until asked.">自动总结可能悄悄丢掉用户没注意到的细节；手动模式下原文在被要求之前保持原样。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice" style="margin-top:22px"><strong data-en="Conclusion: ">结论：</strong><span data-en="Ship it, but start as a manually triggered lightweight MVP — not an always-on auto-summariser.">应该做，但以「手动触发的轻量 MVP」起步，而不是默认自动跑的总结器。</span></div>
+  </div>
+</section>
+
+<section id="shape">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">02 / SHAPE</span><h2 class="display" data-en="Two panels, three tiers, one anchor per point">两栏、三档、每条都能回到原句</h2></div>
+      <p data-en="Left: the transcript with message indices. Right: takeaways colour-coded by tier, each carrying anchors, a regenerate action and a delete action.">左边是带序号的消息原文，右边是按档位分色的要点卡：每条都带原文锚点，可以单独重新生成，也可以单条删除。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="big">01</span><div><h3 data-en="Three tiers, not a flat list">三档，不是一坨要点</h3><p data-en="Core conclusion, supporting detail, action item. Tiers are the contract: the reader scans conclusions first and only descends when they need evidence.">核心结论、细节补充、待办行动。分档本身就是约定：先看结论，需要证据时再往下读。</p></div></div>
+      <div class="flow-step"><span class="big">02</span><div><h3 data-en="Anchors back to the exact line">锚点回到那一句</h3><p data-en="Every point stores which messages it came from; clicking an anchor scrolls to that message and highlights it, so a summary is never taken on faith.">每条要点都记着它来自哪几条消息；点锚点跳到对应消息并高亮。摘要不必被信任，它可以被核对。</p></div></div>
+      <div class="flow-step"><span class="big">03</span><div><h3 data-en="Single-point controls">单条可动的编辑权</h3><p data-en="One bad point does not force a full regeneration: delete that point or regenerate that point only. Long transcripts can also be pasted in directly.">一条要点写歪了，不必整篇重跑：可以只删这一条，或只重生这一条；也支持直接粘贴自定义对话。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="engine">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">03 / ENGINE</span><h2 class="display" data-en="One shape of output, two engines">输出只有一种形状，引擎有两套</h2></div>
+      <p data-en="The downstream reader does not care who wrote the summary. Both paths must produce the same JSON: title, points, anchors, tier.">下游不关心摘要出自谁；两条路必须吐出同一种 JSON：标题、要点、锚点、等级。</p>
+    </div>
+    <div class="figure-grid">
+      <figure class="shot">
+        <img src="assets/work-17.jpg" alt="摘要区顶部显示本地模型 qwen3:8b，每条要点标题旁标注档位，正文下方挂原文锚点与重新生成、删除控件" data-en-alt="The summary panel header shows local model qwen3:8b; each takeaway is labelled with its tier and carries source anchors, a regenerate control and a delete control" width="1280" height="720" loading="lazy">
+        <figcaption><b data-en="In the UI: ">界面上能看到：</b><span data-en="model status sits in the header, tier labels sit on each card, anchors sit under the text. If the model fails, the status line changes and the cards still appear — that is the fallback working.">模型状态在顶栏、档位标在卡片上、锚点在正文下方。模型挂掉时状态行会变，但卡片照样出来，那就是降级在起作用。</span></figcaption>
+      </figure>
+      <div class="diagram">
+        <svg viewBox="0 0 420 400" role="img" aria-label="双层引擎示意图：优先调用本机 Ollama 返回严格 JSON，模型不可用或隐私模式开启时降级为浏览器本地规则摘要，两条路径输出同一种结构">
+          <rect x="0" y="0" width="420" height="400" fill="#fffdf6"/>
+          <text x="14" y="26" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#c7362a">双层引擎（结构示意）</text>
+          <rect x="120" y="46" width="280" height="56" fill="#ffd23f" stroke="#151515" stroke-width="3"/>
+          <text x="136" y="70" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#151515">首选：本机 Ollama · qwen3:8b</text>
+          <text x="136" y="90" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">要求严格 JSON：标题 / 要点 / 锚点 / 等级</text>
+          <path d="M260 102 L260 148" stroke="#151515" stroke-width="3" marker-end="url(#a)"/>
+          <text x="270" y="130" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#625d52">解析校验</text>
+          <rect x="120" y="150" width="280" height="56" fill="#b9efcb" stroke="#151515" stroke-width="3"/>
+          <text x="136" y="174" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#151515">统一输出：结构化要点 + 原文锚点</text>
+          <text x="136" y="194" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">下游只认这一种形状</text>
+          <path d="M120 78 L60 78 L60 240 L116 240" stroke="#c7362a" stroke-width="3" fill="none" marker-end="url(#c)"/>
+          <text x="14" y="160" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#c7362a">模型不可用</text>
+          <text x="14" y="176" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#c7362a">或隐私模式开启</text>
+          <rect x="120" y="212" width="280" height="56" fill="#ffe59a" stroke="#151515" stroke-width="3"/>
+          <text x="136" y="236" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#151515">降级：本地规则摘要</text>
+          <text x="136" y="256" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">关键词命中 + 句长打分，抽重点句</text>
+          <path d="M260 268 L260 300" stroke="#151515" stroke-width="3" marker-end="url(#a)" fill="none"/>
+          <rect x="120" y="302" width="280" height="56" fill="#b9efcb" stroke="#151515" stroke-width="3"/>
+          <text x="136" y="326" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#151515">同一种 JSON 结构</text>
+          <text x="136" y="346" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">页面渲染逻辑完全不用改</text>
+          <text x="122" y="386" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#625d52">隐私模式或模型缺失时，内容全程不出本机。</text>
+          <defs>
+            <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#151515"/></marker>
+            <marker id="c" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#c7362a"/></marker>
+          </defs>
+        </svg>
+        <p class="tiny" style="margin:10px 2px 0" data-en="Two engines, one output contract. The fallback is not a failure state — it is the reason the demo never stops.">两套引擎、一份输出契约。降级不是一个失败状态，它是演示永不中断的原因。</p>
+      </div>
+    </div>
+    <div class="notice warn" style="margin-top:22px"><strong data-en="Why degrade at all: ">为什么要留降级：</strong><span data-en="A local model can be missing, still loading, or slow on a long transcript. If the UI only knows how to render “model output”, every one of those moments looks like a broken product; a rule-based path keeps the structure identical and the page honest about which engine produced it.">本机模型可能没启动、还在加载、或在长文本上很慢。如果前端只会渲染「模型输出」，这些时刻都会表现为产品坏了；规则路径让结构保持一致，界面也能如实说明这一份是谁生成的。</span></div>
+  </div>
+</section>
+
+<section id="memory">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">04 / P1 · P2</span><h2 class="display" data-en="From one session to a searchable archive">从单会话，到能搜的归档库</h2></div>
+      <p data-en="Two increments after the MVP: make summaries happen on their own when you leave a session, then make the whole archive searchable.">MVP 之后做了两轮增量：先让摘要在离开会话时自动发生，再让整个归档能跨会话搜索。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="big">P1</span><div><h3 data-en="Auto-archive + smart title">自动归档 + 智能命名</h3><p data-en="Switching away from a session generates its summary in the background and caches it in localStorage, so returning shows it immediately; the model also produces a session title capped at 12 characters.">切走会话时后台为它生成摘要并缓存进 localStorage，回来立刻就有；模型顺带产出不超过 12 字的会话标题。</p></div></div>
+      <div class="flow-step"><span class="big">P2</span><div><h3 data-en="Archive library with search">归档库 + 全局检索</h3><p data-en="One click into an archive view: per-session archive stats, cross-session keyword search over every point's title and body with hit highlighting, topic tags grouped by session, and a jump back to the originating session.">一键进入归档库：按会话统计归档情况，跨会话检索每条要点的标题与正文并高亮命中，按会话聚合主题标签，点任意条目直接跳回对应会话。</p></div></div>
+    </div>
+    <div class="notice" style="margin-top:20px"><strong data-en="Storage boundary: ">存储边界：</strong><span data-en="Everything persists in localStorage on one machine. Cross-device sync would need a backend service, and this local build deliberately does not have one.">数据全部落在本机 localStorage。多端同步需要后端服务，本地版明确不做。</span></div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">05 / CHECKS</span><h2 class="display" data-en="Three checks, all green">三项验证，全部通过</h2></div>
+      <p data-en="A prototype that cannot be checked is a mockup. These three were run before the build was called done.">不能验证的原型只是效果图；这三项是把它算作「做完」之前实际跑过的。</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="验证项与结果表，窄屏可横向滚动 / Verification table; scroll horizontally on small screens">
+      <table>
+        <thead><tr><th data-en="Check">验证项</th><th data-en="What it covers">覆盖范围</th><th data-en="Result">结果</th></tr></thead>
+        <tbody>
+          <tr><td><b data-en="Parser unit tests">解析器单测</b></td><td data-en="17 cases over the strict-JSON parser: malformed output, missing fields, wrong tier labels, anchor indices out of range.">17 项，覆盖严格 JSON 解析：结构不合法、字段缺失、档位标签错误、锚点越界等。</td><td data-en="All pass.">全部通过。</td></tr>
+          <tr><td><b data-en="Real model chain">真实模型链路</b></td><td data-en="One real run against local Ollama, checking that all 6 takeaways come back with anchors and tiers.">对本机 Ollama 实跑一次，核对 6 条要点是否都带回锚点与档位。</td><td data-en="6 / 6 points returned.">6 条要点全回。</td></tr>
+          <tr><td><b data-en="Page self-check">页面自检</b></td><td data-en="Load, generate, delete one point, regenerate one point, then read the console.">加载、生成、删一条、重生一条，再读控制台。</td><td data-en="0 console errors.">0 条 console 错误。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">06 / SCOPE</span><h2 class="display" data-en="What it is, and what it deliberately is not">它是什么，以及刻意不做什么</h2></div>
+      <p data-en="Written for a portfolio: the boundary is part of the deliverable.">放进作品集的前提是把边界一起写清楚，边界本身就是交付的一部分。</p>
+    </div>
+    <div class="panel">
+      <ul class="clean" style="margin-top:0">
+        <li data-en="It is a front-end MVP: single page, no framework dependency, data in localStorage, summarisation from a local model or a local rule set.">这是一个前端 MVP：单页面、不依赖框架，数据在 localStorage，摘要来自本机模型或本地规则。</li>
+        <li data-en="It is not a production privacy product. Privacy mode keeps content off the network in this build, but it is a switch on a prototype, not a hardened guarantee.">它不是生产级隐私产品。这一版隐私开关确实让内容不出本机，但它是一个原型上的开关，不是经过加固的承诺。</li>
+        <li data-en="There is no backend, so no accounts, no multi-device sync and no server-side archive index — by decision, not by omission.">没有后端，因此没有账号、没有多端同步、没有服务端归档索引；这是决定，不是遗漏。</li>
+        <li data-en="The model is qwen3:8b via Ollama; summary quality is capped by that model, and the anchors are the part that keeps quality checkable.">模型是本机 Ollama 的 qwen3:8b，摘要质量上限由这个模型决定；锚点就是让质量可以被核对的那一环。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div><h2 class="display" data-en="Trust nothing you cannot click back to">不能点回去核对的摘要，不该被信</h2><p data-en="The tier split is presentation. The anchors are the actual design: they turn “the model said so” into “here is the line it came from”.">分档只是呈现方式，锚点才是真正的设计：它把「模型这么说」变成「它来自这一句」。</p></div>
+    <a class="btn" style="background:var(--yellow)" href="index.html#works" data-en="← All works">← 回到全部作品</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot"><span>洪昺森 · 互动媒体艺术 / 游戏设计作品集 · NO.18</span><span><a href="index.html#works" data-en="All works">全部作品</a> · <a href="about.html" data-en="About">关于</a></span></div>
+  <p class="wrap tiny" style="margin-top:10px" data-en="Screenshot is from the prototype's own UI; the conversation shown is a product requirement review used as test data.">截图来自原型自身界面；画面中的对话是作为测试数据使用的产品需求评估。</p>
+</footer>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const q=new URLSearchParams(location.search).get('lang');
+  let lang=q==='en'||q==='zh'?q:(()=>{try{return localStorage.getItem('pf-lang')==='en'?'en':'zh'}catch(e){return 'zh'}})();
+  const nodes=[...document.querySelectorAll('[data-en]')];
+  nodes.forEach(el=>{el.dataset.zh=el.innerHTML});
+  function apply(){
+    root.lang=lang==='en'?'en':'zh-CN';
+    document.title=lang==='en'?'Conversation Digest — AI Summary MVP · Bingsen Hong':'对话归档台 · AI 对话总结 MVP · 洪昺森作品集';
+    const desc=document.querySelector('meta[name="description"]');
+    if(desc){if(!desc.dataset.zh)desc.dataset.zh=desc.content;desc.content=lang==='en'?desc.dataset.enDescription:desc.dataset.zh;}
+    const ogLocale=document.querySelector('meta[property="og:locale"]');
+    if(ogLocale)ogLocale.content=lang==='en'?'en_US':'zh_CN';
+    nodes.forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.zh});
+    document.getElementById('langToggle').textContent=lang==='en'?'中文':'EN';
+    document.getElementById('langToggle').setAttribute('aria-label',lang==='en'?'中文 · Switch to Chinese':'EN · Switch to English');
+    document.querySelectorAll('img[data-en-alt]').forEach(img=>{if(!img.dataset.zhAlt)img.dataset.zhAlt=img.alt;img.alt=lang==='en'?img.dataset.enAlt:img.dataset.zhAlt});
+  }
+  document.getElementById('langToggle').addEventListener('click',()=>{
+    lang=lang==='en'?'zh':'en';
+    try{localStorage.setItem('pf-lang',lang)}catch(e){}
+    const url=new URL(location.href);if(lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(null,'',url);apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
