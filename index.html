@@ -13,7 +13,7 @@
 <!-- 社交分享卡片：og:image 使用本仓库自托管封面（2026-09-24 修复：不再依赖外部部署域名） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：技术策划 / 关卡验证 / 游戏 UX。22 个作品，含关卡节奏拆解与验证案例、学位作品《澳里·光景》；其中 11 个可在浏览器直接打开。">
+<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：技术策划 / 关卡验证 / 游戏 UX。22 个作品，含关卡节奏拆解与验证案例、学位作品《澳里·光景》；其中 12 个可在浏览器直接打开。">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/">
 <meta property="og:site_name" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
 <meta property="og:locale" content="zh_CN">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="夜色原野与琥珀微光，极小的人影站在地平线上">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta name="twitter:description" content="22 个作品，含语音博弈项目《喊出来！》与学位作品《澳里·光景》；其中 11 个可在浏览器直接打开。">
+<meta name="twitter:description" content="22 个作品，含语音博弈项目《喊出来！》与学位作品《澳里·光景》；其中 12 个可在浏览器直接打开。">
 <meta name="twitter:image" content="https://duyv0826.github.io/game-portfolio/og-cover-microlight-2026-12.jpg">
 <meta name="twitter:image:alt" content="夜色原野与琥珀微光，极小的人影站在地平线上">
 <link rel="canonical" href="https://duyv0826.github.io/game-portfolio/">
@@ -844,11 +844,11 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-cover">
             <img src="assets/work-5.jpg" alt="YOLOv8 车型识别系统 封面" loading="lazy" width="1280" height="720">
             <span class="work-no">06</span>
-            <span class="work-status">已完成</span>
+            <span class="work-status playable">已完成</span>
           </div>
           <div class="work-body">
             <p class="work-type">视觉研究</p>
-            <h3 class="work-title">YOLOv8 车型识别系统</h3>
+            <h3 class="work-title"><a href="yolov8-su7.html">YOLOv8 车型识别系统</a></h3>
             <p class="work-desc">用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下 nano 更划算。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">数据增强</span></div>
           </div>
@@ -1342,6 +1342,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Python', 'YOLOv8', 'OpenCV', '数据增强'],
     cover: 'assets/work-5.jpg',
+    link: 'yolov8-su7.html',
     desc: '用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下 nano 更划算。',
     detail: '采用"正反样本"策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），90/5/5 划分；对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数），640×640 输入、300 轮训练，验证小数据集下 nano 模型已达最优性价比；导出 ONNX 解除框架依赖，支持边缘设备实时部署。',
     story: ["目标是在资源受限的边缘设备上实时识别小米 SU7 车型。采用「正反样本」策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），按 90/5/5 划分训练 / 验证 / 测试。", "对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数）两个模型：统一 640×640 输入、300 轮训练，验证小数据集下 nano 模型已达到最优性价比。", "导出 ONNX 解除框架依赖，支持跨平台边缘部署，为「小样本 + 轻量模型」的落地方案提供完整链路。"]
