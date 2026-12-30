@@ -13,7 +13,7 @@
 <!-- 社交分享卡片：og:image 使用本仓库自托管封面（2026-09-24 修复：不再依赖外部部署域名） -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：技术策划 / 关卡验证 / 游戏 UX。22 个作品，含关卡节奏拆解与验证案例、学位作品《澳里·光景》；其中 13 个可在浏览器直接打开。">
+<meta property="og:description" content="澳门科技大学游戏设计方向在读硕士，求职方向：技术策划 / 关卡验证 / 游戏 UX。22 个作品，含关卡节奏拆解与验证案例、学位作品《澳里·光景》；其中 14 个可在浏览器直接打开。">
 <meta property="og:url" content="https://duyv0826.github.io/game-portfolio/">
 <meta property="og:site_name" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
 <meta property="og:locale" content="zh_CN">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="夜色原野与琥珀微光，极小的人影站在地平线上">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="洪昺森 · 互动媒体艺术 / 游戏设计作品集">
-<meta name="twitter:description" content="22 个作品，含语音博弈项目《喊出来！》与学位作品《澳里·光景》；其中 13 个可在浏览器直接打开。">
+<meta name="twitter:description" content="22 个作品，含语音博弈项目《喊出来！》与学位作品《澳里·光景》；其中 14 个可在浏览器直接打开。">
 <meta name="twitter:image" content="https://duyv0826.github.io/game-portfolio/og-cover-microlight-2026-12.jpg">
 <meta name="twitter:image:alt" content="夜色原野与琥珀微光，极小的人影站在地平线上">
 <link rel="canonical" href="https://duyv0826.github.io/game-portfolio/">
@@ -831,11 +831,11 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-cover">
             <img src="assets/work-2.jpg" alt="Android 互动贪吃蛇 封面" loading="lazy" width="1280" height="720">
             <span class="work-no">05</span>
-            <span class="work-status">已完成</span>
+            <span class="work-status playable">已完成</span>
           </div>
           <div class="work-body">
             <p class="work-type">游戏设计</p>
-            <h3 class="work-title">Android 互动贪吃蛇</h3>
+            <h3 class="work-title"><a href="snake-touch.html">Android 互动贪吃蛇</a></h3>
             <p class="work-desc">用 Kotlin 在 Android Studio 独立开发贪吃蛇，针对触控转向延迟重调判定窗口与滑动灵敏度，靠逐档试玩定出手感，没做帧级延迟测量。</p>
             <div class="work-tags"><span class="tag">Android Studio</span><span class="tag">Kotlin</span><span class="tag">触控交互</span></div>
           </div>
@@ -1331,6 +1331,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Android Studio', 'Kotlin', '触控交互'],
     cover: 'assets/work-2.jpg',
+    link: 'snake-touch.html',
     desc: '用 Kotlin 在 Android Studio 独立开发贪吃蛇，针对触控转向延迟重调判定窗口与滑动灵敏度，靠逐档试玩定出手感，没做帧级延迟测量。',
     detail: '用 Kotlin 完成 Android 端贪吃蛇：游戏核心逻辑编码、触控操控与碰撞检测，并整合多场景音效资源。开发覆盖从工程搭建到功能实现的全流程，验证了触控方案在移动端的实际操作手感。',
     story: ["独立完成的移动端游戏，用 Kotlin + Android Studio 覆盖从界面到逻辑的完整开发流程。", "核心实现屏幕触控操控、碰撞检测（边界与自身）、实时暂停与得分统计，并整合多场景音效资源；针对移动端交互习惯优化操作手感与反馈。", "能核对的是实现清单：边界与自身两套碰撞判定分别落地，暂停与得分作为独立状态维护，音效按场景事件触发；触控手感靠逐档试判定窗口与灵敏度调出来，没做帧级输入延迟测量，因此这里不给毫秒数。"]

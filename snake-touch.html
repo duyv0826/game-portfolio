@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/snake-touch.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android 互动贪吃蛇 · 洪昺森作品集</title>
+<meta name="description" content="Kotlin 独立开发的 Android 贪吃蛇：滑动转向、两套碰撞判定（边界与自身）、暂停与得分状态、按场景事件触发音效；触控判定窗口靠逐档试玩定出，未做帧级输入延迟测量。" data-en-description="A snake game written solo in Kotlin for Android: swipe steering, two separate collision checks (walls and body), independent pause and score states, and sound triggered by scene events. The swipe threshold was settled by trying a few settings in hand; no frame-level input-latency measurement was taken.">
+<meta property="og:title" content="Android 互动贪吃蛇 — 触控手感是一档一档试出来的">
+<meta property="og:description" content="Kotlin + Android Studio：滑动转向、两套碰撞、暂停与得分独立状态、场景音效；判定窗口逐档试玩，未做帧级延迟测量。">
+<meta property="og:image" content="https://duyv0826.github.io/game-portfolio/assets/work-2.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--ink:#151515;--paper:#f6f0df;--yellow:#ffd23f;--orange:#ff6b35;--red:#c7362a;--blue:#0b68b3;--cyan:#31d6d0;--muted:#625d52;--line:3px solid var(--ink);--shadow:7px 7px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;line-height:1.75}img{display:block;max-width:100%;height:auto}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.display{font-family:Impact,"Arial Black","Microsoft YaHei",sans-serif;font-weight:900;letter-spacing:.03em}.top{position:sticky;top:0;z-index:20;background:rgba(246,240,223,.96);border-bottom:var(--line);backdrop-filter:blur(10px)}.nav{min-height:66px;display:flex;align-items:center;gap:18px}.brand{text-decoration:none;font-weight:900;letter-spacing:.06em;margin-right:auto}.brand span{color:var(--red)}.nav a{font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent}.nav a:hover,.nav a:focus-visible{border-color:var(--red)}.lang{border:2px solid var(--ink);background:var(--yellow);padding:5px 11px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}.lang:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.hero{position:relative;overflow:hidden;border-bottom:var(--line);background:var(--orange)}.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#151515 1.3px,transparent 1.3px);background-size:18px 18px;opacity:.15;pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center;padding:64px 0 70px}.kicker{display:inline-block;background:var(--ink);color:var(--paper);padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.15em;transform:rotate(-2deg)}.hero h1{font-size:clamp(44px,6.2vw,80px);line-height:.98;margin:24px 0 10px;letter-spacing:-.03em;color:var(--paper);text-shadow:4px 4px 0 var(--ink),8px 8px 0 rgba(21,21,21,.35);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}.hero h1 small{display:block;font-size:clamp(15px,1.9vw,22px);letter-spacing:.1em;margin-top:18px;-webkit-text-stroke:0;text-shadow:none}.lead{max-width:600px;color:#2a1a12;font-size:15px;margin:18px 0 0;background:rgba(246,240,223,.92);padding:10px 14px;border:3px solid var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}.btn{display:inline-block;text-decoration:none;border:var(--line);background:var(--paper);padding:11px 20px;font-weight:900;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-size:14px;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}.btn.primary{background:var(--red);color:#fff}.hero-art{position:relative;transform:rotate(-2deg)}.hero-art img{border:4px solid var(--ink);box-shadow:11px 11px 0 var(--ink)}.hero-note{position:absolute;left:-18px;bottom:-22px;background:var(--paper);border:3px solid var(--ink);padding:7px 13px;font-size:12px;font-weight:800;transform:rotate(-3deg)}.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:var(--line)}.ticker .wrap{display:flex;gap:34px;white-space:nowrap;padding:10px 0;font-weight:900;font-size:13px;letter-spacing:.08em}.ticker b{color:var(--yellow)}section{padding:72px 0 0}.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}.sec-no{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--red)}.sec-head h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:8px 0 0;letter-spacing:-.02em}.sec-head p{max-width:470px;color:var(--muted);font-size:14px;margin:0}.panel{background:#fffdf6;border:var(--line);box-shadow:var(--shadow);padding:28px}.flow{display:flex;flex-direction:column;gap:14px}.flow-step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;border:var(--line);padding:18px 20px;background:#fffdf6}.flow-step .big{font-family:Impact,sans-serif;font-size:34px;color:var(--red);line-height:1}.flow-step h3{margin:0 0 4px;font-size:18px}.flow-step p{margin:0;color:var(--muted);font-size:13.5px}.table-wrap{overflow-x:auto;border:var(--line);box-shadow:var(--shadow);background:#fffdf6}table{width:100%;border-collapse:collapse;min-width:640px;font-size:13.5px}th,td{text-align:left;padding:14px 17px;border-bottom:2px solid #d8d0c0;vertical-align:top}th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.08em}tr:last-child td{border-bottom:0}td b{font-weight:900}code{background:#eee7d8;padding:1px 5px;color:var(--ink)}.notice{margin-top:20px;border-left:6px solid var(--blue);background:#e8f4fb;padding:13px 18px;font-size:13.5px}.notice.warn{border-color:var(--orange);background:#fff0df}.notice strong{font-weight:900}.shot{margin:0;border:var(--line);background:var(--ink);box-shadow:6px 6px 0 rgba(21,21,21,.18)}.shot figcaption{background:var(--paper);color:var(--muted);font-size:12px;padding:11px 15px;border-top:var(--line)}.shot figcaption b{color:var(--ink)}.todo{border:3px dashed var(--red);background:#fff6f4;padding:18px 20px;color:var(--red);font-weight:800;font-size:13.5px}.todo p{margin:6px 0 0;color:#8d2b22;font-weight:600}.tiny{font-size:12px;color:var(--muted)}ul.clean{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}ul.clean li+li{margin-top:7px}.cta{margin:72px 0 0;background:var(--ink);color:var(--paper);border-top:var(--line);border-bottom:var(--line);position:relative;overflow:hidden}.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--yellow) 1.5px,transparent 1.5px);background-size:20px 20px;opacity:.2}.cta-inner{position:relative;padding:52px 0;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:clamp(28px,3.8vw,44px);line-height:1.1;margin:0 0 10px}.cta p{margin:0;color:#e9e2d2;max-width:650px;font-size:14px}.cta .btn{flex:none;background:var(--yellow)}footer{padding:28px 0 40px;font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{font-weight:800}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:650px}.sec-head{align-items:start;flex-direction:column;gap:10px}.cta-inner{align-items:flex-start;flex-direction:column}.hero-note{left:8px}}
+@media(max-width:600px){.wrap{width:min(100% - 26px,1180px)}.nav{gap:12px;min-height:60px}.nav .nav-link{display:none}.brand{font-size:13px}.hero-grid{padding:44px 0 48px;gap:34px}.hero h1{text-shadow:3px 3px 0 var(--ink),5px 5px 0 rgba(21,21,21,.35)}.hero-note{font-size:10px;bottom:-16px}.panel{padding:20px 17px;box-shadow:4px 4px 0 var(--ink)}.flow-step{grid-template-columns:40px 1fr;padding:15px}section{padding-top:52px}.btn{padding:10px 15px}.ticker .wrap{gap:22px;font-size:11px}.cta-inner{padding:38px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--yellow);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html#works">PORTFOLIO<span>.</span>NO.05</a>
+    <a class="nav-link" href="#threshold" data-en="Threshold">判定窗口</a>
+    <a class="nav-link" href="#state" data-en="State">状态</a>
+    <a class="nav-link" href="#scope" data-en="Scope">边界</a>
+    <a class="btn ghost" style="padding:6px 12px;box-shadow:3px 3px 0 var(--ink)" href="index.html#works" data-en="← All works">← 全部作品</a>
+    <button class="lang" id="langToggle" type="button" aria-label="EN · Switch to English">EN</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker" data-en="GAME DESIGN · MOBILE TOUCH">游戏设计 · 移动触控</span>
+      <h1>互动贪吃蛇<small class="display" data-en="KOTLIN · SWIPE THRESHOLD · TWO COLLISIONS">一档一档试出来的手感</small></h1>
+      <p class="lead" data-en="Written solo in Kotlin on Android Studio. The interesting part is not the snake logic — it is deciding how far a thumb has to move before the game agrees that you meant to turn.">Kotlin + Android Studio 独立完成。真正要决定的不是蛇怎么走，而是拇指要滑多远，游戏才承认这是一次转向。</p>
+      <div class="actions">
+        <a class="btn primary" href="#threshold" data-en="▶ The threshold problem">▶ 判定窗口这道题</a>
+        <a class="btn ghost" href="index.html#works" data-en="← Back to all works">← 返回作品集</a>
+      </div>
+      <p class="tiny" style="margin-top:16px;background:rgba(246,240,223,.92);padding:8px 12px;border:3px solid var(--ink)" data-en="No frame-level input-latency measurement was taken for this build, so this page quotes no millisecond figure. Hand feel here is a few discrete threshold settings tried in hand, not a measured latency curve.">这一版没有做帧级输入延迟测量，所以本页不出现毫秒数。手感来自少数几档判定窗口的实际试玩，不是一条测出来的延迟曲线。</p>
+    </div>
+    <div class="hero-art">
+      <img src="assets/work-2.jpg" alt="Android 模拟器中的贪吃蛇界面：分数 110、最高 150，棋盘上有蛇身与红色食物，中央覆盖「游戏结束」面板与「重新开始」按钮" data-en-alt="The snake game running in an Android emulator: score 110, best 150, snake body and a red food dot on the board, with a Game Over panel and Restart button overlaid" width="1280" height="720">
+      <div class="hero-note" data-en="Emulator capture · real build">模拟器实机 · 非设计稿</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="wrap"><span><b>01</b> Kotlin 独立开发</span><span><b>02</b> 滑动转向</span><span><b>03</b> 边界 + 自身两套碰撞</span><span><b>04</b> 暂停与得分独立状态</span><span><b>05</b> 场景事件音效</span></div></div>
+
+<section id="threshold">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">01 / THRESHOLD</span><h2 class="display" data-en="The hard part is the threshold">难的不是蛇，是阈值</h2></div>
+      <p data-en="A swipe is a continuous gesture; a snake moves in four discrete directions. Something has to convert one into the other, and that converter is where the feel lives.">滑动是连续手势，蛇只走四个方向。中间必须有一层把前者变成后者，手感就住在这层里。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="big">01</span><div><h3 data-en="Too small: every micro-move turns">太小：轻微挪动就转向</h3><p data-en="The snake reacts to noise — a thumb resting on the screen keeps re-triggering directions, which reads as “the game is twitchy”.">蛇会开始对噪声做反应：拇指只是贴在屏上挪了一点，方向就被反复改写，玩家读到的结论是「这游戏很抖」。</p></div></div>
+      <div class="flow-step"><span class="big">02</span><div><h3 data-en="Too large: turns feel late">太大：滑了没反应</h3><p data-en="The user swipes and nothing happens until the finger travels far, which reads as “input is laggy” even though nothing is actually slow.">玩家滑了一下却什么都没发生，要等手指走出很远才转向。明明没有任何环节变慢，体感却像「输入有延迟」。</p></div></div>
+      <div class="flow-step"><span class="big">03</span><div><h3 data-en="Settled by trying, not by a formula">靠试，不靠公式</h3><p data-en="A few discrete settings were played in hand until the turn landed where the thumb expected it. This is a feel decision, and it is honest to call it one.">少数几档设置逐档打，打到“拇指还没滑完、蛇已经转了”为止。这是手感判断，如实写成手感判断。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="state">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">02 / STATE</span><h2 class="display" data-en="Score, pause, game over are three states">得分、暂停、结束是三个状态</h2></div>
+      <p data-en="The screenshot shows the end state: score 110, best 150, a Game Over panel and a Restart button. That panel is a state, not a popup bolted on top of the loop.">截图就是结束态：分数 110、最高 150、结束面板与重新开始按钮。那块面板是一个状态，不是循环外面临时贴上去的弹窗。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="big">01</span><div><h3 data-en="Two collisions, kept separate">两套碰撞，分开实现</h3><p data-en="Wall collision and self collision are different failures with different feedback; keeping them as two checks makes it obvious which one fired.">撞墙和撞自己不是同一种失败，反馈也不同；做成两套判定，出问题时能一眼看出是哪一套触发。</p></div></div>
+      <div class="flow-step"><span class="big">02</span><div><h3 data-en="Pause is its own state">暂停是独立状态</h3><p data-en="Pausing does not mean “stop drawing”: the loop still needs to know it is paused so that resume does not replay lost frames.">暂停不等于“停止绘制”：循环必须知道自己处于暂停，恢复时才不会把丢掉的帧补播一遍。</p></div></div>
+      <div class="flow-step"><span class="big">03</span><div><h3 data-en="Score and best score">分数与最高分</h3><p data-en="The screenshot carries both: the run score and a best score kept across runs. Persisting the best is the difference between a demo and something a player returns to.">截图里两个数都在：本局分数与跨局保留的最高分。最高分能留下，才谈得上有人愿意再来一局。</p></div></div>
+    </div>
+    <figure class="shot">
+      <img src="assets/work-2.jpg" alt="结束面板覆盖在棋盘上：红色「游戏结束」字样、分数 110，下方是绿色「重新开始」按钮，右上角保留本局分数与最高 150" data-en-alt="The Game Over panel over the board: red wording, score 110, a green Restart button, with the run score and best 150 still visible in the corner" width="1280" height="720" loading="lazy">
+      <figcaption><b data-en="Readable in this frame: ">这一帧能读到的：</b><span data-en="run score 110, best 150, an end panel with a restart path, and a board with body segments plus one food dot. It does not show the pause state or the threshold values.">本局 110、最高 150、结束面板给了重新开始的入口、棋盘上有蛇身分段与一个食物点。它不展示暂停状态，也不展示阈值。</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="audio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">03 / AUDIO</span><h2 class="display" data-en="Sound belongs to events, not to the loop">音效挂在事件上，不挂在循环里</h2></div>
+      <p data-en="Eating, wall hit, self hit, pause, resume — each maps to its own clip. Playing a clip from inside the frame loop is how audio piles up and starts sounding broken.">吃到、撞墙、撞自己、暂停、恢复各有各的片段。在帧循环里直接播音效，是最容易把声音堆叠成一团的做法。</p>
+    </div>
+    <div class="notice" data-en="Each clip is fired once from the event that owns it, so eating twice in a row gives two sounds and a wall hit never stutters into a loop. Nothing is polled per frame and there is no continuous background track underneath.">每个片段由拥有它的事件触发一次：连着吃到两次就有两声，撞墙不会因为连续帧而叠成一串。没有按帧轮询，也没有垫在底下的循环音轨。</div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">04 / SCOPE</span><h2 class="display" data-en="What this page will not claim">这页不会替你声称的事</h2></div>
+      <p data-en="Written down before the page ships, so the page cannot quietly grow a bigger claim later.">先写下来，免得页面日后自己长出更大的说法。</p>
+    </div>
+    <div class="panel">
+      <ul class="clean" style="margin-top:0">
+        <li data-en="No frame-level input-latency number. The threshold was tuned by hand across a few settings; that is a feel judgement, not a measurement.">不给帧级输入延迟数字。判定窗口是少数几档手工试出来的，那是手感判断，不是测量结果。</li>
+        <li data-en="No threshold values either. The few settings were changed on the fly while playing and never logged, so the page keeps the conclusion and the direction of the trade-off instead of rebuilding a table that looks precise.">也不给判定窗口的具体档位数值。那几档是边打边改、没有留记录，本页只保留结论与取舍方向，不回头补一张看起来精确的表。</li>
+        <li data-en="No gameplay recording on this page. The only moving-image evidence that exists is the still frame above; the touch feel is described, not demonstrated.">本页没有操作录屏。手上现有的动态证据只有上面那一帧静态截图，手感是被描述的，不是被演示的。</li>
+        <li data-en="Single-device, single-player, offline. There is no leaderboard service and no account system.">单机、单人、离线；没有排行榜服务，也没有账号体系。</li>
+        <li data-en="One game mode, one board size. No level progression, no obstacles, no skins.">单一玩法、固定棋盘；没有关卡推进、没有障碍物、没有皮肤系统。</li>
+        <li data-en="Kotlin on Android Studio, written solo; this is a course-scale build, not a shipped product.">Kotlin + Android Studio，独立完成；课程规模的作品，不是上架产品。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div><h2 class="display" data-en="Feel is a decision you can defend">手感是可以解释的决定</h2><p data-en="Saying “I tuned it until it felt right” is not a cop-out — as long as you can say what you were trading off, even without keeping every value you passed through.">说“调到顺手为止”不算敷衍，前提是说得清当时在权衡什么，哪怕没把经过的每个数值都留下来。</p></div>
+    <a class="btn" href="index.html#works" data-en="← All works">← 回到全部作品</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot"><span>洪昺森 · 互动媒体艺术 / 游戏设计作品集 · NO.05</span><span><a href="index.html#works" data-en="All works">全部作品</a> · <a href="about.html" data-en="About">关于</a></span></div>
+</footer>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const q=new URLSearchParams(location.search).get('lang');
+  let lang=q==='en'||q==='zh'?q:(()=>{try{return localStorage.getItem('pf-lang')==='en'?'en':'zh'}catch(e){return 'zh'}})();
+  const nodes=[...document.querySelectorAll('[data-en]')];
+  nodes.forEach(el=>{el.dataset.zh=el.innerHTML});
+  function apply(){
+    root.lang=lang==='en'?'en':'zh-CN';
+    document.title=lang==='en'?'Android Snake · Bingsen Hong':'Android 互动贪吃蛇 · 洪昺森作品集'';
+    const desc=document.querySelector('meta[name="description"]');
+    if(desc){if(!desc.dataset.zh)desc.dataset.zh=desc.content;desc.content=lang==='en'?desc.dataset.enDescription:desc.dataset.zh;}
+    const ogLocale=document.querySelector('meta[property="og:locale"]');
+    if(ogLocale)ogLocale.content=lang==='en'?'en_US':'zh_CN';
+    nodes.forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.zh});
+    document.getElementById('langToggle').textContent=lang==='en'?'中文':'EN';
+    document.getElementById('langToggle').setAttribute('aria-label',lang==='en'?'中文 · Switch to Chinese':'EN · Switch to English');
+    document.querySelectorAll('img[data-en-alt]').forEach(img=>{if(!img.dataset.zhAlt)img.dataset.zhAlt=img.alt;img.alt=lang==='en'?img.dataset.enAlt:img.dataset.zhAlt});
+  }
+  document.getElementById('langToggle').addEventListener('click',()=>{
+    lang=lang==='en'?'zh':'en';
+    try{localStorage.setItem('pf-lang',lang)}catch(e){}
+    const url=new URL(location.href);if(lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(null,'',url);apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
