@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/xv6-mlfq.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV6 MLFQ 调度器实现与可视化分析 · 洪昺森作品集</title>
+<meta name="description" content="本科毕业设计：在 XV6 教学内核把默认 Round-Robin 换成三级多级反馈队列（MLFQ），扩展进程控制块、重写 scheduler() 并加入定时器防饥饿，再用 Python 把真实调度日志画成甘特图与对比柱状图。" data-en-description="An undergraduate thesis project: replacing XV6's default Round-Robin with a three-level multi-level feedback queue (MLFQ) — extending the process control block, rewriting the scheduler, adding a timer-based anti-starvation mechanism, then turning real scheduling logs into Gantt and comparison charts with Python.">
+<meta property="og:title" content="XV6 MLFQ — 从 RR 到三级反馈队列">
+<meta property="og:description" content="改内核三个字段、重写 scheduler()、用定时器防饥饿；真实调度日志驱动甘特图与对比柱状图。">
+<meta property="og:image" content="https://duyv0826.github.io/game-portfolio/assets/work-8.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--ink:#151515;--paper:#f6f0df;--yellow:#ffd23f;--orange:#ff6b35;--red:#c7362a;--blue:#0b68b3;--cyan:#31d6d0;--muted:#625d52;--line:3px solid var(--ink);--shadow:7px 7px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;line-height:1.75}img{display:block;max-width:100%;height:auto}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.display{font-family:Impact,"Arial Black","Microsoft YaHei",sans-serif;font-weight:900;letter-spacing:.03em}.top{position:sticky;top:0;z-index:20;background:rgba(246,240,223,.96);border-bottom:var(--line);backdrop-filter:blur(10px)}.nav{min-height:66px;display:flex;align-items:center;gap:18px}.brand{text-decoration:none;font-weight:900;letter-spacing:.06em;margin-right:auto}.brand span{color:var(--red)}.nav a{font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent}.nav a:hover,.nav a:focus-visible{border-color:var(--red)}.lang{border:2px solid var(--ink);background:var(--yellow);padding:5px 11px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}.lang:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.hero{position:relative;overflow:hidden;border-bottom:var(--line);background:var(--cyan)}.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ink) 1.3px,transparent 1.3px);background-size:18px 18px;opacity:.12;pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center;padding:64px 0 70px}.kicker{display:inline-block;background:var(--ink);color:var(--paper);padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.15em;transform:rotate(-2deg)}.hero h1{font-size:clamp(50px,7.4vw,96px);line-height:.94;margin:24px 0 10px;letter-spacing:-.04em;text-shadow:4px 4px 0 var(--yellow),8px 8px 0 var(--ink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}.hero h1 small{display:block;font-size:clamp(17px,2.2vw,27px);letter-spacing:.11em;margin-top:20px;-webkit-text-stroke:0;text-shadow:none}.lead{max-width:600px;color:#292720;font-size:15px;margin:18px 0 0}.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}.btn{display:inline-block;text-decoration:none;border:var(--line);background:var(--yellow);padding:11px 20px;font-weight:900;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-size:14px;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}.btn.primary{background:var(--red);color:#fff}.btn.ghost{background:var(--paper)}.hero-art{position:relative;transform:rotate(2deg)}.hero-art img{border:4px solid var(--ink);box-shadow:11px 11px 0 var(--ink)}.hero-note{position:absolute;left:-18px;bottom:-22px;background:var(--paper);border:3px solid var(--ink);padding:7px 13px;font-size:12px;font-weight:800;transform:rotate(-3deg)}.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:var(--line)}.ticker .wrap{display:flex;gap:34px;white-space:nowrap;padding:10px 0;font-weight:900;font-size:13px;letter-spacing:.08em}.ticker b{color:var(--yellow)}section{padding:72px 0 0}.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}.sec-no{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--red)}.sec-head h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:8px 0 0;letter-spacing:-.02em}.sec-head p{max-width:470px;color:var(--muted);font-size:14px;margin:0}.panel{background:#fffdf6;border:var(--line);box-shadow:var(--shadow);padding:28px}.flow{display:flex;flex-direction:column;gap:14px}.flow-step{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;border:var(--line);padding:18px 20px;background:#fffdf6}.flow-step .big{font-family:Impact,sans-serif;font-size:34px;color:var(--red);line-height:1}.flow-step h3{margin:0 0 4px;font-size:18px}.flow-step p{margin:0;color:var(--muted);font-size:13.5px}.table-wrap{overflow-x:auto;border:var(--line);box-shadow:var(--shadow);background:#fffdf6}table{width:100%;border-collapse:collapse;min-width:640px;font-size:13.5px}th,td{text-align:left;padding:14px 17px;border-bottom:2px solid #d8d0c0;vertical-align:top}th{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.08em}tr:last-child td{border-bottom:0}td b{font-weight:900}td code{background:#eee7d8;padding:1px 5px}code{background:#eee7d8;padding:1px 5px;color:var(--ink)}.notice{margin-top:20px;border-left:6px solid var(--blue);background:#e8f4fb;padding:13px 18px;font-size:13.5px}.notice.warn{border-color:var(--orange);background:#fff0df}.notice strong{font-weight:900}.shot{margin:0;border:var(--line);background:var(--ink);box-shadow:6px 6px 0 rgba(21,21,21,.18)}.shot figcaption{background:var(--paper);color:var(--muted);font-size:12px;padding:11px 15px;border-top:var(--line)}.shot figcaption b{color:var(--ink)}.figure-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}.diagram{border:var(--line);background:#fffdf6;box-shadow:var(--shadow);padding:16px}.diagram svg{width:100%;height:auto}.tiny{font-size:12px;color:var(--muted)}ul.clean{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}ul.clean li+li{margin-top:7px}.cta{margin:72px 0 0;background:var(--red);color:#fff;border-top:var(--line);border-bottom:var(--line);position:relative;overflow:hidden}.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#151515 1.5px,transparent 1.5px);background-size:20px 20px;opacity:.15}.cta-inner{position:relative;padding:52px 0;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:clamp(28px,3.8vw,44px);line-height:1.1;margin:0 0 10px}.cta p{margin:0;color:#fff4e8;max-width:650px;font-size:14px}.cta .btn{flex:none}footer{padding:28px 0 40px;font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{font-weight:800}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.hero-grid,.figure-grid{grid-template-columns:1fr}.hero-art{max-width:650px}.sec-head{align-items:start;flex-direction:column;gap:10px}.cta-inner{align-items:flex-start;flex-direction:column}.hero-note{left:8px}}
+@media(max-width:600px){.wrap{width:min(100% - 26px,1180px)}.nav{gap:12px;min-height:60px}.nav .nav-link{display:none}.brand{font-size:13px}.hero-grid{padding:44px 0 48px;gap:34px}.hero h1{text-shadow:3px 3px 0 var(--yellow),5px 5px 0 var(--ink)}.hero-note{font-size:10px;bottom:-16px}.panel{padding:20px 17px;box-shadow:4px 4px 0 var(--ink)}.flow-step{grid-template-columns:40px 1fr;padding:15px}section{padding-top:52px}.btn{padding:10px 15px}.ticker .wrap{gap:22px;font-size:11px}.cta-inner{padding:38px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.skip-link{position:fixed;top:-100px;left:12px;z-index:9999;background:var(--yellow);color:#0B0907;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip-link:focus-visible{top:12px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html#works">PORTFOLIO<span>.</span>NO.09</a>
+    <a class="nav-link" href="#impl" data-en="Implementation">实现</a>
+    <a class="nav-link" href="#evidence" data-en="Evidence">验证</a>
+    <a class="nav-link" href="#scope" data-en="Scope">边界</a>
+    <a class="btn ghost" style="padding:6px 12px;box-shadow:3px 3px 0 var(--ink)" href="index.html#works" data-en="← All works">← 全部作品</a>
+    <button class="lang" id="langToggle" type="button" aria-label="EN · Switch to English">EN</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker" data-en="UNDERGRADUATE THESIS · SYSTEMS">本科毕业设计 · 系统工程</span>
+      <h1>XV6 MLFQ<small class="display" data-en="MULTI-LEVEL FEEDBACK QUEUE SCHEDULER &amp; VISUAL ANALYSIS">多级反馈队列调度器与可视化分析</small></h1>
+      <p class="lead" data-en="Replace XV6's default Round-Robin with a three-level MLFQ inside the kernel: extend the process control block, rewrite scheduler(), add timer-based anti-starvation — then let real scheduling logs drive the Gantt chart and comparison bars in Python.">在 XV6 教学内核里把默认 Round-Robin 换成三级多级反馈队列：改进程控制块、完全重写 <code>scheduler()</code>、用定时器做防饥饿，最后让真实调度日志直接生成甘特图与对比柱状图。</p>
+      <div class="actions">
+        <a class="btn primary" href="#impl" data-en="▶ See the kernel changes">▶ 看内核改了什么</a>
+        <a class="btn ghost" href="index.html#works" data-en="← Back to all works">← 返回作品集</a>
+      </div>
+      <p class="tiny" style="margin-top:16px" data-en="This page describes the scheduler implementation and its visualisation only. Kernel source code is not hosted on this site, and no percentage figures are claimed here.">本页只讲调度器实现与可视化部分；内核源码未在本站托管，也不在这里报任何百分比。</p>
+    </div>
+    <div class="hero-art">
+      <img src="assets/work-8.jpg" alt="QEMU 中运行 XV6 的终端实拍：每个 tick 打印 [SCHED] 的 pid、进程名与 qlevel，末尾有 CPU 密集与 I/O 密集两条工作负载结束提示，以及两个 Python 绘图脚本的生成结果" data-en-alt="Real terminal screenshot of XV6 running in QEMU: every tick prints a [SCHED] line with pid, process name and qlevel; the tail shows both workloads finishing and two Python plotting scripts producing charts" width="1280" height="720">
+      <div class="hero-note" data-en="Real terminal capture · not a rendering">真实终端截图 · 非渲染图</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="wrap"><span data-en="Round-Robin → 3-level MLFQ"><b>01</b> 默认 RR → 三级 MLFQ</span><span data-en="3 new PCB fields"><b>02</b> 进程控制块 +3 字段</span><span data-en="scheduler() rewritten"><b>03</b> 重写 scheduler()</span><span data-en="Timer-based anti-starvation"><b>04</b> 定时器防饥饿</span><span data-en="Logs → Gantt chart"><b>05</b> 日志 → 甘特图</span></div></div>
+
+<section id="context">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">01 / WHY</span><h2 class="display" data-en="Round-Robin is fair, but blind">轮转公平，但看不见进程在干什么</h2></div>
+      <p data-en="Round-Robin hands out time slices in arrival order. A process that keeps blocking on I/O has to queue up again every time it wakes, while CPU-bound work keeps competing on equal terms — so interactive response suffers.">时间片轮转按到达顺序发时间片，谁在等 I/O 都不看。交互型进程每次醒来都要重新排队，而 CPU 密集进程始终平等竞争，响应性就被拖下来。</p>
+    </div>
+    <div class="panel">
+      <p style="margin:0 0 12px" data-en="MLFQ answers a different question: what has this process done lately? A process that gives up the CPU voluntarily keeps a high priority; one that burns its whole slice gets demoted. Behaviour replaces guesswork."><strong>MLFQ 换的是判断依据：不看「谁先来」，看「这段时间干了什么」。</strong>主动让出 CPU 的进程保留高优先级，吃满整个时间片的进程降级。用行为代替猜测，这是这一层设计的核心。</p>
+      <p style="margin:0" class="tiny" data-en="Three levels: Q0 (highest) → Q2 (lowest); a new process starts in Q0.">三级队列：Q0 最高，Q2 最低；新进程一律先进 Q0。</p>
+    </div>
+  </div>
+</section>
+
+<section id="impl">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">02 / IMPLEMENTATION</span><h2 class="display" data-en="Three files, three fields, one rewrite">三个文件、三个字段、一次重写</h2></div>
+      <p data-en="All changes stay inside the kernel: proc.h declares the extra fields, proc.c and trap.c maintain them, and scheduler() is fully replaced.">改动都落在内核里：<code>proc.h</code> 扩结构，<code>proc.c</code> 与 <code>trap.c</code> 负责维护，<code>scheduler()</code> 整个换掉。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><span class="big">01</span><div><h3 data-en="Extend the process control block">扩进程控制块</h3><p data-en="Add three fields to struct proc in proc.h: queuelevel (0–2), ticksinqueue and wait_ticks. The scheduler needs “which level” and “how long” before it can demote or preserve anything.">在 <code>proc.h</code> 的 <code>struct proc</code> 里加三个字段：优先级层号、在当前队列已运行的 tick 数、累计等待 tick 数。没有「第几层」和「待了多久」，降级与保留都无从判断。</p></div></div>
+      <div class="flow-step"><span class="big">02</span><div><h3 data-en="Rewrite scheduler()">重写 scheduler()</h3><p data-en="Three priority queues: a new process enters Q0; a process that exhausts its slice is demoted to a lower level; a process that blocks on I/O and yields keeps its high priority because its wait time is visible.">三级优先级队列依次出队：新进程进 Q0；用完时间片就降到下一层；因 I/O 等待主动让出的，凭等待时长保留高优先级。</p></div></div>
+      <div class="flow-step"><span class="big">03</span><div><h3 data-en="Timer-based anti-starvation">定时器防饥饿</h3><p data-en="Low-priority processes would never win against interactive ones, so a timer periodically promotes processes that have waited too long in a lower queue.">纯降级会让低优先级进程永远抢不到 CPU。所以在定时器上挂提升逻辑：在低队列等待过久的进程，周期性被抬回高层。</p></div></div>
+    </div>
+
+    <div style="height:24px"></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="进程控制块新增字段表，窄屏可横向滚动 / New PCB fields table; scroll horizontally on small screens">
+      <table>
+        <thead><tr><th data-en="Field">字段</th><th data-en="Where">位置</th><th data-en="What it decides">作用</th></tr></thead>
+        <tbody>
+          <tr><td><b><code>queuelevel</code></b></td><td><code>proc.h</code></td><td data-en="Current priority level, 0–2. Read by scheduler() to pick the queue.">当前优先级层 0–2，决定被调度到哪一级队列。</td></tr>
+          <tr><td><b><code>ticksinqueue</code></b></td><td><code>proc.c</code> / <code>trap.c</code></td><td data-en="Ticks run in the current level; the basis for “slice exhausted → demote”.">在当前队列已运行的 tick 数，是「用满时间片就降级」的判据。</td></tr>
+          <tr><td><b><code>wait_ticks</code></b></td><td><code>proc.c</code> / <code>trap.c</code></td><td data-en="Accumulated wait ticks; the basis for “kept high because it waits” and for timer promotion.">累计等待 tick，既用于「因频繁等待而保留高优先级」，也用于定时器提升。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice"><strong data-en="One design trade-off: ">一处取舍：</strong><span data-en="Demotion must be tied to a slice actually running out, not to wall-clock time. Otherwise a process that blocks on I/O mid-slice gets punished for waiting — exactly the behaviour MLFQ is supposed to reward.">降级必须挂在「时间片真的用完」这个事件上，不能按墙钟时间判定。否则一个在片中途因 I/O 阻塞的进程会因为等待被误降级，而这恰好是 MLFQ 想奖励的行为。</span></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">03 / EVIDENCE</span><h2 class="display" data-en="Logs are the only source of the charts">图表只从真实日志生</h2></div>
+      <p data-en="The visualisation framework is Python: it reads the scheduling log and produces two outputs — a Gantt chart of the demotion path, and a bar chart comparing CPU-bound and I/O-bound priority retention.">可视化框架用 Python：读调度日志，出两张图——一张画 MLFQ 的降级过程，一张对比 CPU 密集与 I/O 密集进程的优先级保留情况。</p>
+    </div>
+    <div class="figure-grid">
+      <figure class="shot">
+        <img src="assets/work-8.jpg" alt="XV6 在 QEMU 中输出的 [SCHED] 调度日志，以及 Python 脚本生成甘特图与三级对比柱状图的命令行回显" data-en-alt="XV6 [SCHED] scheduling log inside QEMU, followed by command-line output of the Python scripts generating the Gantt chart and comparison bars" width="1280" height="720" loading="lazy">
+        <figcaption><b data-en="Log source: ">日志来源：</b><span data-en="native [SCHED] lines in QEMU — tick, pid, process name and qlevel. The tail shows the CPU-bound run (PID 10) and the I/O-bound run (PID 11) finishing, then the two plotting scripts reporting their output files.">QEMU 里原生的 <code>[SCHED]</code> 行，逐 tick 打印 tick 号、pid、进程名与 qlevel。末尾能看到 CPU 密集（PID 10）与 I/O 密集（PID 11）两条工作负载结束，以及两个绘图脚本各自报出生成的文件。</span></figcaption>
+      </figure>
+      <div class="diagram">
+        <svg viewBox="0 0 420 400" role="img" aria-label="三级队列结构示意：新进程进入 Q0，用满时间片逐级降级，I/O 等待保留优先级，定时器把等待过久的进程提升回高层">
+          <rect x="0" y="0" width="420" height="400" fill="#fffdf6"/>
+          <text x="14" y="26" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#c7362a">结构示意（非实测甘特图）</text>
+          <rect x="150" y="46" width="240" height="72" fill="#ffd23f" stroke="#151515" stroke-width="3"/>
+          <text x="166" y="76" font-family="Impact,sans-serif" font-size="20" fill="#151515">Q0 · highest</text>
+          <text x="166" y="102" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">新进程先到这里</text>
+          <rect x="150" y="150" width="240" height="72" fill="#ffe59a" stroke="#151515" stroke-width="3"/>
+          <text x="166" y="180" font-family="Impact,sans-serif" font-size="20" fill="#151515">Q1</text>
+          <text x="166" y="204" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">用满时间片后降到这层</text>
+          <text x="166" y="216" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#c7362a">I/O 等待就留在本层，不降级</text>
+          <rect x="150" y="254" width="240" height="72" fill="#ffc2b8" stroke="#151515" stroke-width="3"/>
+          <text x="166" y="284" font-family="Impact,sans-serif" font-size="20" fill="#151515">Q2 · lowest</text>
+          <text x="166" y="310" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#151515">CPU 密集最后落点</text>
+          <path d="M120 82 L146 82" stroke="#151515" stroke-width="3" marker-end="url(#a)"/>
+          <text x="14" y="76" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#625d52">新进程</text>
+          <path d="M150 120 L390 120 L390 148" stroke="#151515" stroke-width="3" marker-end="url(#a)" fill="none"/>
+          <text x="236" y="140" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#625d52">用满时间片 → 降级</text>
+          <path d="M150 224 L390 224 L390 252" stroke="#151515" stroke-width="3" marker-end="url(#a)" fill="none"/>
+          <text x="236" y="244" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#625d52">再降一级</text>
+          <path d="M132 330 L132 88" stroke="#0b68b3" stroke-width="3" marker-end="url(#b)" fill="none"/>
+          <text x="20" y="212" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#0b68b3" transform="rotate(-90 20 212)">定时器提升（防饥饿）</text>
+          <text x="150" y="368" font-family="Microsoft YaHei,sans-serif" font-size="11" fill="#625d52">升降只认两条依据：用满时间片、等待过久。</text>
+          <defs>
+            <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#151515"/></marker>
+            <marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#0b68b3"/></marker>
+            <marker id="c" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#c7362a"/></marker>
+          </defs>
+        </svg>
+        <p class="tiny" style="margin:10px 2px 0" data-en="Schematic of the three-level rule set — demotion, retention and timer promotion. It is not a data plot.">三级规则的示意：降级、保留、定时器提升三条路径。它不是数据图。</p>
+      </div>
+    </div>
+    <div class="notice warn" style="margin-top:22px"><strong data-en="What is actually claimed: ">只在能证实的范围内下结论：</strong><span data-en="The experiment compared MLFQ against XV6's default Round-Robin and showed better responsiveness for interactive processes. This page does not add percentages, per-workload tables or latency numbers that are not preserved here.">实验对比的是 MLFQ 与 XV6 默认的 Round-Robin，结论是 MLFQ 对交互型进程的响应速度更好。本页不复述没有保存到这里的百分比、分负载明细或延迟数值。</span></div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="sec-no">04 / SCOPE</span><h2 class="display" data-en="What this project is, and is not">它是什么，以及它不是什么</h2></div>
+      <p data-en="Written for a portfolio: the boundary matters as much as the result.">放进作品集的前提是把边界也写清楚，不只是报结果。</p>
+    </div>
+    <div class="panel">
+      <ul class="clean" style="margin-top:0">
+        <li data-en="It is an undergraduate thesis project on one teaching kernel (XV6): scheduler replacement plus a Python visualisation framework, done end-to-end by one person.">这是一份本科毕业设计，范围是一个教学内核（XV6）上的调度器替换，加一套 Python 可视化框架，单人端到端完成。</li>
+        <li data-en="It is not a production scheduler: there is no multi-core load balancing, no cgroup-style isolation and no benchmark suite for real workloads.">它不是生产级调度器：没有多核负载均衡、没有类似 cgroup 的隔离，也没有针对真实业务的基准测试套件。</li>
+        <li data-en="The kernel source is not published on this site; what is public is the implementation logic, the log evidence and the charts it produces.">内核源码不在本站公开；公开的是实现逻辑、日志证据和由它生成的图表。</li>
+        <li data-en="Everything on this page traces back to the thesis report and the log output shown above — nothing is filled in afterwards.">本页所有说法都能回到毕业设计报告与上面的日志截图，没有事后补写的内容。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div><h2 class="display" data-en="Kernel code, then proof from logs">先改内核，再让日志说话</h2><p data-en="The interesting part was not the three queues themselves, but tying demotion to a slice actually running out — and proving it with logs instead of a diagram.">有意思的不是三级队列本身，而是把降级挂在「时间片真的用完」这个事件上，然后用日志而不是示意图去证明它。</p></div>
+    <a class="btn" style="background:var(--yellow)" href="index.html#works" data-en="← All works">← 回到全部作品</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot"><span>洪昺森 · 互动媒体艺术 / 游戏设计作品集 · NO.09</span><span><a href="index.html#works" data-en="All works">全部作品</a> · <a href="about.html" data-en="About">关于</a></span></div>
+  <p class="wrap tiny" style="margin-top:10px" data-en="Screenshots come from the thesis project's own runs; no third-party assets are used on this page.">截图来自毕设项目自身的运行结果；本页不含第三方素材。</p>
+</footer>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const q=new URLSearchParams(location.search).get('lang');
+  let lang=q==='en'||q==='zh'?q:(()=>{try{return localStorage.getItem('pf-lang')==='en'?'en':'zh'}catch(e){return 'zh'}})();
+  const nodes=[...document.querySelectorAll('[data-en]')];
+  nodes.forEach(el=>{el.dataset.zh=el.innerHTML});
+  function apply(){
+    root.lang=lang==='en'?'en':'zh-CN';
+    document.title=lang==='en'?'XV6 MLFQ Scheduler & Visual Analysis · Bingsen Hong':'XV6 MLFQ 调度器实现与可视化分析 · 洪昺森作品集';
+    const desc=document.querySelector('meta[name="description"]');
+    if(desc){if(!desc.dataset.zh)desc.dataset.zh=desc.content;desc.content=lang==='en'?desc.dataset.enDescription:desc.dataset.zh;}
+    const ogLocale=document.querySelector('meta[property="og:locale"]');
+    if(ogLocale)ogLocale.content=lang==='en'?'en_US':'zh_CN';
+    nodes.forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.zh});
+    document.getElementById('langToggle').textContent=lang==='en'?'中文':'EN';
+    document.getElementById('langToggle').setAttribute('aria-label',lang==='en'?'中文 · Switch to Chinese':'EN · Switch to English');
+    document.querySelectorAll('img[data-en-alt]').forEach(img=>{if(!img.dataset.zhAlt)img.dataset.zhAlt=img.alt;img.alt=lang==='en'?img.dataset.enAlt:img.dataset.zhAlt});
+  }
+  document.getElementById('langToggle').addEventListener('click',()=>{
+    lang=lang==='en'?'zh':'en';
+    try{localStorage.setItem('pf-lang',lang)}catch(e){}
+    const url=new URL(location.href);if(lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');history.replaceState(null,'',url);apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
