@@ -855,7 +855,7 @@ html.js .rv.in{opacity:1;transform:none;}
         </article>
         <article class="work-card rv" data-type="互动媒体">
           <div class="work-cover">
-            <img src="assets/work-4.jpg" alt="RTSP 流媒体服务器 封面" loading="lazy" width="1280" height="720">
+            <img src="assets/work-4-player.jpg" alt="RTSP 流媒体服务器 封面" loading="lazy" width="1280" height="720">
             <span class="work-no">07</span>
             <span class="work-status playable">已完成</span>
           </div>
@@ -1353,7 +1353,7 @@ const WORKS = [
     type: '互动媒体',
     status: '已完成',
     tags: ['Python', 'Socket', 'RTSP/RTP', '多线程'],
-    cover: 'assets/work-4.jpg',
+    cover: 'assets/work-4-player.jpg',
     link: 'rtsp-stream.html',
     desc: '不依赖现成库：先画五个核心命令的状态迁移图，再用 Python Socket 与多线程照图实现 RTSP/RTP；FFplay、VLC 实测 <200ms、30FPS。',
     detail: '独立从零构建支持多客户端连接的 RTSP 服务器，完整实现 OPTIONS、DESCRIBE、SETUP、PLAY、TEARDOWN 核心命令；设计会话管理机制，动态生成符合标准的 SDP 描述文件，通过 FFplay/VLC 验证，延迟 <200ms、帧率 30FPS。',
