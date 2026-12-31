@@ -823,7 +823,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">视觉研究</p>
             <h3 class="work-title">Blender 3D 数字内容创作</h3>
-            <p class="work-desc">Blender Cycles 渲染玻璃与液体静物：多层节点控透射折射、调布光至通透不发灰；搭建与批量渲染交 Python 脚本。</p>
+            <p class="work-desc">Blender Cycles 渲染玻璃与液体静物：多层节点控透射折射、调布光以追求通透、避免发灰；搭建与批量渲染交 Python 脚本。</p>
             <div class="work-tags"><span class="tag">Blender</span><span class="tag">Cycles</span><span class="tag">Python</span><span class="tag">材质渲染</span></div>
           </div>
         </article>
@@ -849,7 +849,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">视觉研究</p>
             <h3 class="work-title"><a href="yolov8-su7.html">YOLOv8 车型识别系统</a></h3>
-            <p class="work-desc">用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下 nano 更划算。</p>
+            <p class="work-desc">用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下选更小的 nano，精度未做测量。</p>
             <div class="work-tags"><span class="tag">Python</span><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">数据增强</span></div>
           </div>
         </article>
@@ -966,7 +966,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">游戏设计</p>
             <h3 class="work-title"><a href="https://duyv0826.github.io/room-of-choice/" target="_blank" rel="noopener">《抉择的房间 Room of Choice》分支叙事游戏</a></h3>
-            <p class="work-desc">把 18 个结局建模成一张图：节点是场景，边是选择，陷阱与真结局由结构生成。点击「运行回归测试」即可自动检查剧情图，不靠人工排查穿帮。</p>
+            <p class="work-desc">把 18 个结局建模成一张图：节点是场景，边是选择，陷阱与真结局由结构生成。点击「运行回归测试」即可自动检查剧情图，设计目标是让排查不靠人工。</p>
             <div class="work-tags"><span class="tag">JavaScript</span><span class="tag">分支叙事</span><span class="tag">多结局</span><span class="tag">零依赖</span></div>
           </div>
         </article>
@@ -992,7 +992,7 @@ html.js .rv.in{opacity:1;transform:none;}
           <div class="work-body">
             <p class="work-type">系统工程</p>
             <h3 class="work-title"><a href="https://github.com/duyv0826/co-desk" target="_blank" rel="noopener">Co-Desk 联机共创自习桌</a></h3>
-            <p class="work-desc">同步的不是聊天，而是同伴座位、专注状态与番茄钟剩余时间，让在场感可见。Electron + React + FastAPI + SQLite 双端联机，10 项断言全过。</p>
+            <p class="work-desc">同步的不是聊天，而是同伴座位、专注状态与番茄钟剩余时间，意在呈现在场感。Electron + React + FastAPI + SQLite 双端联机，10 项断言全过。</p>
             <div class="work-tags"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span><span class="tag">SQLite</span></div>
           </div>
         </article>
@@ -1320,7 +1320,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Blender', 'Cycles', 'Python', '材质渲染'],
     cover: 'assets/work-3.jpg',
-    desc: 'Blender Cycles 渲染玻璃与液体静物：多层节点控透射折射、调布光至通透不发灰；搭建与批量渲染交 Python 脚本。',
+    desc: 'Blender Cycles 渲染玻璃与液体静物：多层节点控透射折射、调布光以追求通透、避免发灰；搭建与批量渲染交 Python 脚本。',
     detail: '负责桌面与杯具场景的 3D 建模、材质调试与渲染优化。用 Python 脚本搭建场景、生成路径动画并控制渲染流程，减少了手动重复操作，完成技术调试与视觉效果的落地。',
     story: ["以桌面静物为对象的 3D 数字创作，独立完成核心模型（桌面与杯具）建模、Cycles 材质调试与渲染优化。", "半透明材质（玻璃与液体）是主要难点：通过多层材质节点叠加透射与折射，配合布光反复调试才获得通透感。", "用 Python 脚本把场景自动化搭建、镜头路径动画与批量渲染脚本化，把重复劳动交给工具，专注视觉打磨。"]
   },
@@ -1344,7 +1344,7 @@ const WORKS = [
     tags: ['Python', 'YOLOv8', 'OpenCV', '数据增强'],
     cover: 'assets/work-5.jpg',
     link: 'yolov8-su7.html',
-    desc: '用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下 nano 更划算。',
+    desc: '用 700 正样本与 400 易混负样本训练 YOLOv8 区分 SU7；对比 nano（3M）与 small（11M），小样本下选更小的 nano，精度未做测量。',
     detail: '采用"正反样本"策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），90/5/5 划分；对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数），640×640 输入、300 轮训练，验证小数据集下 nano 模型已达最优性价比；导出 ONNX 解除框架依赖，支持边缘设备实时部署。',
     story: ["目标是在资源受限的边缘设备上实时识别小米 SU7 车型。采用「正反样本」策略构建 1100 张数据集（700 张 SU7 + 400 张相似车型），按 90/5/5 划分训练 / 验证 / 测试。", "对比 YOLOv8n（3M 参数）与 YOLOv8s（11M 参数）两个模型：统一 640×640 输入、300 轮训练，验证小数据集下 nano 模型已达到最优性价比。", "导出 ONNX 解除框架依赖，支持跨平台边缘部署，为「小样本 + 轻量模型」的落地方案提供完整链路。"]
   },
@@ -1462,7 +1462,7 @@ const WORKS = [
     status: '可试玩',
     tags: ['JavaScript', '分支叙事', '多结局', '零依赖'],
     cover: 'assets/work-14.jpg',
-    desc: '把 18 个结局建模成一张图：节点是场景，边是选择，陷阱与真结局由结构生成。点击「运行回归测试」即可自动检查剧情图，不靠人工排查穿帮。',
+    desc: '把 18 个结局建模成一张图：节点是场景，边是选择，陷阱与真结局由结构生成。点击「运行回归测试」即可自动检查剧情图，设计目标是让排查不靠人工。',
     detail: '纯前端分支叙事游戏，零依赖零构建，双击即玩。内容为 4 章 18 结局 18 线索，第四章设源头真结局（链式双线索）、真结局尾声（回访地基），并加入陷阱门控（假终结·双刃剑）、出口陷阱（伪出口·绕圈）、分歧点×陷阱合流等叙事结构。玩家侧配有线索图鉴与结局图鉴，收集进度本地保存，另提供分歧点提示。「运行回归测试」按钮可随时自检剧情图完整性。全部剧情内容由 config 驱动，增改内容不需要改动引擎。',
     story: ["纯前端分支叙事游戏，零依赖零构建、双击即玩；全部内容 config 驱动，引擎零改动即可扩展新剧情。", "4 章 18 结局 18 线索的叙事图，包含第四章源头真结局（链式双线索）、真结局尾声（回访地基）、陷阱门控（假终结·双刃剑）、出口陷阱（伪出口·绕圈）等结构设计；内置线索与结局图鉴，收集进度本地保存。", "提供「运行回归测试」按钮随时自检剧情图完整性，把叙事结构当作可测试的系统来维护，保证多结局逻辑不穿帮。"],
     link: 'https://duyv0826.github.io/room-of-choice/',
@@ -1499,7 +1499,7 @@ const WORKS = [
     status: '已完成',
     tags: ['Electron', 'React', 'FastAPI', 'WebSocket', 'SQLite'],
     cover: 'assets/work-16.jpg',
-    desc: '同步的不是聊天，而是同伴座位、专注状态与番茄钟剩余时间，让在场感可见。Electron + React + FastAPI + SQLite 双端联机，10 项断言全过。',
+    desc: '同步的不是聊天，而是同伴座位、专注状态与番茄钟剩余时间，意在呈现在场感。Electron + React + FastAPI + SQLite 双端联机，10 项断言全过。',
     detail: '人机交互课程项目的可运行版本（MVP）。Electron + React 桌面客户端连接 FastAPI 后端，SQLite 保存任务、房间与专注记录；通过 WebSocket 实时同步房间在线人数、同伴座位、专注状态、当前任务、番茄钟剩余时间、环境音类型与鼓励卡广播。功能包括自习房间列表与自定义房间、账号注册登录（密码哈希）、番茄钟、任务便利贴与拆解、环境音模拟与座位方向试听、鼓励卡轻互动、专注记录统计与自习时间排行榜。后端可部署至 Render 云端实现互联网联机，客户端填入云端地址即可跨设备进入同一房间实时同步。',
     story: ["设计判断：「一个人自习太孤独」是观察，不是功能需求——直觉方案是加聊天，但聊天打断专注、与自习目标冲突；所以同步的不是聊天，是同伴座位、专注状态、番茄钟剩余，让在场感被看见而不制造新的交互负担。全栈独立搭建：Electron + React 桌面端、FastAPI 后端、SQLite 存储。", "核心是 WebSocket 实时同步：房间在线人数、同伴座位、专注状态、番茄钟剩余时间、环境音类型与鼓励卡广播全部实时推送；账号密码哈希存储；后端设计为可部署云端的架构（HTTPS REST + WSS），客户端填入云端地址即可跨设备联机。", "用双客户端模拟脚本做 10 项联机断言（加入 / 同伴列表 / 状态同步 / 心跳 / 广播 / 退出回落）全部通过，并打包 win-x64 分发版。复盘结论：把「后端可云端化」当作设计约束，MVP 阶段就避免本地单机的架构陷阱。"],
     github: 'https://github.com/duyv0826/co-desk'
