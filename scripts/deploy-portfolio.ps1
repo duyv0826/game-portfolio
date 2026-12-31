@@ -136,6 +136,23 @@ if (Test-Path -LiteralPath $jsCheck -PathType Leaf) {
     Write-Warn2 'scripts/check-inline-js.js 不存在，跳过内联脚本语法检查'
 }
 
+# 本地资源引用：引用了但文件不存在，线上就是破图/死链，必须拦在发布前
+$assetCheck = Join-Path $RepoPath 'scripts\check-assets.js'
+if (Test-Path -LiteralPath $assetCheck -PathType Leaf) {
+    if (Get-Command node -ErrorAction SilentlyContinue) {
+        & node $assetCheck 2>&1 | ForEach-Object { Write-Host "    $_" }
+        switch ($LASTEXITCODE) {
+            0 { Write-Ok '本地资源引用完整（无缺图/死链）' }
+            1 { $blockers += 'HTML 里引用了不存在的本地文件：node scripts/check-assets.js 查看清单' }
+            default { Write-Warn2 "资源引用检查返回 $LASTEXITCODE，跳过" }
+        }
+    } else {
+        Write-Warn2 '未找到 node，跳过资源引用检查'
+    }
+} else {
+    Write-Warn2 'scripts/check-assets.js 不存在，跳过资源引用检查'
+}
+
 # .gitignore 覆盖
 $ignore = if (Test-Path -LiteralPath (Join-Path $RepoPath '.gitignore')) { [IO.File]::ReadAllText((Join-Path $RepoPath '.gitignore')) } else { '' }
 foreach ($need in @('_backup/', 'assets/_ai_backup/')) {
