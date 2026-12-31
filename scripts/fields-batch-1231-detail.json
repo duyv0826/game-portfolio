@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Android 互动贪吃蛇",
+    "field": "detail",
+    "old": "开发覆盖从工程搭建到功能实现的全流程，验证了触控方案在移动端的实际操作手感。",
+    "new": "开发覆盖从工程搭建到功能实现的全流程，触控方案在真机上跑通；手感这一项只算体感判断，没有做测量。"
+  },
+  {
+    "title": "YOLOv8 车型识别系统",
+    "field": "detail",
+    "old": "验证小数据集下 nano 模型已达最优性价比；导出 ONNX 解除框架依赖，支持边缘设备实时部署。",
+    "new": "小数据集下选了参数更小的 nano，精度未做测量；导出 ONNX 解除框架依赖，目标是在边缘设备上部署。"
+  },
+  {
+    "title": "XV6 MLFQ 调度器实现与可视化分析",
+    "field": "detail",
+    "old": "实验对比显示 MLFQ 对交互型进程的响应速度优于默认 Round-Robin。",
+    "new": "实验对比显示 MLFQ 对交互型进程的响应速度优于默认 Round-Robin，该对比来自系统日志生成的柱状图，不是真实负载压测。"
+  },
+  {
+    "title": "《岔路 Branch Road》LLM 即时分支叙事游戏",
+    "field": "detail",
+    "old": "CogView 预生成 8 张场景图随剧情切换，游玩零等待。",
+    "new": "CogView 预生成 8 张场景图随剧情切换，省掉现生成图片的那段等待。"
+  },
+  {
+    "title": "Mometa（UE5 卡牌游戏）· 手牌交互与难度调参",
+    "field": "detail",
+    "old": "但「位置=序号」的空间记忆支撑着玩家第三回合后的盲操作。",
+    "new": "但「位置=序号」的空间记忆只是设计假设：设想玩家第三回合后能盲操作，没单独验证过。"
+  },
+  {
+    "title": "YOLOv8 Vehicle Model Recognition",
+    "field": "detail",
+    "old": "On this small dataset, YOLOv8n gave the better cost-efficiency.",
+    "new": "On this small dataset we picked the lighter YOLOv8n; accuracy was not measured against YOLOv8s."
+  }
+]

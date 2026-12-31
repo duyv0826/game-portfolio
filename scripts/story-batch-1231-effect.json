@@ -1,0 +1,8 @@
+[
+  {
+    "title": "《岔路 Branch Road》LLM 即时分支叙事游戏",
+    "field": "story",
+    "old": "CogView 预生成 8 张场景图随剧情切换、游玩零等待。",
+    "new": "CogView 预生成 8 张场景图随剧情切换，省掉现生成图片的那段等待。"
+  }
+]
