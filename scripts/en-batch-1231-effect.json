@@ -1,0 +1,26 @@
+[
+  {
+    "title": "YOLOv8 Vehicle Model Recognition",
+    "field": "desc",
+    "old": "nano (3M) vs small (11M) ends in nano on cost-efficiency.",
+    "new": "nano (3M) vs small (11M) picks the lighter nano, accuracy not measured."
+  },
+  {
+    "title": "YOLOv8 Vehicle Model Recognition",
+    "field": "story",
+    "old": "Compared YOLOv8n (3M params) vs YOLOv8s (11M): same 640×640 input, 300 epochs — nano reaches optimal cost-efficiency on small datasets.",
+    "new": "Compared YOLOv8n (3M params) vs YOLOv8s (11M): same 640×640 input, 300 epochs — the lighter nano was chosen; accuracy was not measured against YOLOv8s."
+  },
+  {
+    "title": "XV6 MLFQ Scheduler — Implementation & Visual Analysis",
+    "field": "story",
+    "old": "experiments confirm significantly better interactive response than Round-Robin.",
+    "new": "the charts show better interactive response than Round-Robin — evidence from scheduling logs, not a real-workload stress test."
+  },
+  {
+    "title": "Branch Road — LLM Instant-Branching Narrative",
+    "field": "detail",
+    "old": "CogView pre-generates 8 scene images that switch with the story, ensuring zero wait.",
+    "new": "CogView pre-generates 8 scene images that switch with the story, so no wait for on-the-fly generation."
+  }
+]

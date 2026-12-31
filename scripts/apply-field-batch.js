@@ -18,11 +18,12 @@ const patch = JSON.parse(fs.readFileSync(path.resolve(patchPath), 'utf8'));
 
 const titleMarks = [...html.matchAll(/title:\s*'/g)].map(m => m.index);
 const entryRange = (title) => {
+  // 每轮都从当前 html 重算，避免前一轮替换后位移导致范围错位
   const needle = `title: '${title}'`;
   const at = html.indexOf(needle);
   if (at < 0) return null;
-  const next = titleMarks.find(i => i > at);
-  return { at, end: next ?? html.length };
+  const next = html.indexOf("title: '", at + needle.length);
+  return { at, end: next < 0 ? html.length : next };
 };
 
 let applied = 0;
