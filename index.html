@@ -1388,7 +1388,7 @@ const WORKS = [
     link: 'xv6-mlfq.html',
     desc: '在 XV6 内核把默认 RR 改为三级 MLFQ：CPU 密集用完时间片即降级，I/O 密集凭等待时长保留高优先级，定时器防饥饿；导出调度日志绘制甘特图验证响应优于 RR。',
     detail: '本科毕业设计，在 XV6 内核上实现 MLFQ 调度器并做可视化分析。直接修改内核源码（proc.h / proc.c / trap.c），在进程控制块中新增 queuelevel（0–2 优先级）、ticksinqueue、wait_ticks 三个字段；完全重写 scheduler()，实现 3 级优先级队列：新进程默认进入 Q0，CPU 密集型进程用完时间片后自动降级，I/O 密集型进程因频繁等待而保留高优先级；另基于定时器实现 anti-starvation 机制，防止低优先级进程饥饿。 验证部分：构建 Python 可视化框架，从系统日志生成甘特图（MLFQ 降级过程）与对比柱状图（CPU vs I/O 优先级保留），实验对比显示 MLFQ 对交互型进程的响应速度优于默认 Round-Robin，该对比来自系统日志生成的柱状图，不是真实负载压测。',
-    story: ["本科毕业设计：在 XV6 教学内核中从零实现多级反馈队列（MLFQ）调度器，替换默认 Round-Robin。", "扩展进程控制块新增 queuelevel（0–2 优先级）、ticksinqueue、wait_ticks 字段，完全重写 scheduler()：新进程默认进入 Q0，CPU 密集型进程用完时间片自动降级，I/O 密集型进程因频繁等待保留高优先级，并引入基于定时器的防饥饿机制。", "构建 Python 可视化框架，从真实调度日志生成 MLFQ 降级甘特图与 CPU / I/O 优先级对比图，实验验证 MLFQ 对交互型进程的响应速度显著优于 Round-Robin。"]
+    story: ["本科毕业设计：在 XV6 教学内核中从零实现多级反馈队列（MLFQ）调度器，替换默认 Round-Robin。", "扩展进程控制块新增 queuelevel（0–2 优先级）、ticksinqueue、wait_ticks 字段，完全重写 scheduler()：新进程默认进入 Q0，CPU 密集型进程用完时间片自动降级，I/O 密集型进程因频繁等待保留高优先级，并引入基于定时器的防饥饿机制。", "构建 Python 可视化框架，从真实调度日志生成 MLFQ 降级甘特图与 CPU / I/O 优先级对比图，对比图显示 MLFQ 对交互型进程的响应速度优于 Round-Robin；依据是系统日志生成的柱状图，未做真实负载压测。"]
   },
   {
     no: '10',
