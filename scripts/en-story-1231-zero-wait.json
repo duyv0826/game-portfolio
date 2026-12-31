@@ -1,0 +1,8 @@
+[
+  {
+    "title": "Branch Road — LLM Instant-Branching Narrative",
+    "field": "story",
+    "old": "CogView pre-generates 8 scene images so play never waits.",
+    "new": "CogView pre-generates 8 scene images, so there is no wait for on-the-fly generation."
+  }
+]
