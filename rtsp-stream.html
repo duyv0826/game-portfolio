@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/rtsp-server.html">
+<link rel="canonical" href="https://duyv0826.github.io/game-portfolio/rtsp-stream.html">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RTSP 流媒体服务器 · 洪昺森作品集</title>
 <meta name="description" content="从零实现一套 RTSP 流媒体服务器：先画 OPTIONS / DESCRIBE / SETUP / PLAY / TEARDOWN 五个核心命令的状态迁移图，再用 Python Socket 与多线程照图落地；每个会话独立生成 SDP，FFplay 与 VLC 两套播放器交叉拉流实测延迟 <200ms、30FPS。" data-en-description="An RTSP streaming server built from scratch: the five core commands — OPTIONS, DESCRIBE, SETUP, PLAY, TEARDOWN — are drawn as a state machine first, then implemented with Python sockets and threads; each session generates its own SDP, and cross-checking with both FFplay and VLC showed under 200 ms latency at a steady 30 FPS.">
