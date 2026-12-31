@@ -153,6 +153,26 @@ if (Test-Path -LiteralPath $assetCheck -PathType Leaf) {
     Write-Warn2 'scripts/check-assets.js 不存在，跳过资源引用检查'
 }
 
+# sitemap 是否覆盖所有应收录页面：新增作品页忘了重建 sitemap，搜索引擎就抓不到（只提醒，不阻断）
+$sitemapScript = Join-Path $RepoPath 'scripts\build-sitemap.ps1'
+$sitemapPath = Join-Path $RepoPath 'sitemap.xml'
+if ((Test-Path -LiteralPath $sitemapScript -PathType Leaf) -and (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
+    try {
+        $listOut = (& $sitemapScript -List 6>&1 | Out-String)
+        $should = if ($listOut -match '共\s*(\d+)\s*个页面收录') { [int]$Matches[1] } else { -1 }
+        $has = @(([xml][IO.File]::ReadAllText($sitemapPath, [Text.Encoding]::UTF8)).urlset.url).Count
+        if ($should -gt 0 -and $has -lt $should) {
+            Write-Warn2 ("sitemap 只收录 $has 个页面，按当前仓库应有 $should 个：先运行 scripts/build-sitemap.ps1")
+        } else {
+            Write-Ok "sitemap 收录 $has 个页面，覆盖完整"
+        }
+    } catch {
+        Write-Warn2 "sitemap 一致性检查跳过：$($_.Exception.Message)"
+    }
+} else {
+    Write-Warn2 'sitemap.xml 或 build-sitemap.ps1 不存在，跳过 sitemap 检查'
+}
+
 # .gitignore 覆盖
 $ignore = if (Test-Path -LiteralPath (Join-Path $RepoPath '.gitignore')) { [IO.File]::ReadAllText((Join-Path $RepoPath '.gitignore')) } else { '' }
 foreach ($need in @('_backup/', 'assets/_ai_backup/')) {
